@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Li — Catalogue</title>
+<meta name="description" content="Kevin Li: paintings, food and piano.">
+<link rel="icon" href="assets/apple-touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Libre+Caslon+Text:ital@0;1&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@600&text=%E6%9D%8E&display=swap" rel="stylesheet">
+<style>
+/* A catalogue of only the things Kevin made. The hero is one render of his paintings, dishes, record and envelope;
+   every room on the page works the same way: point at a thing to see the piece it stands for, click to open it. */
+:root{
+  --floor:#E9E8E4; --page:#F1F0EC; --card:#FAF9F6; --rule:#D7D5CF;
+  --ink:#151515; --ink-2:#4B4A47; --ink-3:#5E5C57;
+  --tomato:#C9301F; --pink:#D9768C; --cocoa:#5A3524; --gold:#B7862A; --blue:#2350B8;
+  --sans:"Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; --serif:"Libre Caslon Text", Georgia, serif; --mono:"IBM Plex Mono", ui-monospace, monospace;
+  --han:"Noto Sans TC", sans-serif; --g:clamp(16px,3.2vw,48px); --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit} img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+.it{font-family:var(--serif);font-style:italic;font-weight:400}
+
+.bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--g);border-bottom:1px solid var(--rule)}
+/* the frosted glass sits on a layer behind the bar, so the bar does not trap the phone's floating play control */
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb, var(--page) 88%, transparent);backdrop-filter:blur(10px)}
+.bar .brand{font:600 15px/1 var(--sans);text-decoration:none;letter-spacing:-.01em}
+.bar .brand .han{font-family:var(--han);color:var(--tomato);margin-left:.25em}
+.bar nav{justify-self:end;display:flex;gap:clamp(12px,2vw,26px);font-size:14px}
+.bar nav a{text-decoration:none;display:flex;gap:6px;align-items:baseline}
+.bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.bar nav .dot{width:7px;height:7px;border-radius:50%;background:var(--c);align-self:center}
+/* the recording that is loaded stays in reach from anywhere on the page */
+.np{margin-left:auto;display:flex;align-items:center;gap:9px;height:32px;padding:0 12px 0 5px;border:1px solid var(--rule);border-radius:999px;
+  background:var(--card);color:var(--ink);font:500 13px/1 var(--sans);cursor:pointer;transition:border-color .2s}
+.np[hidden]{display:none}
+.np:hover{border-color:var(--ink)}
+.np .ic{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center}
+.np .ic svg{width:9px;height:9px}
+.np .pause{display:none}.np.on .pause{display:block}.np.on .go{display:none}
+.np .eq{display:flex;gap:2px;align-items:flex-end;height:12px}
+.np .eq i{width:2px;height:12px;background:var(--gold);transform-origin:50% 100%;transform:scaleY(.3)}
+.np.on .eq i{animation:eq .9s var(--ease) infinite alternate}
+.np.on .eq i:nth-child(2){animation-delay:-.35s}.np.on .eq i:nth-child(3){animation-delay:-.65s}
+@keyframes eq{to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.np.on .eq i{animation:none;transform:scaleY(.7)}}
+
+/* hero */
+.hero{position:relative;background:var(--floor)}
+/* the room always fits the window: full width up to the window's height, trimming a little wall and floor on very wide screens */
+.hero .stage{position:relative;height:max(min(calc(100svh - 53px),56.25vw),50vw);min-height:260px;overflow:hidden}
+.hero .stage > img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hero .swipe{display:none}
+.hero-copy{position:absolute;z-index:1;right:var(--g);top:clamp(20px,3.4vw,48px);max-width:42%;text-align:right;pointer-events:none}
+.hero-copy h1{margin:0;font:600 clamp(44px,7.4vw,120px)/.9 var(--sans);letter-spacing:-.045em}
+.hero-copy p{margin:14px 0 0;font:400 clamp(16px,1.5vw,22px)/1.3 var(--serif);font-style:italic;color:var(--ink-2)}
+/* very wide, short windows: the whole room at the window's height, centred, rather than a room taller than the window */
+@media (min-aspect-ratio:2/1){.hero{max-width:calc((100svh - 53px) * 16 / 9);margin-inline:auto}.hero .stage{height:calc(100svh - 53px)}}
+.skip{position:absolute;left:var(--g);top:-60px;z-index:60;padding:9px 12px;background:var(--ink);color:var(--card);font:600 14px/1 var(--sans);border-radius:3px;text-decoration:none;transition:top .2s}
+.skip:focus{top:10px}
+.frame{position:relative}
+.tag{position:absolute;transform:translate(-50%,-100%);text-decoration:none;display:flex;flex-direction:column;align-items:center;z-index:19}
+.tag .pill{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 9px;background:var(--card);border-radius:999px;
+  box-shadow:0 1px 0 rgba(0,0,0,.05),0 8px 20px -10px rgba(0,0,0,.35);font:500 13px/1 var(--sans);white-space:nowrap;transition:transform .4s var(--ease)}
+.tag .pill i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.tag .stem{width:1px;height:clamp(12px,2vw,28px);background:var(--ink);opacity:.5}
+.tag .pin{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card)}
+.tag:hover .pill,.tag:focus-visible .pill{transform:translateY(-3px)}
+/* section pages: the room stays beside the work while it scrolls past */
+.item{display:grid;grid-template-columns:minmax(300px,.9fr) 1.6fr;border-bottom:1px solid var(--rule)}
+#art{border-top:1px solid var(--ink)}
+.item .obj{position:sticky;top:53px;align-self:start;height:calc(100svh - 53px);display:grid;grid-template-rows:1fr auto;
+  padding:clamp(20px,2.6vw,36px) var(--g);background:linear-gradient(180deg,var(--page),var(--floor));border-right:1px solid var(--rule)}
+.item .obj img{align-self:center;justify-self:center;max-height:100%;width:auto;object-fit:contain}
+.item .obj:has(.scene){row-gap:clamp(14px,1.8vw,24px)}
+.item .obj .scene{position:relative;overflow:hidden;min-height:0;width:100%;aspect-ratio:4/5;align-self:center;background:var(--floor)}          /* the whole frame, as composed: no side crop */
+.item .obj .scene img{width:100%;height:100%;max-height:none;object-fit:cover;display:block}
+/* point at an object in a room: the rest of the room dims and a catalogue card rises from the bottom.
+   Each object is a real button with a small resting dot, so it can be found, tabbed to and read aloud. */
+.hit{position:absolute;appearance:none;border:0;padding:0;margin:0;background:transparent;cursor:pointer;border-radius:6px;color:inherit}
+.hit:focus-visible{outline:2px solid var(--blue);outline-offset:2px;box-shadow:0 0 0 2px var(--card)}   /* a light ring under the blue, so it shows on the dark music room too */
+.hit .dot{position:absolute;right:clamp(3px,12%,10px);top:clamp(3px,12%,10px);width:10px;height:10px;border-radius:50%;background:var(--card);
+  box-shadow:0 0 0 1.5px var(--ink),0 2px 6px rgba(0,0,0,.35);transition:transform .3s var(--ease),background .2s}
+.hit:hover .dot,.hit:focus-visible .dot{background:var(--ink);transform:scale(1.25)}
+.hit.tagged .dot{display:none}
+.hint{position:absolute;left:10px;top:10px;z-index:15;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--card) 90%,transparent);
+  color:var(--ink-2);pointer-events:none;transition:opacity .4s}
+.seen > .hint{opacity:0}
+.frame > .hint{left:var(--g);top:16px}
+.veil{position:absolute;z-index:20;pointer-events:none;border-radius:8px;box-shadow:0 0 0 200vmax rgba(24,22,20,.38);opacity:0;
+  transition:left .35s var(--ease),top .35s var(--ease),width .35s var(--ease),height .35s var(--ease),opacity .25s}
+.peek > .veil{opacity:1}
+.card{position:absolute;z-index:30;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:clamp(64px,24%,104px) 1fr;gap:0 14px;align-items:start;
+  background:var(--card);padding:10px 14px 12px 10px;pointer-events:none;box-shadow:0 18px 40px -20px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(14px);transition:opacity .2s,transform .35s var(--ease)}
+.card.show{opacity:1;transform:none}
+.card .im{grid-row:span 4;overflow:hidden;background:var(--floor);clip-path:inset(100% 0 0 0);transition:clip-path .45s var(--ease) .06s}
+.card.show .im{clip-path:inset(0)}
+.card .im img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.card .im.sq img{aspect-ratio:1/1}
+.card .meta{display:flex;justify-content:space-between;color:var(--ink-3);padding-top:2px}
+.card h3{margin:4px 0 0;font:400 clamp(19px,1.6vw,24px)/1.08 var(--serif);letter-spacing:-.01em}
+.card p{margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--ink-2)}
+.card .go{margin-top:8px;color:var(--ink-3)}
+.card.noim{grid-template-columns:1fr}
+/* in the hero the card sits on the side away from the object */
+.frame > .card{right:auto;left:12px;bottom:12px;width:min(400px,calc(100% - 24px))}
+.frame > .card.r{left:auto;right:12px}
+@media (prefers-reduced-motion:reduce){.card,.card .im,.veil{transition:opacity .15s}.card{transform:none}.card .im{clip-path:none}}
+.item .obj dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:13px;border-top:1px solid var(--rule);padding-top:14px}
+.item .obj dt{font-family:var(--mono);font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.item .obj dd{margin:0}
+.item .body{padding:clamp(28px,4vw,64px) var(--g) clamp(48px,7vw,100px)}
+.item h2{margin:0;font:600 clamp(52px,8vw,132px)/.88 var(--sans);letter-spacing:-.05em;outline:none}
+.item h2 .it{color:color-mix(in srgb,var(--c) 82%,var(--ink));letter-spacing:-.02em}   /* section colour, darkened to clear 3:1 on the page */
+.item .lede{margin:18px 0 0;max-width:30rem;font-size:18px;color:var(--ink-2)}
+.works{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;display:grid;gap:clamp(14px,1.6vw,22px)}
+.works.c2{grid-template-columns:repeat(2,1fr)} .works.c3{grid-template-columns:repeat(3,1fr)}
+.works li figure{margin:0}
+.works .ph{aspect-ratio:4/5;overflow:hidden;background:var(--floor)}
+#food-works .ph{aspect-ratio:1/1}
+.works .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.works li:hover .ph img{transform:scale(1.03)}
+.works figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:9px;font-size:13px;color:var(--ink-2)}
+.works figcaption .desc{display:block;margin-top:3px;color:var(--ink-3);max-width:36ch}
+@media (prefers-reduced-motion:reduce){.works .ph img,.tag .pill,.hit .dot,.skip{transition:none}}
+/* the published cover */
+.published{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:clamp(18px,2.4vw,32px);align-items:end;margin-top:clamp(28px,3.4vw,48px);
+  padding:clamp(16px,2vw,24px);background:var(--floor);scroll-margin-top:70px}
+.published img{width:100%;height:auto;box-shadow:0 1px 0 rgba(0,0,0,.06),0 18px 30px -18px rgba(0,0,0,.45)}
+.published .mono{color:var(--ink-3)}
+.published .cr{margin:8px 0 0;font:400 clamp(20px,2vw,28px)/1.25 var(--serif);max-width:28rem}
+.published .dt{margin:10px 0 0;color:var(--ink-2);font-size:14px}
+.published .ne{width:.62em;height:.62em;margin-left:.3em;vertical-align:.05em}
+.published .out{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}.published .out:hover{text-decoration-thickness:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.works.c2 li:last-child:nth-child(odd){grid-column:1/-1}
+/* recordings: one row each; the row that is loaded shows its progress bar */
+.tracks{margin-top:clamp(32px,4vw,56px);border-top:1px solid var(--ink)}
+.track{display:grid;grid-template-columns:auto auto 1fr auto;gap:8px 20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule)}
+.play{width:56px;height:56px;border-radius:50%;border:0;background:var(--ink);color:var(--card);cursor:pointer;display:grid;place-items:center}
+.play svg{width:18px;height:18px}.play .pause{display:none}.play[aria-pressed="true"] .pause{display:block}.play[aria-pressed="true"] .go{display:none}
+.track .name{font:500 21px/1.2 var(--sans);letter-spacing:-.015em}
+.track .name small{display:block;font:400 italic 17px/1.3 var(--serif);color:var(--ink-2);margin-top:3px}
+.track .len{color:var(--ink-3)}
+.track .sl{width:clamp(104px,12vw,168px);height:auto;aspect-ratio:640/533;margin-right:4px}
+.track .note{display:block;margin:6px 0 0;font:400 14px/1.5 var(--sans);color:var(--ink-2);max-width:48ch}
+.track .err{grid-column:1/-1;margin:2px 0 0;font-size:14px;color:var(--ink)}
+.track .err::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tomato);margin-right:8px;vertical-align:1px}
+.track .err:empty{display:none}
+.bar-wrap{grid-column:1/-1;display:none;gap:8px;margin-top:8px}
+.track.on .bar-wrap{display:grid}
+.bar-wrap input{width:100%;accent-color:var(--tomato)}
+.bar-wrap .t{display:flex;justify-content:space-between;color:var(--ink-3)}
+/* contact: a single line above the footer */
+.contact{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;padding:clamp(40px,5vw,72px) var(--g)}
+.contact h2{margin:0;font:600 clamp(28px,3vw,40px)/1 var(--sans);letter-spacing:-.03em}
+.contact h2 + p{margin:8px 0 0;color:var(--ink-2)}
+.mail{font:400 clamp(26px,3.2vw,44px)/1.1 var(--serif);letter-spacing:-.01em;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:4px;word-break:break-word}
+.mail:hover{color:var(--tomato)}
+footer{display:flex;justify-content:space-between;gap:16px;padding:24px var(--g) 36px;color:var(--ink-3)}
+footer a{text-decoration:none}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,980px)} dialog::backdrop{background:rgba(21,21,21,.86)}
+dialog img{max-height:84vh;width:auto;margin:0 auto}
+dialog .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px}
+dialog .cap{margin:0;color:var(--page)} dialog form{margin:0}
+dialog button{font:500 14px/1 var(--sans);border:0;background:var(--card);padding:10px 14px;cursor:pointer}
+
+/* below 1024 the name sits under the room instead of over its wall */
+@media (max-width:1024px){
+  .hero{display:flex;flex-direction:column}
+  .hero-copy{order:2;position:static;max-width:none;padding:22px var(--g) 8px;text-align:left;background:var(--floor)}
+}
+@media (max-width:900px){
+  .tag .pill{font-size:12px;padding:5px 9px 5px 7px}
+  /* one column: heading and line first, then the room, then the work */
+  .item{display:flex;flex-direction:column;padding-bottom:clamp(40px,8vw,64px)}
+  .item .body{display:contents}
+  .item .body > *{order:4;margin-left:var(--g);margin-right:var(--g)}
+  .item .body > h2{order:1;margin-top:clamp(32px,7vw,56px)}
+  .item .body > .lede{order:2;margin-bottom:20px}
+  .item .obj{order:3;position:relative;top:0;height:auto;min-height:0;border-right:0;padding-top:0;background:none}
+  .item .obj img{max-height:42svh}
+  .item .obj .scene{aspect-ratio:auto;height:min(44svh,110vw)}
+  .works.c3{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:520px){.bar nav{gap:10px;font-size:13px}.bar nav .dot{display:none}.track{gap:8px 14px}.play{width:48px;height:48px}.track .name{font-size:18px}.track .name small{font-size:15px}
+  .track{grid-template-columns:auto 1fr auto}.track .sl{grid-column:1/-1;width:min(64%,240px);margin:0 0 6px}
+  /* phones: the control floats at the bottom corner, clear of the four links */
+  .np{position:fixed;right:var(--g);bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;height:44px;padding:0 16px 0 8px;font-size:14px;
+    box-shadow:0 1px 0 rgba(0,0,0,.05),0 12px 26px -12px rgba(0,0,0,.45)}
+  .np .ic{width:28px;height:28px}
+  body:has(.np:not([hidden])) footer{padding-bottom:92px}}
+/* phones: the room is a taller strip you swipe across */
+@media (max-width:700px){
+  .hero .stage{height:min(62svh,520px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+  .hero .stage::-webkit-scrollbar{display:none}
+  .hero .stage > img{width:auto;height:100%;max-width:none;object-fit:fill}
+  .hero .swipe{display:block;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:25;
+    padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink-2);pointer-events:none;white-space:nowrap;transition:opacity .4s}
+  .moved > .swipe,.frame:has(> .card.show) > .swipe{opacity:0}
+  .frame > .hint{display:none}   /* the swipe line says it on phones */
+  .published{grid-template-columns:1fr;align-items:start}.published img{max-width:220px}
+  .item .obj:not(:has(.scene)){min-height:0}.item .obj:not(:has(.scene)) img{max-height:30svh}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#art">Skip to Art</a>
+<header class="bar">
+  <a class="brand" href="#top">Kevin Li<span class="han">李</span></a>
+  <button class="np" type="button" hidden><span class="ic"></span><span class="np-t"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <nav aria-label="Sections">
+    <a href="#art" style="--c:var(--pink)"><span class="dot"></span>Art</a>
+    <a href="#food" style="--c:var(--cocoa)"><span class="dot"></span>Food</a>
+    <a href="#music" style="--c:var(--gold)"><span class="dot"></span>Music</a>
+    <a href="#contact" style="--c:var(--tomato)"><span class="dot"></span>Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Kevin Li">
+  <div class="hero-copy">
+    <h1>Kevin Li</h1>
+    <p>I paint, cook and play piano.<br>Everything here is something I made.</p>
+  </div>
+  <div class="frame">
+  <div class="stage" data-w="2400" data-h="1350" data-top="1" data-pan="1">
+    <img src="img/hero.webp" alt="A white room in three parts. On the left, Kevin's paintings: one on an easel, the rest hung on the wall or leaning against it. In the middle, a mid-century teak dining table with three painted steel and plywood chairs in green, rust and blue, set with his Black Forest cake and two tarts beside a vase of hydrangeas and an orange lamp, his food photos taped to the wall. On the right, a black mid-century spinet piano with his Chopin record and a letter on its music stand." width="2400" height="1350" fetchpriority="high">
+  <a class="tag" data-k="oil" href="#art" style="--c:var(--pink)"><span class="pill"><i></i>Art</span><span class="stem"></span><span class="pin"></span></a>
+  <a class="tag" data-k="cake" href="#food" style="--c:var(--cocoa)"><span class="pill"><i></i>Food</span><span class="stem"></span><span class="pin"></span></a>
+  <a class="tag" data-k="record" href="#music" style="--c:var(--gold)"><span class="pill"><i></i>Music</span><span class="stem"></span><span class="pin"></span></a>
+  <a class="tag" data-k="envelope" href="#contact" style="--c:var(--tomato)"><span class="pill"><i></i>Contact</span><span class="stem"></span><span class="pin"></span></a>
+  </div>
+  </div>
+</section>
+
+<section class="item" id="art" style="--c:var(--pink)" aria-labelledby="art-h">
+  <div class="obj">
+    <div class="scene" data-scene="art" data-w="1000" data-h="1250">
+      <img src="img/scene_art.webp" alt="The painting corner up close: Kevin's oil portrait on a pale wood easel, the Academic Medicine cover and Low Tide on the wall, the chin-on-hand portrait and the woman with tomatoes leaning below." width="1000" height="1250" loading="lazy">
+    </div>
+    <dl><dt>Works</dt><dd>5 paintings, nos. 01–05</dd><dt>Medium</dt><dd>Digital, oil on panel</dd><dt>Published</dt><dd>Cover, <i>Academic Medicine</i>, Aug. 2025</dd></dl>
+  </div>
+  <div class="body">
+    <h2 id="art-h" tabindex="-1">Art <span class="it" aria-hidden="true">01–05</span></h2>
+    <p class="lede">Paintings, digital and oil.</p>
+    <div class="published" id="published">
+      <a href="https://academic.oup.com/academicmedicine/article/100/8/909/8361588" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/art/academic-medicine-2025-08.webp" alt="The August 2025 cover of Academic Medicine, Volume 100, Number 8, showing Kevin's painting of a figure with a flowerpot head." width="400" height="535" loading="lazy"></a>
+      <div><p class="cr">Cover art for <i>Academic Medicine</i>, the journal of the Association of American Medical Colleges.</p>
+        <p class="dt">No. 04 · August 2025 · Volume 100, Number 8</p>
+        <p class="dt"><a class="out" href="https://academic.oup.com/academicmedicine/article/100/8/909/8361588" target="_blank" rel="noopener">Read it in <i>Academic Medicine</i><svg class="ne" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="vh"> (opens in a new tab)</span></a></p></div>
+    </div>
+    <ul class="works c2" id="art-works"></ul>
+  </div>
+</section>
+
+<section class="item" id="food" style="--c:var(--cocoa)" aria-labelledby="food-h">
+  <div class="obj">
+    <div class="scene" data-scene="food" data-w="1000" data-h="1250">
+      <img src="img/scene_food.webp" alt="The dining table up close: Kevin's Black Forest cake on a stand, his fig tart and apple rose tart, green hydrangeas in a ribbed vase, an orange mushroom lamp, and three plywood chairs on green, rust and blue steel frames; his food photos are taped to the wall." width="1000" height="1250" loading="lazy">
+    </div>
+    <dl><dt>Dishes</dt><dd>6, nos. 06–11</dd></dl>
+  </div>
+  <div class="body">
+    <h2 id="food-h" tabindex="-1">Food <span class="it" aria-hidden="true">06–11</span></h2>
+    <p class="lede">Things I've cooked and baked.</p>
+    <ul class="works c3" id="food-works"></ul>
+  </div>
+</section>
+
+<section class="item" id="music" style="--c:var(--gold)" aria-labelledby="music-h">
+  <div class="obj">
+    <div class="scene" data-scene="music" data-w="1000" data-h="1250">
+      <img src="img/scene_music.webp" alt="The black mid-century spinet piano up close, with Kevin's Chopin record and a letter standing on its music stand." width="1000" height="1250" loading="lazy">
+    </div>
+    <dl id="music-dl"></dl>
+  </div>
+  <div class="body">
+    <h2 id="music-h" tabindex="-1">Music <span class="it" id="music-nos" aria-hidden="true"></span></h2>
+    <p class="lede">Played and recorded by me.</p>
+    <div class="tracks" id="tracks"></div>
+    <audio id="audio" preload="none"></audio>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div><h2 id="contact-h" tabindex="-1">Contact</h2><p>Email is the best way to reach me.</p></div>
+  <a class="mail" href="mailto:kli6480@gmail.com">kli6480@gmail.com</a>
+</section>
+</main>
+<footer class="mono"><span>© 2026 Kevin Li</span><a href="#top">Back to the top</a></footer>
+<dialog id="view" aria-label="Enlarged image"><div class="foot"><p class="cap mono"></p><form method="dialog"><button>Close</button></form></div></dialog>
+<script src="mockups.js?v=9"></script>
+<script>
+  const two = n => String(n).padStart(2, "0");
+  const touch = matchMedia("(hover:none)").matches, reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  // the cover has its own block above the grid, so the grid holds the other paintings
+  Mock.works("art-works", Mock.ART.filter(a => !a.credit), it => `<span>${it.short}${it.desc ? `<span class="desc">${it.desc}</span>` : ""}</span><span class="mono">${it.no}</span>`);
+  const order = [1, 2, 0, 3, 4, 5];   // Black Forest, fig tart, apple rose first, in the same order as the hero
+  Mock.works("food-works", order.map((i, j) => ({ ...Mock.FOOD[i], no: two(6 + j) })), it => `<span>${it.short}</span><span class="mono">${it.no}</span>`, "ph", "(max-width:900px) 46vw, 19vw");
+
+  // ---- recordings. To add one: put the file in assets/music and add a line here; the numbers and the list follow.
+  //   len: its length as m:ss (shown before it loads, so nothing downloads until play).
+  //   note: an optional line about the piece, shown under the title.  excerpt: true labels it as a snippet.
+  //   short: the name in the top bar while it plays.  sleeve: an optional picture of its record.
+  const TRACKS = [
+    { title: "Chopin, Étude in E major, Op. 10, No. 3", short: "Chopin, Op. 10, No. 3", by: "Kevin Li, piano", src: "assets/music/etude-op10-no3.m4a", len: "4:10", sleeve: "img/sleeve_feature.webp" },
+  ];
+  const FIRST = 12;   // music numbers carry on after the food (06–11)
+  TRACKS.forEach((t, i) => t.no = two(FIRST + i));
+  const many = TRACKS.length > 1, nos = many ? `${TRACKS[0].no}–${TRACKS.at(-1).no}` : TRACKS[0].no;
+  if (many) document.getElementById("music-nos").textContent = nos;   // a range only once there is more than one
+  const instruments = [...new Set(TRACKS.map(t => t.by.split(", ").pop()))];
+  document.getElementById("music-dl").innerHTML = `<dt>Recordings</dt><dd>${TRACKS.length} recording${many ? "s" : ""} · No${many ? "s" : ""}. ${nos}</dd>` +
+    `<dt>Played on</dt><dd>${instruments.map(s => s[0].toUpperCase() + s.slice(1)).join(", ")}</dd>`;
+  const tracksEl = document.getElementById("tracks"), audio = document.getElementById("audio");
+  const ICONS = `<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>`;
+  const nb = s => s.replace(/ /g, " ");
+  tracksEl.innerHTML = TRACKS.map(t => `<div class="track">
+      ${t.sleeve ? `<img class="sl" src="${t.sleeve}" alt="" width="640" height="533" loading="lazy" decoding="async">` : `<span class="sl"></span>`}
+      <button class="play" type="button" aria-pressed="false" aria-label="Play ${nb(t.title)}">${ICONS}</button>
+      <div class="name">${t.title}<small>${t.by}${t.excerpt ? " · excerpt" : ""}</small>${t.note ? `<span class="note">${t.note}</span>` : ""}</div>
+      <span class="mono len">${t.len || ""}</span>
+      <p class="err" role="status"></p>
+      <div class="bar-wrap"><input type="range" min="0" max="1000" value="0" aria-label="Position in ${nb(t.title)}"><div class="t mono"><span class="cur">0:00</span><span>No. ${t.no}</span></div></div>
+    </div>`).join("");
+  const rows = [...tracksEl.querySelectorAll(".track")];
+  rows[0].querySelector(".play").dataset.land = "";   // the Music link lands here, ready to press
+  const np = document.querySelector(".np"); np.querySelector(".ic").innerHTML = ICONS;
+  np.addEventListener("click", () => toggle(curI));
+  let curI = 0, held = false;
+  const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${two(Math.floor(s % 60))}` : "–:––";
+  const listeners = new Set();   // hover cards that show "Playing" refresh through this
+  function sync() {
+    rows.forEach((r, j) => { const on = j === curI && !audio.paused, b = r.querySelector(".play");
+      b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", `${on ? "Pause" : "Play"} ${nb(TRACKS[j].title)}`); });
+    document.documentElement.classList.toggle("playing", !audio.paused);
+    const t = TRACKS[curI], on = !audio.paused;
+    np.hidden = !audio.getAttribute("src") || audio.ended;
+    np.classList.toggle("on", on); np.querySelector(".np-t").textContent = t.short || t.title;
+    np.setAttribute("aria-label", `${on ? "Pause" : "Play"} ${nb(t.title)}`);
+    listeners.forEach(f => f());
+  }
+  function toggle(i) {
+    rows.forEach(r => r.querySelector(".err").textContent = "");
+    if (i === curI && audio.getAttribute("src")) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
+    curI = i; audio.src = TRACKS[i].src; rows.forEach((r, j) => r.classList.toggle("on", j === i)); audio.play().catch(() => {});
+  }
+  rows.forEach((r, i) => {
+    r.querySelector(".play").addEventListener("click", () => toggle(i));
+    const seek = r.querySelector("input");
+    seek.addEventListener("pointerdown", () => held = true); seek.addEventListener("pointerup", () => held = false);
+    seek.addEventListener("input", () => { if (i === curI && audio.duration) audio.currentTime = seek.value / 1000 * audio.duration; });
+  });
+  ["play", "pause"].forEach(ev => audio.addEventListener(ev, sync));
+  audio.addEventListener("ended", () => { if (curI + 1 < TRACKS.length) toggle(curI + 1); else sync(); });
+  audio.addEventListener("loadedmetadata", () => { rows[curI].querySelector(".len").textContent = fmt(audio.duration); });
+  audio.addEventListener("error", () => {
+    if (!audio.getAttribute("src")) return;
+    rows[curI].querySelector(".err").textContent = "This recording didn't load. Check your connection, then press play to try again.";
+    rows[curI].classList.remove("on"); audio.removeAttribute("src"); audio.load(); sync();
+  });
+  audio.addEventListener("timeupdate", () => {
+    const r = rows[curI], seek = r.querySelector("input");
+    r.querySelector(".cur").textContent = fmt(audio.currentTime);
+    if (!held && audio.duration) seek.value = Math.round(audio.currentTime / audio.duration * 1000);
+    seek.setAttribute("aria-valuetext", `${fmt(audio.currentTime)} of ${fmt(audio.duration)}`);
+  });
+
+  // ---- every picture of a room works the same way: point at (or tab to) a thing to see the piece, click to open it.
+  // Boxes are % of the render (Blender camera projection). The picture is cropped to fill its box (cover);
+  // the hero keeps its top edge and, on phones, becomes a strip you swipe across.
+  function frameOf(wrap) {
+    const W = wrap.clientWidth, H = wrap.clientHeight, w0 = +wrap.dataset.w, h0 = +wrap.dataset.h;
+    if (wrap.dataset.pan && matchMedia("(max-width:700px)").matches) return { dw: H * w0 / h0, dh: H, ox: 0, oy: 0, W, H, pan: true };
+    const s = Math.max(W / w0, H / h0), dw = w0 * s, dh = h0 * s;
+    return { dw, dh, ox: (W - dw) / 2, oy: wrap.dataset.top ? 0 : (H - dh) / 2, W, H };
+  }
+  const A = Mock.ART, F = Mock.FOOD, COVER = "https://academic.oup.com/academicmedicine/article/100/8/909/8361588";
+  const art = i => ({ no: A[i].no, kind: "Art", title: A[i].short, img: A[i].src, alt: A[i].alt, desc: A[i].desc });
+  const food = (i, no) => ({ no, kind: "Food", title: F[i].short, img: F[i].src, alt: F[i].alt, desc: F[i].desc });
+  const etude = { no: TRACKS[0].no, kind: "Music", title: TRACKS[0].title, img: "img/cut_record.webp", desc: "Played and recorded by me.", act: "play", track: 0 };
+  const cap = it => it.no ? `No. ${it.no} · ${it.title}` : it.title;
+  const ITEMS = {
+    easel: art(0), hand: art(1), seascape: art(2), oil: art(4),
+    journal: { ...art(3), img: "assets/art/academic-medicine-2025-08.webp", desc: "On the cover of Academic Medicine, August 2025, Volume 100, Number 8.", href: COVER },
+    cake: food(1, "06"), figtart: food(2, "07"), rosetart: food(0, "08"),
+    prints: { no: "09–11", kind: "Food", title: "Salmon, small plates, a table for friends", img: F[3].src, desc: "Three more dishes, taped to the wall.", goto: "#food-works" },
+    piano: etude, record: etude,
+    envelope: { kind: "Contact", title: "Write to me", img: "img/cut_envelope.webp", desc: "Email is the best way to reach me.", goto: "#contact" },
+  };
+  const playing = it => it.act === "play" && curI === it.track && !audio.paused;
+  const verb = it => it.href ? "read the article" : it.act === "play" ? "play it" : it.goto ? `go to ${it.kind}` : "enlarge";
+  const go = it => playing(it) ? `Playing · ${touch ? "tap" : "click"} to pause` : `${touch ? "Tap again" : "Click"} to ${verb(it)}`;
+  const label = it => `${it.no ? `No. ${it.no}, ` : ""}${it.title}. ${it.href ? "Read the article (opens in a new tab)" : it.act === "play" ? (playing(it) ? "Pause" : "Play") : it.goto ? `Go to ${it.kind}` : "Enlarge"}`;
+  function jump(sel) {
+    const t = document.querySelector(sel); if (!t) return;
+    t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    setTimeout(() => { const h = t.querySelector("[data-land]") || t.querySelector("h2") || t.querySelector("button, a"); if (h) h.focus({ preventScroll: true }); }, reduced ? 0 : 450);
+  }
+  const MIN = touch ? 40 : 32;   // no target smaller than this, however small the thing is in the picture
+
+  function room(wrap, boxes, host, { tagged = [], quiet = false, hint = false } = {}) {
+    const veil = document.createElement("div"); veil.className = "veil";
+    const card = document.createElement("div"); card.className = "card"; card.setAttribute("aria-hidden", "true");
+    let cur = null, timer = 0, lastTouch = false; const hits = {};
+    const map = b => { const f = frameOf(wrap); return [f.ox + b[0] / 100 * f.dw, f.oy + b[1] / 100 * f.dh, (b[2] - b[0]) / 100 * f.dw, (b[3] - b[1]) / 100 * f.dh, f]; };
+    const layout = () => Object.entries(hits).forEach(([k, h]) => {
+      const [x, y, w, hh, f] = map(boxes[k]), cx = x + w / 2, cy = y + hh / 2;
+      const bw = Math.max(w, MIN), bh = Math.max(hh, MIN), right = f.pan ? f.dw : f.W;   // grown around its centre, kept inside the picture
+      const l = Math.min(Math.max(cx - bw / 2, 0), right - bw), t = Math.min(Math.max(cy - bh / 2, 0), f.H - bh);
+      Object.assign(h.style, { left: l + "px", top: t + "px", width: bw + "px", height: bh + "px" });
+      // an object cropped out of view is skipped, not left as a stray target
+      h.hidden = !f.pan && (cx < 0 || cx > f.W || cy < 0 || cy > f.H);
+    });
+    function show(k) {
+      const it = ITEMS[k]; clearTimeout(timer); if (!it) return;
+      wrap.classList.add("seen"); host.classList.add("seen");
+      if (cur !== k) {
+        cur = k;
+        card.innerHTML = `${it.img ? `<div class="im${it.kind === "Food" ? " sq" : ""}"><img src="${Mock.at(it.img, 480)}" alt=""></div>` : ""}<div class="meta mono"><span>${it.no ? "No. " + it.no : ""}</span><span>${it.kind}</span></div>
+          <h3>${it.title}</h3>${it.desc ? `<p>${it.desc}</p>` : ""}<span class="go mono">${go(it)}</span>`;
+        card.classList.toggle("noim", !it.img);
+        card.classList.remove("show"); void card.offsetWidth;
+        const [x, y, w, h] = map(boxes[k]), p = 6;
+        Object.assign(veil.style, { left: (x - p) + "px", top: (y - p) + "px", width: (w + 2 * p) + "px", height: (h + 2 * p) + "px" });
+        if (host !== wrap) card.classList.toggle("r", x + w / 2 - wrap.scrollLeft < wrap.clientWidth / 2);
+      }
+      wrap.classList.add("peek"); card.classList.add("show");
+    }
+    function hide(now) {
+      clearTimeout(timer);
+      const off = () => { wrap.classList.remove("peek"); card.classList.remove("show"); cur = null; };
+      now ? off() : timer = setTimeout(off, 120);
+    }
+    function act(k) {
+      const it = ITEMS[k]; if (!it) return;
+      if (it.act === "play") toggle(it.track);
+      else if (it.href) window.open(it.href, "_blank", "noopener");
+      else if (it.goto) { hide(true); jump(it.goto); }
+      else Mock.view(it.img, it.alt, cap(it));
+    }
+    listeners.add(() => {
+      const it = cur && ITEMS[cur], g = card.querySelector(".go"); if (it && g) g.textContent = go(it);
+      Object.entries(hits).forEach(([k, b]) => { if (ITEMS[k].act === "play") b.setAttribute("aria-label", label(ITEMS[k])); });
+    });
+    const area = b => (b[2] - b[0]) * (b[3] - b[1]);
+    const keys = Object.keys(boxes).filter(k => ITEMS[k]);
+    // smaller objects sit above bigger ones (the desserts over the table); tab order runs left to right
+    const z = Object.fromEntries([...keys].sort((p, q) => area(boxes[q]) - area(boxes[p])).map((k, i) => [k, 1 + i]));
+    keys.sort((p, q) => (boxes[p][0] + boxes[p][2]) - (boxes[q][0] + boxes[q][2])).forEach(k => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "hit" + (tagged.includes(k) ? " tagged" : "");
+      b.style.zIndex = z[k]; b.innerHTML = `<span class="dot"></span>`; b.setAttribute("aria-label", label(ITEMS[k])); hits[k] = b;
+      // every object in the hero reappears in a room below, so there the four labels are the keyboard's way in;
+      // and where two objects stand for one piece (the piano and the record on it) only the first is a tab stop
+      const twin = Object.keys(hits).some(o => o !== k && ITEMS[o] === ITEMS[k]);
+      if (quiet || twin) { b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); }
+      if (twin) b.classList.add("tagged");
+      b.addEventListener("pointerdown", e => lastTouch = e.pointerType === "touch");
+      b.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") show(k); });
+      b.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") hide(); });
+      b.addEventListener("focus", () => { if (!lastTouch) show(k); });
+      b.addEventListener("blur", () => hide());
+      // on a touch screen the first tap shows the card, the second opens the piece
+      b.addEventListener("click", () => { if (lastTouch && cur !== k) { show(k); return; } act(k); });
+      wrap.append(b);
+    });
+    wrap.addEventListener("click", e => { if (cur && !e.target.closest(".hit")) hide(true); });   // a tap on the wall puts the card away
+    document.addEventListener("keydown", e => { lastTouch = false; if (e.key === "Escape" && cur) hide(true); });
+    wrap.append(veil); host.append(card);
+    if (hint) { const h = document.createElement("span"); h.className = "hint mono"; h.textContent = touch ? "Tap something in the room" : "Point at something in the room"; host.append(h); }
+    const img = wrap.querySelector("img");
+    new ResizeObserver(layout).observe(wrap); img.complete ? layout() : img.addEventListener("load", layout);
+    document.addEventListener("click", e => { if (cur && !wrap.contains(e.target)) hide(true); });
+    return layout;
+  }
+
+  // ---- the hero: four section labels pinned to the render, and every thing in it can be pointed at like the rooms below
+  const S = Mock.SPOTS.hero || {};
+  const stage = document.querySelector(".hero .stage"), heroImg = stage.querySelector("img"), frame = stage.parentNode;
+  const swipe = document.createElement("span"); swipe.className = "swipe mono"; swipe.textContent = touch ? "Swipe to look around, tap anything" : "Scroll sideways to look around"; frame.append(swipe);
+  const tags = [...document.querySelectorAll(".tag[data-k]")];
+  function layoutHero() {
+    const f = frameOf(stage);
+    tags.forEach(a => {
+      const p = S[a.dataset.k]; if (!p) return;
+      const x = f.ox + p[0] / 100 * f.dw, y = f.oy + (p[1] - 0.6) / 100 * f.dh;
+      a.style.left = x + "px"; a.style.top = y + "px";
+      a.style.visibility = (f.pan || (x > 8 && x < f.W - 8 && y > 8 && y < f.H - 8)) ? "" : "hidden";
+    });
+    if (f.pan && !stage.dataset.centred && stage.scrollWidth > f.W) { stage.scrollLeft = (stage.scrollWidth - f.W) / 2; stage.dataset.centred = 1; }
+  }
+  new ResizeObserver(layoutHero).observe(stage);
+  heroImg.complete ? layoutHero() : heroImg.addEventListener("load", layoutHero);
+  room(stage, S.boxes || {}, frame, { tagged: tags.map(a => a.dataset.k), quiet: true, hint: true });
+  let userPan = false; ["touchstart", "pointerdown", "wheel"].forEach(ev => stage.addEventListener(ev, () => userPan = true, { passive: true }));
+  stage.addEventListener("scroll", () => { if (userPan) frame.classList.add("moved"); }, { passive: true });
+
+  // ---- the three rooms
+  const SC = Mock.SPOTS.scenes || {};
+  document.querySelectorAll(".scene[data-scene]").forEach(wrap => room(wrap, SC[wrap.dataset.scene] || {}, wrap));
+</script>
+</body>
+</html>
