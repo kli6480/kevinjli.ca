@@ -3,12 +3,11 @@ window.Mock = (() => {
   const ART = [
     { src: "assets/art/apples.webp", no: "01",        short: "Woman with tomatoes",    alt: "Painting of a woman lying back on checked fabric with a tomato balanced on her forehead.",
       desc: "Digital, 2025." },
-    { src: "assets/art/portrait-hand.webp", no: "02", short: "Portrait, chin on hand", alt: "Portrait of a young woman with a blunt fringe resting her chin on her hand, wearing a blue patterned jacket." },
-    { src: "assets/art/seascape.webp", no: "03",      short: "Low Tide",               alt: "Low Tide: a pink and violet seascape at sunset, with five small figures standing in the shallows.",
+    { src: "assets/art/seascape.webp", no: "02",      short: "Low Tide",               alt: "Low Tide: a pink and violet seascape at sunset, with five small figures standing in the shallows.",
       desc: "Digital, 2026. Printed at 28 × 43 cm for the silent auction at the International Congress on Academic Medicine." },
-    { src: "assets/art/flowerpot.webp", no: "04",     short: "Silent Blooms, Silent Struggles", alt: "Silent Blooms, Silent Struggles: a person whose head is a cracked terracotta flowerpot, with flowers, leaves, nerve cells and two small brains growing out of it, against a dark tangle of branches.",
+    { src: "assets/art/flowerpot.webp", no: "03",     short: "Silent Blooms, Silent Struggles", alt: "Silent Blooms, Silent Struggles: a person whose head is a cracked terracotta flowerpot, with flowers, leaves, nerve cells and two small brains growing out of it, against a dark tangle of branches.",
       desc: "Mixed media, 2024.", credit: "Cover art, Academic Medicine, August 2025" },
-    { src: "assets/art/oil-portrait.webp", no: "05",  short: "Untitled",               alt: "Oil portrait of a young person with curly red hair, a pink scarf and a white shirt, against a green ground.",
+    { src: "assets/art/oil-portrait.webp", no: "04",  short: "Untitled",               alt: "Oil portrait of a young person with curly red hair, a pink scarf and a white shirt, against a green ground.",
       desc: "Oil on panel, 30 × 41 cm, 2024." },
   ];
   const FOOD = [
@@ -71,8 +70,8 @@ window.Mock = (() => {
 
   // Pin each label to its object, using the camera projection Blender wrote next to the render.
   // from renders/bh_out/hero.json and zones.json (kevin_shots.py: Blender camera projection, % of the image)
-  const SPOTS = { hero: {"easel": [5.0, 58.2], "oil": [25.87, 41.37], "hand": [18.78, 40.44], "journal": [5.22, 48.84], "seascape": [12.23, 18.24], "figtart": [54.21, 48.44], "rosetart": [47.26, 51.91], "record": [82.28, 40.23], "piano": [85.89, 22.91], "boxes": {"easel": [1.29, 57.79, 9.45, 74.97], "oil": [22.93, 41.07, 29.3, 59.06], "hand": [15.41, 40.31, 22.59, 56.07], "journal": [3.64, 48.66, 7.22, 57.27], "seascape": [7.17, 18.23, 17.93, 39.59], "figtart": [51.8, 48.2, 56.62, 51.11], "rosetart": [44.86, 51.49, 49.66, 54.22], "record": [78.38, 40.16, 85.86, 49.21], "piano": [68.54, 22.94, 99.09, 79.42]}},
-    scenes: {"art": {"easel": [8.18, 65.01, 29.76, 86.15], "oil": [71.54, 45.29, 96.55, 69.98], "hand": [41.73, 44.08, 58.75, 61.65], "journal": [13.03, 53.6, 21.75, 63.13], "seascape": [21.6, 18.51, 47.43, 43.27]}, "food": {"figtart": [53.42, 41.47, 69.5, 49.28], "rosetart": [30.8, 45.21, 46.4, 53.22]}, "music": {"record": [35.76, 38.94, 56.2, 50.15], "piano": [9.85, 17.24, 92.15, 92.32]}} };
+  const SPOTS = { hero: {"easel": [5.0, 58.2], "oil": [25.87, 41.37], "journal": [5.22, 48.84], "seascape": [12.23, 18.24], "figtart": [54.21, 48.44], "rosetart": [47.26, 51.91], "record": [82.28, 40.23], "piano": [85.89, 22.91], "boxes": {"easel": [1.29, 57.79, 9.45, 74.97], "oil": [22.93, 41.07, 29.3, 59.06], "journal": [3.64, 48.66, 7.22, 57.27], "seascape": [7.17, 18.23, 17.93, 39.59], "figtart": [51.8, 48.2, 56.62, 51.11], "rosetart": [44.86, 51.49, 49.66, 54.22], "record": [78.38, 40.16, 85.86, 49.21], "piano": [68.54, 22.94, 99.09, 79.42]}},
+    scenes: {"art": {"easel": [8.18, 65.01, 29.76, 86.15], "oil": [71.54, 45.29, 96.55, 69.98], "journal": [13.03, 53.6, 21.75, 63.13], "seascape": [21.6, 18.51, 47.43, 43.27]}, "food": {"figtart": [53.42, 41.47, 69.5, 49.28], "rosetart": [30.8, 45.21, 46.4, 53.22]}, "music": {"record": [35.76, 38.94, 56.2, 50.15], "piano": [9.85, 17.24, 92.15, 92.32]}} };
   function tags(name) {
     const spots = SPOTS[name]; if (!spots) return;
     document.querySelectorAll(".tag[data-k]").forEach(a => {
