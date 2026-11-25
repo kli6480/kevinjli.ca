@@ -3,19 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kevin Li — Catalogue</title>
-<meta name="description" content="Kevin Li: paintings, food and piano.">
-<link rel="icon" href="assets/apple-touch.png">
+<title>Kevin Li</title>
+<meta name="description" content="Things I've made.">
+<link rel="canonical" href="https://kevinjli.ca/">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch.png">
+<meta name="theme-color" content="#F2F1EE">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kevinjli.ca/">
+<meta property="og:site_name" content="Kevin Li">
+<meta property="og:title" content="Kevin Li">
+<meta property="og:description" content="Things I've made.">
+<meta property="og:image" content="https://kevinjli.ca/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A wood-panelled room holding Kevin Li's paintings, a table laid with his baking, and his piano.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Libre+Caslon+Text:ital@0;1&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@600&text=%E6%9D%8E&display=swap" rel="stylesheet">
 <style>
-/* A catalogue of only the things Kevin made. The hero is one render of his paintings, dishes, record and envelope;
-   every room on the page works the same way: point at a thing to see the piece it stands for, click to open it. */
+/* A catalogue of only the things Kevin made. The hero is one render of his paintings, his table and his piano;
+   every room on the page works the same way: point at a thing to see the piece it stands for, click to open it.
+   The page is a gallery wall: a near-neutral white, so the paintings read true, dark ink, cards one step lighter. */
 :root{
-  --floor:#E9E8E4; --page:#F1F0EC; --card:#FAF9F6; --rule:#D7D5CF;
-  --ink:#151515; --ink-2:#4B4A47; --ink-3:#5E5C57;
-  --tomato:#C9301F; --pink:#D9768C; --cocoa:#5A3524; --gold:#B7862A; --blue:#2350B8;
+  color-scheme:light;
+  --floor:#E9E7E3; --dish:#E9E7E3; --page:#F2F1EE; --card:#FAF9F7; --rule:#D6D3CD;
+  --ink:#1C1B1A; --ink-2:#45433F; --ink-3:#65625D;
+  --tomato:#B4412A; --pink:#A24D66; --cocoa:#86562F; --gold:#7E6119; --blue:#2E5C8C;
   --sans:"Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; --serif:"Libre Caslon Text", Georgia, serif; --mono:"IBM Plex Mono", ui-monospace, monospace;
   --han:"Noto Sans TC", sans-serif; --g:clamp(16px,3.2vw,48px); --ease:cubic-bezier(.16,1,.3,1);
 }
@@ -23,6 +38,8 @@
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit} img{display:block;max-width:100%}
+::selection{background:color-mix(in srgb,var(--gold) 45%,var(--page));color:var(--ink)}
+html{scrollbar-color:var(--rule) var(--page);caret-color:var(--gold)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
 .it{font-family:var(--serif);font-style:italic;font-weight:400}
@@ -52,16 +69,17 @@ a{color:inherit} img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){.np.on .eq i{animation:none;transform:scaleY(.7)}}
 
 /* hero */
-.hero{position:relative;background:var(--floor)}
-/* the room always fits the window: full width up to the window's height, trimming a little wall and floor on very wide screens */
-.hero .stage{position:relative;height:max(min(calc(100svh - 53px),56.25vw),50vw);min-height:260px;overflow:hidden}
+.hero{position:relative;display:flex;flex-direction:column;background:var(--floor);--hc:clamp(70px,9.2vw,148px)}
+/* the name and the room fit the window together: full width up to what's left under the name, trimming a little floor on wide screens */
+.hero .stage{position:relative;height:max(min(calc(100svh - 53px - var(--hc)),56.25vw),44vw);min-height:260px;overflow:hidden}
 .hero .stage > img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .hero .swipe{display:none}
-.hero-copy{position:absolute;z-index:1;right:var(--g);top:clamp(20px,3.4vw,48px);max-width:42%;text-align:right;pointer-events:none}
-.hero-copy h1{margin:0;font:600 clamp(44px,7.4vw,120px)/.9 var(--sans);letter-spacing:-.045em}
-.hero-copy p{margin:14px 0 0;font:400 clamp(16px,1.5vw,22px)/1.3 var(--serif);font-style:italic;color:var(--ink-2)}
+.hero-copy{display:flex;justify-content:space-between;align-items:baseline;gap:8px 32px;flex-wrap:wrap;min-height:var(--hc);
+  padding:clamp(16px,2.2vw,30px) var(--g) clamp(12px,1.4vw,20px);background:var(--page)}
+.hero-copy h1{margin:0;font:600 clamp(40px,6vw,96px)/.9 var(--sans);letter-spacing:-.04em}
+.hero-copy p{margin:0;font:400 clamp(16px,1.5vw,22px)/1.3 var(--serif);font-style:italic;color:var(--ink-2)}
 /* very wide, short windows: the whole room at the window's height, centred, rather than a room taller than the window */
-@media (min-aspect-ratio:2/1){.hero{max-width:calc((100svh - 53px) * 16 / 9);margin-inline:auto}.hero .stage{height:calc(100svh - 53px)}}
+@media (min-aspect-ratio:2/1){.hero{max-width:calc((100svh - 53px - var(--hc)) * 16 / 9);margin-inline:auto}.hero .stage{height:calc(100svh - 53px - var(--hc))}}
 .skip{position:absolute;left:var(--g);top:-60px;z-index:60;padding:9px 12px;background:var(--ink);color:var(--card);font:600 14px/1 var(--sans);border-radius:3px;text-decoration:none;transition:top .2s}
 .skip:focus{top:10px}
 .frame{position:relative}
@@ -79,7 +97,8 @@ a{color:inherit} img{display:block;max-width:100%}
   padding:clamp(20px,2.6vw,36px) var(--g);background:linear-gradient(180deg,var(--page),var(--floor));border-right:1px solid var(--rule)}
 .item .obj img{align-self:center;justify-self:center;max-height:100%;width:auto;object-fit:contain}
 .item .obj:has(.scene){row-gap:clamp(14px,1.8vw,24px)}
-.item .obj .scene{position:relative;overflow:hidden;min-height:0;width:100%;aspect-ratio:4/5;align-self:center;background:var(--floor)}          /* the whole frame, as composed: no side crop */
+.item .obj .scene{position:relative;overflow:hidden;min-height:0;width:100%;aspect-ratio:4/5;align-self:center;background:var(--floor);
+  border-radius:clamp(14px,1.6vw,22px);box-shadow:0 22px 40px -24px rgba(0,0,0,.4)}          /* rounded and lifted: a window into the room, not a hard cut-out */          /* the whole frame, as composed: no side crop */
 .item .obj .scene img{width:100%;height:100%;max-height:none;object-fit:cover;display:block}
 /* point at an object in a room: the rest of the room dims and a catalogue card rises from the bottom.
    Each object is a real button with a small resting dot, so it can be found, tabbed to and read aloud. */
@@ -97,7 +116,7 @@ a{color:inherit} img{display:block;max-width:100%}
   transition:left .35s var(--ease),top .35s var(--ease),width .35s var(--ease),height .35s var(--ease),opacity .25s}
 .peek > .veil{opacity:1}
 .card{position:absolute;z-index:30;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:clamp(64px,24%,104px) 1fr;gap:0 14px;align-items:start;
-  background:var(--card);padding:10px 14px 12px 10px;pointer-events:none;box-shadow:0 18px 40px -20px rgba(0,0,0,.6);
+  background:var(--card);padding:10px 14px 12px 10px;pointer-events:none;box-shadow:0 18px 40px -20px rgba(0,0,0,.3);
   opacity:0;transform:translateY(14px);transition:opacity .2s,transform .35s var(--ease)}
 .card.show{opacity:1;transform:none}
 .card .im{grid-row:span 4;overflow:hidden;background:var(--floor);clip-path:inset(100% 0 0 0);transition:clip-path .45s var(--ease) .06s}
@@ -118,13 +137,17 @@ a{color:inherit} img{display:block;max-width:100%}
 .item .obj dd{margin:0}
 .item .body{padding:clamp(28px,4vw,64px) var(--g) clamp(48px,7vw,100px)}
 .item h2{margin:0;font:600 clamp(52px,8vw,132px)/.88 var(--sans);letter-spacing:-.05em;outline:none}
-.item h2 .it{color:color-mix(in srgb,var(--c) 82%,var(--ink));letter-spacing:-.02em}   /* section colour, darkened to clear 3:1 on the page */
+.item h2 .it{color:color-mix(in srgb,var(--c) 82%,var(--ink));letter-spacing:-.02em}   /* section colour, lifted toward the ink so it clears 3:1 on the page */
 .item .lede{margin:18px 0 0;max-width:30rem;font-size:18px;color:var(--ink-2)}
 .works{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;display:grid;gap:clamp(14px,1.6vw,22px)}
 .works.c2{grid-template-columns:repeat(2,1fr)} .works.c3{grid-template-columns:repeat(3,1fr)}
 .works li figure{margin:0}
 .works .ph{aspect-ratio:4/5;overflow:hidden;background:var(--floor)}
-#food-works .ph{aspect-ratio:1/1}
+#food .works .ph{aspect-ratio:1/1;border-radius:clamp(10px,1.2vw,16px)}          /* square, and rounded like the room close-ups */
+#food-baked .ph{background:var(--dish)}
+.works-h{display:flex;justify-content:space-between;align-items:baseline;margin:clamp(32px,4vw,56px) 0 0;padding-top:10px;border-top:1px solid var(--rule);
+  font:400 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.works-h + .works{margin-top:clamp(14px,1.6vw,22px)}
 .works .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .works li:hover .ph img{transform:scale(1.03)}
 .works figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:9px;font-size:13px;color:var(--ink-2)}
@@ -133,7 +156,7 @@ a{color:inherit} img{display:block;max-width:100%}
 /* the published cover */
 .published{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:clamp(18px,2.4vw,32px);align-items:end;margin-top:clamp(28px,3.4vw,48px);
   padding:clamp(16px,2vw,24px);background:var(--floor);scroll-margin-top:70px}
-.published img{width:100%;height:auto;box-shadow:0 1px 0 rgba(0,0,0,.06),0 18px 30px -18px rgba(0,0,0,.45)}
+.published img{width:100%;height:auto;box-shadow:0 1px 0 rgba(0,0,0,.06),0 18px 30px -18px rgba(0,0,0,.3)}
 .published .mono{color:var(--ink-3)}
 .published .cr{margin:8px 0 0;font:400 clamp(20px,2vw,28px)/1.25 var(--serif);max-width:28rem}
 .published .dt{margin:10px 0 0;color:var(--ink-2);font-size:14px}
@@ -149,7 +172,7 @@ a{color:inherit} img{display:block;max-width:100%}
 .track .name{font:500 21px/1.2 var(--sans);letter-spacing:-.015em}
 .track .name small{display:block;font:400 italic 17px/1.3 var(--serif);color:var(--ink-2);margin-top:3px}
 .track .len{color:var(--ink-3)}
-.track .sl{width:clamp(104px,12vw,168px);height:auto;aspect-ratio:640/533;margin-right:4px}
+.track .sl{width:clamp(96px,9vw,132px);height:auto;aspect-ratio:1;margin:-10px 0}   /* the object on its own, transparent, with its own soft shadow */
 .track .note{display:block;margin:6px 0 0;font:400 14px/1.5 var(--sans);color:var(--ink-2);max-width:48ch}
 .track .err{grid-column:1/-1;margin:2px 0 0;font-size:14px;color:var(--ink)}
 .track .err::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tomato);margin-right:8px;vertical-align:1px}
@@ -166,17 +189,15 @@ a{color:inherit} img{display:block;max-width:100%}
 .mail:hover{color:var(--tomato)}
 footer{display:flex;justify-content:space-between;gap:16px;padding:24px var(--g) 36px;color:var(--ink-3)}
 footer a{text-decoration:none}
-dialog{border:0;padding:0;background:transparent;max-width:min(92vw,980px)} dialog::backdrop{background:rgba(21,21,21,.86)}
-dialog img{max-height:84vh;width:auto;margin:0 auto}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,980px)} dialog::backdrop{background:rgba(242,241,238,.96)}
+dialog img{max-height:84vh;width:auto;margin:0 auto;box-shadow:0 1px 0 rgba(0,0,0,.06),0 18px 30px -18px rgba(0,0,0,.3)}
+dialog img.dish{border-radius:clamp(12px,1.4vw,18px);background:var(--dish);box-shadow:none}          /* the cut-out dishes sit on the same tile as in the grid */
 dialog .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px}
-dialog .cap{margin:0;color:var(--page)} dialog form{margin:0}
-dialog button{font:500 14px/1 var(--sans);border:0;background:var(--card);padding:10px 14px;cursor:pointer}
+dialog .cap{margin:0;color:var(--ink)} dialog form{margin:0}
+dialog button{font:500 14px/1 var(--sans);border:1px solid var(--rule);color:var(--ink);background:var(--card);padding:10px 14px;cursor:pointer}
 
-/* below 1024 the name sits under the room instead of over its wall */
-@media (max-width:1024px){
-  .hero{display:flex;flex-direction:column}
-  .hero-copy{order:2;position:static;max-width:none;padding:22px var(--g) 8px;text-align:left;background:var(--floor)}
-}
+/* narrow screens: the line goes under the name */
+@media (max-width:700px){.hero-copy{flex-direction:column;gap:8px;min-height:0}}
 @media (max-width:900px){
   .tag .pill{font-size:12px;padding:5px 9px 5px 7px}
   /* one column: heading and line first, then the room, then the work */
@@ -185,13 +206,13 @@ dialog button{font:500 14px/1 var(--sans);border:0;background:var(--card);paddin
   .item .body > *{order:4;margin-left:var(--g);margin-right:var(--g)}
   .item .body > h2{order:1;margin-top:clamp(32px,7vw,56px)}
   .item .body > .lede{order:2;margin-bottom:20px}
-  .item .obj{order:3;position:relative;top:0;height:auto;min-height:0;border-right:0;padding-top:0;background:none}
+  .item .obj{order:3;position:relative;top:0;height:auto;min-height:0;border-right:0;padding-top:0;padding-inline:0;margin-inline:var(--g);align-self:stretch;background:none}
   .item .obj img{max-height:42svh}
   .item .obj .scene{aspect-ratio:auto;height:min(44svh,110vw)}
   .works.c3{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:520px){.bar nav{gap:10px;font-size:13px}.bar nav .dot{display:none}.track{gap:8px 14px}.play{width:48px;height:48px}.track .name{font-size:18px}.track .name small{font-size:15px}
-  .track{grid-template-columns:auto 1fr auto}.track .sl{grid-column:1/-1;width:min(64%,240px);margin:0 0 6px}
+  .track{grid-template-columns:auto 1fr auto}.track .sl{grid-column:1/-1;width:min(40%,150px);margin:0 0 6px}
   /* phones: the control floats at the bottom corner, clear of the four links */
   .np{position:fixed;right:var(--g);bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;height:44px;padding:0 16px 0 8px;font-size:14px;
     box-shadow:0 1px 0 rgba(0,0,0,.05),0 12px 26px -12px rgba(0,0,0,.45)}
@@ -228,15 +249,14 @@ dialog button{font:500 14px/1 var(--sans);border:0;background:var(--card);paddin
 <section class="hero" aria-label="Kevin Li">
   <div class="hero-copy">
     <h1>Kevin Li</h1>
-    <p>I paint, cook and play piano.<br>Everything here is something I made.</p>
+    <p>Things I've made.</p>
   </div>
   <div class="frame">
   <div class="stage" data-w="2400" data-h="1350" data-top="1" data-pan="1">
-    <img src="img/hero.webp" alt="A white room in three parts. On the left, Kevin's paintings: one on an easel, the rest hung on the wall or leaning against it. In the middle, a mid-century teak dining table with three painted steel and plywood chairs in green, rust and blue, set with his Black Forest cake and two tarts beside a vase of hydrangeas and an orange lamp, his food photos taped to the wall. On the right, a black mid-century spinet piano with his Chopin record and a letter on its music stand." width="2400" height="1350" fetchpriority="high">
+    <img src="img/hero.webp" alt="A wood-panelled room with a ribbed teal-blue carpet, in three parts. On the left, Kevin's paintings around a low oatmeal cabinet: Low Tide hung above it, the chin-on-hand portrait leaning on its glass top beside the Academic Medicine issue with his cover on a stand, the woman with tomatoes on the floor against its doors, and his oil portrait on a dark easel turned in beside it. In the middle, a round table laid for two on a round rug under a black pendant, with spaghetti in a red pot, his fig tart and apple rose tart, a fennel salad, candles and red wine, and a loose cluster from the real birthday dinners on the wall above: two framed photos and a printed menu taped up beside them. On the right, a black upright piano with the score of his Chopin étude open on the stand, a brass piano lamp and a walnut metronome, a saxophone and a floor lamp with a glossy oatmeal shade." width="2400" height="1350" fetchpriority="high">
   <a class="tag" data-k="oil" href="#art" style="--c:var(--pink)"><span class="pill"><i></i>Art</span><span class="stem"></span><span class="pin"></span></a>
-  <a class="tag" data-k="cake" href="#food" style="--c:var(--cocoa)"><span class="pill"><i></i>Food</span><span class="stem"></span><span class="pin"></span></a>
+  <a class="tag" data-k="figtart" href="#food" style="--c:var(--cocoa)"><span class="pill"><i></i>Food</span><span class="stem"></span><span class="pin"></span></a>
   <a class="tag" data-k="record" href="#music" style="--c:var(--gold)"><span class="pill"><i></i>Music</span><span class="stem"></span><span class="pin"></span></a>
-  <a class="tag" data-k="envelope" href="#contact" style="--c:var(--tomato)"><span class="pill"><i></i>Contact</span><span class="stem"></span><span class="pin"></span></a>
   </div>
   </div>
 </section>
@@ -244,17 +264,18 @@ dialog button{font:500 14px/1 var(--sans);border:0;background:var(--card);paddin
 <section class="item" id="art" style="--c:var(--pink)" aria-labelledby="art-h">
   <div class="obj">
     <div class="scene" data-scene="art" data-w="1000" data-h="1250">
-      <img src="img/scene_art.webp" alt="The painting corner up close: Kevin's oil portrait on a pale wood easel, the Academic Medicine cover and Low Tide on the wall, the chin-on-hand portrait and the woman with tomatoes leaning below." width="1000" height="1250" loading="lazy">
+      <img src="img/scene_art.webp" alt="The painting corner up close in morning light: a low oatmeal cabinet on a chrome frame with Low Tide hung above it, the chin-on-hand portrait leaning on its glass top beside a jar of brushes and the Academic Medicine issue with Kevin's cover on a stand, books, a vase and a paint box on its open shelf, the woman with tomatoes leaning against its doors, and his oil portrait on a dark easel turned in beside it, and three small oil studies after Sargent leaning against the cabinet doors." width="1000" height="1250" loading="lazy">
     </div>
-    <dl><dt>Works</dt><dd>5 paintings, nos. 01–05</dd><dt>Medium</dt><dd>Digital, oil on panel</dd><dt>Published</dt><dd>Cover, <i>Academic Medicine</i>, Aug. 2025</dd></dl>
+    <dl><dt>Works</dt><dd>5 paintings, nos. 01–05</dd><dt>Medium</dt><dd>Digital, oil, mixed media</dd><dt>Published</dt><dd>Cover, <i>Academic Medicine</i>, Aug. 2025</dd></dl>
   </div>
   <div class="body">
     <h2 id="art-h" tabindex="-1">Art <span class="it" aria-hidden="true">01–05</span></h2>
-    <p class="lede">Paintings, digital and oil.</p>
+    <p class="lede">Paintings: digital, oil and mixed media.</p>
     <div class="published" id="published">
-      <a href="https://academic.oup.com/academicmedicine/article/100/8/909/8361588" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/art/academic-medicine-2025-08.webp" alt="The August 2025 cover of Academic Medicine, Volume 100, Number 8, showing Kevin's painting of a figure with a flowerpot head." width="400" height="535" loading="lazy"></a>
+      <a href="https://academic.oup.com/academicmedicine/article/100/8/909/8361588" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/art/academic-medicine-2025-08.webp" alt="The August 2025 cover of Academic Medicine, Volume 100, Number 8, showing Kevin's painting Silent Blooms, Silent Struggles, a figure with a flowerpot head." width="400" height="535" loading="lazy"></a>
       <div><p class="cr">Cover art for <i>Academic Medicine</i>, the journal of the Association of American Medical Colleges.</p>
-        <p class="dt">No. 04 · August 2025 · Volume 100, Number 8</p>
+        <p class="dt">No. 04 · <i>Silent Blooms, Silent Struggles</i> · Mixed media, 2024</p>
+        <p class="dt">August 2025 · Volume 100, Number 8</p>
         <p class="dt"><a class="out" href="https://academic.oup.com/academicmedicine/article/100/8/909/8361588" target="_blank" rel="noopener">Read it in <i>Academic Medicine</i><svg class="ne" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="vh"> (opens in a new tab)</span></a></p></div>
     </div>
     <ul class="works c2" id="art-works"></ul>
@@ -264,21 +285,24 @@ dialog button{font:500 14px/1 var(--sans);border:0;background:var(--card);paddin
 <section class="item" id="food" style="--c:var(--cocoa)" aria-labelledby="food-h">
   <div class="obj">
     <div class="scene" data-scene="food" data-w="1000" data-h="1250">
-      <img src="img/scene_food.webp" alt="The dining table up close: Kevin's Black Forest cake on a stand, his fig tart and apple rose tart, green hydrangeas in a ribbed vase, an orange mushroom lamp, and three plywood chairs on green, rust and blue steel frames; his food photos are taped to the wall." width="1000" height="1250" loading="lazy">
+      <img src="img/scene_food.webp" alt="The table at sunset, laid for two with the candles lit: spaghetti alle vongole in a red pot, Kevin's fig tart on a stand and his apple rose tart, a fennel and blood-orange salad, melon wrapped in prosciutto, roasted radishes and red wine, with two framed photos of the real birthday dinners and a printed birthday menu taped up on the wall behind." width="1000" height="1250" loading="lazy">
     </div>
-    <dl><dt>Dishes</dt><dd>6, nos. 06–11</dd></dl>
+    <dl><dt>Dishes</dt><dd>5, nos. 06–10</dd></dl>
   </div>
   <div class="body">
-    <h2 id="food-h" tabindex="-1">Food <span class="it" aria-hidden="true">06–11</span></h2>
+    <h2 id="food-h" tabindex="-1">Food <span class="it" aria-hidden="true">06–10</span></h2>
     <p class="lede">Things I've cooked and baked.</p>
-    <ul class="works c3" id="food-works"></ul>
+    <h3 class="works-h">Baked <span>06–08</span></h3>
+    <ul class="works c3" id="food-baked"></ul>
+    <h3 class="works-h">Dinners <span>09–10</span></h3>
+    <ul class="works c3" id="food-dinners"></ul>
   </div>
 </section>
 
 <section class="item" id="music" style="--c:var(--gold)" aria-labelledby="music-h">
   <div class="obj">
     <div class="scene" data-scene="music" data-w="1000" data-h="1250">
-      <img src="img/scene_music.webp" alt="The black mid-century spinet piano up close, with Kevin's Chopin record and a letter standing on its music stand." width="1000" height="1250" loading="lazy">
+      <img src="img/scene_music.webp" alt="The black upright piano at night, lit by its brass lamp, with the score of Kevin's Chopin étude open on the stand, a walnut metronome on top, a saxophone beside it and a floor lamp with a glossy oatmeal shade." width="1000" height="1250" loading="lazy">
     </div>
     <dl id="music-dl"></dl>
   </div>
@@ -292,28 +316,35 @@ dialog button{font:500 14px/1 var(--sans);border:0;background:var(--card);paddin
 
 <section class="contact" id="contact" aria-labelledby="contact-h">
   <div><h2 id="contact-h" tabindex="-1">Contact</h2><p>Email is the best way to reach me.</p></div>
-  <a class="mail" href="mailto:kli6480@gmail.com">kli6480@gmail.com</a>
+  <a class="mail" href="mailto:hello@kevinjli.ca">hello@kevinjli.ca</a>
 </section>
 </main>
 <footer class="mono"><span>© 2026 Kevin Li</span><a href="#top">Back to the top</a></footer>
 <dialog id="view" aria-label="Enlarged image"><div class="foot"><p class="cap mono"></p><form method="dialog"><button>Close</button></form></div></dialog>
-<script src="mockups.js?v=9"></script>
+<script src="mockups.js?v=10"></script>
 <script>
   const two = n => String(n).padStart(2, "0");
   const touch = matchMedia("(hover:none)").matches, reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
   // the cover has its own block above the grid, so the grid holds the other paintings
   Mock.works("art-works", Mock.ART.filter(a => !a.credit), it => `<span>${it.short}${it.desc ? `<span class="desc">${it.desc}</span>` : ""}</span><span class="mono">${it.no}</span>`);
-  const order = [1, 2, 0, 3, 4, 5];   // Black Forest, fig tart, apple rose first, in the same order as the hero
-  Mock.works("food-works", order.map((i, j) => ({ ...Mock.FOOD[i], no: two(6 + j) })), it => `<span>${it.short}</span><span class="mono">${it.no}</span>`, "ph", "(max-width:900px) 46vw, 19vw");
+  const order = [1, 2, 0, 3, 4];   // Black Forest, fig tart, apple rose first, in the same order as the hero
+  const dishes = order.map((i, j) => ({ ...Mock.FOOD[i], no: two(6 + j) })), dishCap = it => `<span>${it.short}${it.desc ? `<span class="desc">${it.desc}</span>` : ""}</span><span class="mono">${it.no}</span>`;
+  Mock.works("food-baked", dishes.slice(0, 3), dishCap, "ph", "(max-width:900px) 46vw, 19vw");      // the bakes
+  Mock.works("food-dinners", dishes.slice(3), dishCap, "ph", "(max-width:900px) 46vw, 19vw");      // the table photos
 
   // ---- recordings. To add one: put the file in assets/music and add a line here; the numbers and the list follow.
   //   len: its length as m:ss (shown before it loads, so nothing downloads until play).
   //   note: an optional line about the piece, shown under the title.  excerpt: true labels it as a snippet.
-  //   short: the name in the top bar while it plays.  sleeve: an optional picture of its record.
+  //   short: the name in the top bar while it plays.  pic: an optional square render of an object on a transparent ground (the étude's is the metronome from the piano).
   const TRACKS = [
-    { title: "Chopin, Étude in E major, Op. 10, No. 3", short: "Chopin, Op. 10, No. 3", by: "Kevin Li, piano", src: "assets/music/etude-op10-no3.m4a", len: "4:10", sleeve: "img/sleeve_feature.webp" },
+    { title: "Chopin, Étude in E major, Op. 10, No. 3", short: "Chopin, Op. 10, No. 3", by: "Kevin Li, piano", src: "assets/music/etude-op10-no3.m4a", len: "4:10", pic: "img/track_etude.webp", note: "Recorded July 2026." },
+    // waiting on the audio files (drop them in assets/music/ and uncomment; fill in len):
+    // { title: "Liszt, Liebestraum No. 3", short: "Liszt, Liebestraum No. 3", by: "Kevin Li, piano", src: "assets/music/liebestraum-3.m4a", len: "", note: "Recorded May 2025." },
+    // { title: "Debussy, Clair de lune", short: "Debussy, Clair de lune", by: "Kevin Li, piano", src: "assets/music/clair-de-lune.m4a", len: "", note: "Recorded April 2024." },
+    // { title: "Chopin, Ballade No. 1 in G minor, Op. 23", short: "Chopin, Ballade No. 1", by: "Kevin Li, piano", src: "assets/music/ballade-1.m4a", len: "", note: "Recorded December 2023." },
+    // { title: "Kosma, Autumn Leaves", short: "Autumn Leaves", by: "Kevin Li, saxophone", src: "assets/music/autumn-leaves.m4a", len: "", note: "Recorded January 2026." },
   ];
-  const FIRST = 12;   // music numbers carry on after the food (06–11)
+  const FIRST = 11;   // music numbers carry on after the food (06–10)
   TRACKS.forEach((t, i) => t.no = two(FIRST + i));
   const many = TRACKS.length > 1, nos = many ? `${TRACKS[0].no}–${TRACKS.at(-1).no}` : TRACKS[0].no;
   if (many) document.getElementById("music-nos").textContent = nos;   // a range only once there is more than one
@@ -324,7 +355,7 @@ dialog button{font:500 14px/1 var(--sans);border:0;background:var(--card);paddin
   const ICONS = `<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>`;
   const nb = s => s.replace(/ /g, " ");
   tracksEl.innerHTML = TRACKS.map(t => `<div class="track">
-      ${t.sleeve ? `<img class="sl" src="${t.sleeve}" alt="" width="640" height="533" loading="lazy" decoding="async">` : `<span class="sl"></span>`}
+      ${t.pic ? `<img class="sl" src="${t.pic}" alt="" width="480" height="480" loading="lazy" decoding="async">` : `<span class="sl"></span>`}
       <button class="play" type="button" aria-pressed="false" aria-label="Play ${nb(t.title)}">${ICONS}</button>
       <div class="name">${t.title}<small>${t.by}${t.excerpt ? " · excerpt" : ""}</small>${t.note ? `<span class="note">${t.note}</span>` : ""}</div>
       <span class="mono len">${t.len || ""}</span>
@@ -386,15 +417,17 @@ dialog button{font:500 14px/1 var(--sans);border:0;background:var(--card);paddin
   const A = Mock.ART, F = Mock.FOOD, COVER = "https://academic.oup.com/academicmedicine/article/100/8/909/8361588";
   const art = i => ({ no: A[i].no, kind: "Art", title: A[i].short, img: A[i].src, alt: A[i].alt, desc: A[i].desc });
   const food = (i, no) => ({ no, kind: "Food", title: F[i].short, img: F[i].src, alt: F[i].alt, desc: F[i].desc });
-  const etude = { no: TRACKS[0].no, kind: "Music", title: TRACKS[0].title, img: "img/cut_record.webp", desc: "Played and recorded by me.", act: "play", track: 0 };
+  const etude = { no: TRACKS[0].no, kind: "Music", title: TRACKS[0].title, img: "img/track_etude.webp", desc: "Played and recorded by me, July 2026.", act: "play", track: 0 };
   const cap = it => it.no ? `No. ${it.no} · ${it.title}` : it.title;
   const ITEMS = {
     easel: art(0), hand: art(1), seascape: art(2), oil: art(4),
-    journal: { ...art(3), img: "assets/art/academic-medicine-2025-08.webp", desc: "On the cover of Academic Medicine, August 2025, Volume 100, Number 8.", href: COVER },
+    journal: { ...art(3), img: "assets/art/academic-medicine-2025-08.webp", desc: "Mixed media, 2024. On the cover of Academic Medicine, August 2025.", href: COVER },
     cake: food(1, "06"), figtart: food(2, "07"), rosetart: food(0, "08"),
-    prints: { no: "09–11", kind: "Food", title: "Salmon, small plates, a table for friends", img: F[3].src, desc: "Three more dishes, taped to the wall.", goto: "#food-works" },
+    studies: { kind: "Art", title: "Three studies after Sargent", img: "assets/art/studies.webp", thumb: "assets/art/study-bow.webp",
+      alt: "Three small oil studies after John Singer Sargent portraits, on canvas board, side by side: a young man half in shadow, a fair-haired girl with a grey bow, and a dark-haired young woman on bare linen.",
+      desc: "Oil on canvas board, 2026. Studies after portraits by John Singer Sargent." },
+    meal: food(4, "10"),          // the dinner on the rendered table is the 2024 birthday dinner
     piano: etude, record: etude,
-    envelope: { kind: "Contact", title: "Write to me", img: "img/cut_envelope.webp", desc: "Email is the best way to reach me.", goto: "#contact" },
   };
   const playing = it => it.act === "play" && curI === it.track && !audio.paused;
   const verb = it => it.href ? "read the article" : it.act === "play" ? "play it" : it.goto ? `go to ${it.kind}` : "enlarge";
@@ -425,7 +458,7 @@ dialog button{font:500 14px/1 var(--sans);border:0;background:var(--card);paddin
       wrap.classList.add("seen"); host.classList.add("seen");
       if (cur !== k) {
         cur = k;
-        card.innerHTML = `${it.img ? `<div class="im${it.kind === "Food" ? " sq" : ""}"><img src="${Mock.at(it.img, 480)}" alt=""></div>` : ""}<div class="meta mono"><span>${it.no ? "No. " + it.no : ""}</span><span>${it.kind}</span></div>
+        card.innerHTML = `${it.img ? `<div class="im${it.kind === "Food" || it.kind === "Music" ? " sq" : ""}"><img src="${Mock.at(it.thumb || it.img, 480)}" alt=""></div>` : ""}<div class="meta mono"><span>${it.no ? "No. " + it.no : ""}</span><span>${it.kind}</span></div>
           <h3>${it.title}</h3>${it.desc ? `<p>${it.desc}</p>` : ""}<span class="go mono">${go(it)}</span>`;
         card.classList.toggle("noim", !it.img);
         card.classList.remove("show"); void card.offsetWidth;
@@ -458,7 +491,7 @@ dialog button{font:500 14px/1 var(--sans);border:0;background:var(--card);paddin
     keys.sort((p, q) => (boxes[p][0] + boxes[p][2]) - (boxes[q][0] + boxes[q][2])).forEach(k => {
       const b = document.createElement("button"); b.type = "button"; b.className = "hit" + (tagged.includes(k) ? " tagged" : "");
       b.style.zIndex = z[k]; b.innerHTML = `<span class="dot"></span>`; b.setAttribute("aria-label", label(ITEMS[k])); hits[k] = b;
-      // every object in the hero reappears in a room below, so there the four labels are the keyboard's way in;
+      // every object in the hero reappears in a room below, so there the three labels are the keyboard's way in;
       // and where two objects stand for one piece (the piano and the record on it) only the first is a tab stop
       const twin = Object.keys(hits).some(o => o !== k && ITEMS[o] === ITEMS[k]);
       if (quiet || twin) { b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); }
@@ -482,7 +515,7 @@ dialog button{font:500 14px/1 var(--sans);border:0;background:var(--card);paddin
     return layout;
   }
 
-  // ---- the hero: four section labels pinned to the render, and every thing in it can be pointed at like the rooms below
+  // ---- the hero: three section labels pinned to the render, and every thing in it can be pointed at like the rooms below
   const S = Mock.SPOTS.hero || {};
   const stage = document.querySelector(".hero .stage"), heroImg = stage.querySelector("img"), frame = stage.parentNode;
   const swipe = document.createElement("span"); swipe.className = "swipe mono"; swipe.textContent = touch ? "Swipe to look around, tap anything" : "Scroll sideways to look around"; frame.append(swipe);
