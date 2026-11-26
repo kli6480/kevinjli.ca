@@ -7,37 +7,32 @@
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch.png">
-<meta name="theme-color" content="#F2F1EE">
+<meta name="theme-color" content="#0E4435">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600&family=Libre+Caslon+Text:ital@1&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@600&text=%E6%9D%8E&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--page:#F2F1EE;--rule:#D6D3CD;--ink:#1C1B1A;--ink-3:#65625D;--tomato:#B4412A;--blue:#2E5C8C;--g:clamp(16px,3.2vw,48px)}
+/* the same table as the home page: green cloth, a cream slip of paper printed in green, red for the name */
+:root{color-scheme:light;--table:#0E4435;--paper:#FBF8EC;--ink:#17603C;--ink-2:#3F6E54;--stamp:#C92B26;--face:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Arial Rounded MT Bold",sans-serif}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;display:flex;flex-direction:column;background:var(--page);color:var(--ink);font:400 16px/1.55 "Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.bar{display:flex;align-items:center;padding:14px var(--g);border-bottom:1px solid var(--rule)}
-.brand{font:600 15px/1 "Schibsted Grotesk",sans-serif;text-decoration:none;letter-spacing:-.01em}
-.han{font-family:"Noto Sans TC",sans-serif;color:var(--tomato);margin-left:.25em}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px var(--g);max-width:720px}
-.code{font:12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em;color:var(--ink-3);margin:0 0 20px}
-h1{font-weight:600;font-size:clamp(36px,7vw,72px);line-height:1;letter-spacing:-.03em;margin:0 0 16px}
-p{margin:0 0 28px;font:italic 400 clamp(17px,2vw,20px)/1.45 "Libre Caslon Text",Georgia,serif;color:var(--ink-3)}
-.home{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:3px;align-self:flex-start}
-.home:hover{color:var(--tomato);border-color:var(--tomato)}
-footer{padding:24px var(--g) 36px;color:var(--ink-3);font:12px/1 "IBM Plex Mono",ui-monospace,monospace}
+body{margin:0;display:grid;place-items:center;padding:24px;background:var(--table);color:var(--ink);font:400 16px/1.5 var(--face)}
+::selection{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+main{width:min(100%,420px);padding:12px;background:var(--paper);transform:rotate(-.8deg);box-shadow:0 1px 1px rgba(0,0,0,.16),0 16px 30px -16px rgba(0,0,0,.45)}
+.in{border:1.5px solid var(--ink);outline:1px solid var(--ink);outline-offset:2px;padding:26px 24px 24px;text-align:center}
+.who{margin:0 0 14px;color:var(--stamp);font-weight:700;font-size:14px;letter-spacing:.26em;padding-left:.26em;text-transform:uppercase}
+h1{margin:0 0 10px;font-weight:700;font-size:28px;line-height:1.15;text-wrap:balance}
+p{margin:0 0 22px;color:var(--ink-2);text-wrap:balance}
+a.home{display:inline-block;padding:9px 22px;min-height:42px;background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none;transition:background-color 160ms linear}
+a.home:hover{background:color-mix(in srgb,var(--ink) 82%,#000)}
 </style>
 </head>
 <body>
-<header class="bar"><a class="brand" href="/">Kevin Li<span class="han" lang="zh-Hant">李</span></a></header>
-<main>
-  <p class="code">404</p>
+<main><div class="in">
+  <p class="who">Kevin Li</p>
   <h1>This page isn't here.</h1>
   <p>The link may be mistyped, or the page has moved.</p>
-  <a class="home" href="/">Back to the room <span aria-hidden="true">→</span></a>
-</main>
-<footer>© 2026 Kevin Li</footer>
+  <a class="home" href="/">Back to the menu</a>
+</div></main>
 </body>
 </html>

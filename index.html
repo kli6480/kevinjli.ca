@@ -4,540 +4,756 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kevin Li</title>
-<meta name="description" content="Things I've made.">
+<meta name="description" content="Kevin Li: art, food and music.">
 <link rel="canonical" href="https://kevinjli.ca/">
+<meta name="theme-color" content="#0E4435">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch.png">
-<meta name="theme-color" content="#F2F1EE">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kevinjli.ca/">
 <meta property="og:site_name" content="Kevin Li">
 <meta property="og:title" content="Kevin Li">
-<meta property="og:description" content="Things I've made.">
+<meta property="og:description" content="Art, food and music.">
 <meta property="og:image" content="https://kevinjli.ca/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A wood-panelled room holding Kevin Li's paintings, a table laid with his baking, and his piano.">
+<meta property="og:image:alt" content="Kevin Li's menu of paintings, dishes and a piano recording, an oil portrait on a cream card, and a glass lazy susan of covered dishes on a green table.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Libre+Caslon+Text:ital@0;1&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@600&text=%E6%9D%8E&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&text=%E8%8F%9C%E5%96%AE%E6%9D%8E%E7%95%AB%E9%A3%9F%E6%A8%82%E8%81%AF%E7%B5%A1&display=swap" rel="stylesheet">
 <style>
-/* A catalogue of only the things Kevin made. The hero is one render of his paintings, his table and his piano;
-   every room on the page works the same way: point at a thing to see the piece it stands for, click to open it.
-   The page is a gallery wall: a near-neutral white, so the paintings read true, dark ink, cards one step lighter. */
-:root{
-  color-scheme:light;
-  --floor:#E9E7E3; --dish:#E9E7E3; --page:#F2F1EE; --card:#FAF9F7; --rule:#D6D3CD;
-  --ink:#1C1B1A; --ink-2:#45433F; --ink-3:#65625D;
-  --tomato:#B4412A; --pink:#A24D66; --cocoa:#86562F; --gold:#7E6119; --blue:#2E5C8C;
-  --sans:"Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; --serif:"Libre Caslon Text", Georgia, serif; --mono:"IBM Plex Mono", ui-monospace, monospace;
-  --han:"Noto Sans TC", sans-serif; --g:clamp(16px,3.2vw,48px); --ease:cubic-bezier(.16,1,.3,1);
-}
-*{box-sizing:border-box} html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:inherit} img{display:block;max-width:100%}
-::selection{background:color-mix(in srgb,var(--gold) 45%,var(--page));color:var(--ink)}
-html{scrollbar-color:var(--rule) var(--page);caret-color:var(--gold)}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
-.it{font-family:var(--serif);font-style:italic;font-weight:400}
+  /* Mockup H: a dim sum order sheet and a lazy susan. Tick a line on the sheet and the dish comes to the table.
+     Table pattern: set data-pat on <body> to scattered (a few rabbits), rabbits (a close repeat), lattice, waves, coins, roundels, rice or plain, and data-str to 1, 2 or 3 for how strongly it shows.
+     Colour jobs: --ink is everything printed, --stamp is state only (what is in front of you, what is playing) and the 李 seal. */
+  :root{
+    --table:#0E4435; --tile:#0A3A2C; --paper:#FBF8EC;
+    --paper-tex:url("img/paper-002.webp") 0 0/397px 512px;   /* ambientCG Paper002 (CC0), greyscale, multiplied over --paper */ --ink:#17603C; --ink-2:#3F6E54; --stamp:#C92B26; --pen:#1A1A1A;
+    --lite:.09;
+    /* one rounded gothic throughout, after the diner's card Kevin sent: regular for entries, bold for labels and titles */
+    --face:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Arial Rounded MT Bold",sans-serif;
+    --head:var(--face); --head-st:normal; --head-w:700; --head-sp:.08em; --title-st:normal;
+    --num:var(--face); --num-w:900;
+    --han:"Zen Maru Gothic","Noto Sans TC","PingFang TC",sans-serif; --han-w:900;
+    --bold:700; --row:15px;
+    /* three durations: quick (hover, press, fades), standard (swaps, lids pointed at), slow (setting a dish down, lids coming off) */
+    --t1:160ms; --t2:320ms; --t3:520ms;
+    --ease:cubic-bezier(0.2, 0.7, 0.2, 1);
+    --coast:cubic-bezier(0.33, 1, 0.68, 1);   /* ease-out cubic: something pushed and slowing on friction, quick off the mark and an even, unhurried stop */
+  }
 
-.bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--g);border-bottom:1px solid var(--rule)}
-/* the frosted glass sits on a layer behind the bar, so the bar does not trap the phone's floating play control */
-.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb, var(--page) 88%, transparent);backdrop-filter:blur(10px)}
-.bar .brand{font:600 15px/1 var(--sans);text-decoration:none;letter-spacing:-.01em}
-.bar .brand .han{font-family:var(--han);color:var(--tomato);margin-left:.25em}
-.bar nav{justify-self:end;display:flex;gap:clamp(12px,2vw,26px);font-size:14px}
-.bar nav a{text-decoration:none;display:flex;gap:6px;align-items:baseline}
-.bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.bar nav .dot{width:7px;height:7px;border-radius:50%;background:var(--c);align-self:center}
-/* the recording that is loaded stays in reach from anywhere on the page */
-.np{margin-left:auto;display:flex;align-items:center;gap:9px;height:32px;padding:0 12px 0 5px;border:1px solid var(--rule);border-radius:999px;
-  background:var(--card);color:var(--ink);font:500 13px/1 var(--sans);cursor:pointer;transition:border-color .2s}
-.np[hidden]{display:none}
-.np:hover{border-color:var(--ink)}
-.np .ic{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center}
-.np .ic svg{width:9px;height:9px}
-.np .pause{display:none}.np.on .pause{display:block}.np.on .go{display:none}
-.np .eq{display:flex;gap:2px;align-items:flex-end;height:12px}
-.np .eq i{width:2px;height:12px;background:var(--gold);transform-origin:50% 100%;transform:scaleY(.3)}
-.np.on .eq i{animation:eq .9s var(--ease) infinite alternate}
-.np.on .eq i:nth-child(2){animation-delay:-.35s}.np.on .eq i:nth-child(3){animation-delay:-.65s}
-@keyframes eq{to{transform:scaleY(1)}}
-@media (prefers-reduced-motion:reduce){.np.on .eq i{animation:none;transform:scaleY(.7)}}
+  *{box-sizing:border-box}
+  html{color-scheme:light;scrollbar-color:color-mix(in srgb,var(--paper) 40%,var(--table)) var(--table)}
+  html,body{height:100%}
+  body{margin:0;background:var(--table);color:var(--paper);font:400 15px/1.45 var(--face);display:grid;grid-template-rows:minmax(0,1fr);height:100svh;overflow:hidden}
+  h1,h2,p{margin:0}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  ::selection{background:var(--ink);color:var(--paper)}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* hero */
-.hero{position:relative;display:flex;flex-direction:column;background:var(--floor);--hc:clamp(70px,9.2vw,148px)}
-/* the name and the room fit the window together: full width up to what's left under the name, trimming a little floor on wide screens */
-.hero .stage{position:relative;height:max(min(calc(100svh - 53px - var(--hc)),56.25vw),44vw);min-height:260px;overflow:hidden}
-.hero .stage > img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.hero .swipe{display:none}
-.hero-copy{display:flex;justify-content:space-between;align-items:baseline;gap:8px 32px;flex-wrap:wrap;min-height:var(--hc);
-  padding:clamp(16px,2.2vw,30px) var(--g) clamp(12px,1.4vw,20px);background:var(--page)}
-.hero-copy h1{margin:0;font:600 clamp(40px,6vw,96px)/.9 var(--sans);letter-spacing:-.04em}
-.hero-copy p{margin:0;font:400 clamp(16px,1.5vw,22px)/1.3 var(--serif);font-style:italic;color:var(--ink-2)}
-/* very wide, short windows: the whole room at the window's height, centred, rather than a room taller than the window */
-@media (min-aspect-ratio:2/1){.hero{max-width:calc((100svh - 53px - var(--hc)) * 16 / 9);margin-inline:auto}.hero .stage{height:calc(100svh - 53px - var(--hc))}}
-.skip{position:absolute;left:var(--g);top:-60px;z-index:60;padding:9px 12px;background:var(--ink);color:var(--card);font:600 14px/1 var(--sans);border-radius:3px;text-decoration:none;transition:top .2s}
-.skip:focus{top:10px}
-.frame{position:relative}
-.tag{position:absolute;transform:translate(-50%,-100%);text-decoration:none;display:flex;flex-direction:column;align-items:center;z-index:19}
-.tag .pill{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 9px;background:var(--card);border-radius:999px;
-  box-shadow:0 1px 0 rgba(0,0,0,.05),0 8px 20px -10px rgba(0,0,0,.35);font:500 13px/1 var(--sans);white-space:nowrap;transition:transform .4s var(--ease)}
-.tag .pill i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.tag .stem{width:1px;height:clamp(12px,2vw,28px);background:var(--ink);opacity:.5}
-.tag .pin{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card)}
-.tag:hover .pill,.tag:focus-visible .pill{transform:translateY(-3px)}
-/* section pages: the room stays beside the work while it scrolls past */
-.item{display:grid;grid-template-columns:minmax(300px,.9fr) 1.6fr;border-bottom:1px solid var(--rule)}
-#art{border-top:1px solid var(--ink)}
-.item .obj{position:sticky;top:53px;align-self:start;height:calc(100svh - 53px);display:grid;grid-template-rows:1fr auto;
-  padding:clamp(20px,2.6vw,36px) var(--g);background:linear-gradient(180deg,var(--page),var(--floor));border-right:1px solid var(--rule)}
-.item .obj img{align-self:center;justify-self:center;max-height:100%;width:auto;object-fit:contain}
-.item .obj:has(.scene){row-gap:clamp(14px,1.8vw,24px)}
-.item .obj .scene{position:relative;overflow:hidden;min-height:0;width:100%;aspect-ratio:4/5;align-self:center;background:var(--floor);
-  border-radius:clamp(14px,1.6vw,22px);box-shadow:0 22px 40px -24px rgba(0,0,0,.4)}          /* rounded and lifted: a window into the room, not a hard cut-out */          /* the whole frame, as composed: no side crop */
-.item .obj .scene img{width:100%;height:100%;max-height:none;object-fit:cover;display:block}
-/* point at an object in a room: the rest of the room dims and a catalogue card rises from the bottom.
-   Each object is a real button with a small resting dot, so it can be found, tabbed to and read aloud. */
-.hit{position:absolute;appearance:none;border:0;padding:0;margin:0;background:transparent;cursor:pointer;border-radius:6px;color:inherit}
-.hit:focus-visible{outline:2px solid var(--blue);outline-offset:2px;box-shadow:0 0 0 2px var(--card)}   /* a light ring under the blue, so it shows on the dark music room too */
-.hit .dot{position:absolute;right:clamp(3px,12%,10px);top:clamp(3px,12%,10px);width:10px;height:10px;border-radius:50%;background:var(--card);
-  box-shadow:0 0 0 1.5px var(--ink),0 2px 6px rgba(0,0,0,.35);transition:transform .3s var(--ease),background .2s}
-.hit:hover .dot,.hit:focus-visible .dot{background:var(--ink);transform:scale(1.25)}
-.hit.tagged .dot{display:none}
-.hint{position:absolute;left:10px;top:10px;z-index:15;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--card) 90%,transparent);
-  color:var(--ink-2);pointer-events:none;transition:opacity .4s}
-.seen > .hint{opacity:0}
-.frame > .hint{left:var(--g);top:16px}
-.veil{position:absolute;z-index:20;pointer-events:none;border-radius:8px;box-shadow:0 0 0 200vmax rgba(24,22,20,.22);opacity:0;transition:opacity .3s}
-.peek > .veil{opacity:1}
-.card{position:absolute;z-index:30;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:clamp(64px,24%,104px) 1fr;gap:0 14px;align-items:start;
-  background:var(--card);padding:10px 14px 12px 10px;pointer-events:none;box-shadow:0 18px 40px -20px rgba(0,0,0,.3);
-  opacity:0;transition:opacity .2s}
-.card.show{opacity:1;transform:none}
-.card .im{grid-row:span 4;overflow:hidden;background:var(--floor)}
-.card .im img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.card .im.sq img{aspect-ratio:1/1}
-.card .meta{display:flex;justify-content:space-between;color:var(--ink-3);padding-top:2px}
-.card h3{margin:4px 0 0;font:400 clamp(19px,1.6vw,24px)/1.08 var(--serif);letter-spacing:-.01em}
-.card p{margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--ink-2)}
-.card .go{margin-top:8px;color:var(--ink-3)}
-.card.noim{grid-template-columns:1fr}
-/* in the hero the card sits on the side away from the object */
-.frame > .card{right:auto;left:12px;bottom:12px;width:min(400px,calc(100% - 24px))}
-.frame > .card.r{left:auto;right:12px}
-@media (prefers-reduced-motion:reduce){.card,.veil{transition:opacity .15s}}
-.item .obj dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:13px;border-top:1px solid var(--rule);padding-top:14px}
-.item .obj dt{font-family:var(--mono);font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
-.item .obj dd{margin:0}
-.item .body{padding:clamp(28px,4vw,64px) var(--g) clamp(48px,7vw,100px)}
-.item h2{margin:0;font:600 clamp(52px,8vw,132px)/.88 var(--sans);letter-spacing:-.05em;outline:none}
-.item h2 .it{color:color-mix(in srgb,var(--c) 82%,var(--ink));letter-spacing:-.02em}   /* section colour, lifted toward the ink so it clears 3:1 on the page */
-.item .lede{margin:18px 0 0;max-width:30rem;font-size:18px;color:var(--ink-2)}
-.works{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;display:grid;gap:clamp(14px,1.6vw,22px)}
-.works.c2{grid-template-columns:repeat(2,1fr)} .works.c3{grid-template-columns:repeat(3,1fr)}
-.works li figure{margin:0}
-.works .ph{aspect-ratio:4/5;overflow:hidden;background:var(--floor)}
-#food .works .ph{aspect-ratio:1/1;border-radius:clamp(10px,1.2vw,16px)}          /* square, and rounded like the room close-ups */
-#food-baked .ph{background:var(--dish)}
-.works-h{display:flex;justify-content:space-between;align-items:baseline;margin:clamp(32px,4vw,56px) 0 0;padding-top:10px;border-top:1px solid var(--rule);
-  font:400 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-.works-h + .works{margin-top:clamp(14px,1.6vw,22px)}
-.works .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-.works li:hover .ph img{transform:scale(1.03)}
-.works figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:9px;font-size:13px;color:var(--ink-2)}
-.works figcaption .desc{display:block;margin-top:3px;color:var(--ink-3);max-width:36ch}
-@media (prefers-reduced-motion:reduce){.works .ph img,.tag .pill,.hit .dot,.skip{transition:none}}
-/* the published cover */
-.published{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:clamp(18px,2.4vw,32px);align-items:end;margin-top:clamp(28px,3.4vw,48px);
-  padding:clamp(16px,2vw,24px);background:var(--floor);scroll-margin-top:70px}
-.published img{width:100%;height:auto;box-shadow:0 1px 0 rgba(0,0,0,.06),0 18px 30px -18px rgba(0,0,0,.3)}
-.published .mono{color:var(--ink-3)}
-.published .cr{margin:8px 0 0;font:400 clamp(20px,2vw,28px)/1.25 var(--serif);max-width:28rem}
-.published .dt{margin:10px 0 0;color:var(--ink-2);font-size:14px}
-.published .ne{width:.62em;height:.62em;margin-left:.3em;vertical-align:.05em}
-.published .out{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}.published .out:hover{text-decoration-thickness:2px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.works.c2 li:last-child:nth-child(odd){grid-column:1/-1}
-/* recordings: one row each; the row that is loaded shows its progress bar */
-.tracks{margin-top:clamp(32px,4vw,56px);border-top:1px solid var(--ink)}
-.track{display:grid;grid-template-columns:auto auto 1fr auto;gap:8px 20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule)}
-.play{width:56px;height:56px;border-radius:50%;border:0;background:var(--ink);color:var(--card);cursor:pointer;display:grid;place-items:center}
-.play svg{width:18px;height:18px}.play .pause{display:none}.play[aria-pressed="true"] .pause{display:block}.play[aria-pressed="true"] .go{display:none}
-.track .name{font:500 21px/1.2 var(--sans);letter-spacing:-.015em}
-.track .name small{display:block;font:400 italic 17px/1.3 var(--serif);color:var(--ink-2);margin-top:3px}
-.track .len{color:var(--ink-3)}
-.track .sl{width:clamp(96px,9vw,132px);height:auto;aspect-ratio:1;margin:-10px 0}   /* the object on its own, transparent, with its own soft shadow */
-.track .note{display:block;margin:6px 0 0;font:400 14px/1.5 var(--sans);color:var(--ink-2);max-width:48ch}
-.track .err{grid-column:1/-1;margin:2px 0 0;font-size:14px;color:var(--ink)}
-.track .err::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tomato);margin-right:8px;vertical-align:1px}
-.track .err:empty{display:none}
-.bar-wrap{grid-column:1/-1;display:none;gap:8px;margin-top:8px}
-.track.on .bar-wrap{display:grid}
-.bar-wrap input{width:100%;accent-color:var(--tomato)}
-.bar-wrap .t{display:flex;justify-content:space-between;color:var(--ink-3)}
-/* contact: a heading and one line, set like the section ledes */
-.contact{padding:clamp(40px,5vw,72px) var(--g);border-top:1px solid var(--ink)}
-.contact h2{margin:0;font:600 clamp(28px,3vw,40px)/1 var(--sans);letter-spacing:-.03em}
-.contact p{margin:14px 0 0;font-size:18px;color:var(--ink-2)}
-.mail{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px;word-break:break-word}
-.mail:hover{color:var(--tomato);text-decoration-thickness:2px}
-footer{display:flex;justify-content:space-between;gap:16px;padding:24px var(--g) 36px;color:var(--ink-3)}
-footer a{text-decoration:none}
-dialog{border:0;padding:0;background:transparent;max-width:min(92vw,980px)} dialog::backdrop{background:rgba(242,241,238,.96)}
-dialog img{max-height:84vh;width:auto;margin:0 auto;box-shadow:0 1px 0 rgba(0,0,0,.06),0 18px 30px -18px rgba(0,0,0,.3)}
-dialog img.dish{border-radius:clamp(12px,1.4vw,18px);background:var(--dish);box-shadow:none}          /* the cut-out dishes sit on the same tile as in the grid */
-dialog .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px}
-dialog .cap{margin:0;color:var(--ink)} dialog form{margin:0}
-dialog button{font:500 14px/1 var(--sans);border:1px solid var(--rule);color:var(--ink);background:var(--card);padding:10px 14px;cursor:pointer}
+  .tiles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  /* table patterns: flat repeats, drawn in a lighter shade of the table. --str sets how strongly they show. */
+  [data-str="1"]{--str:1} [data-str="2"]{--str:1.9} [data-str="3"]{--str:3.3}
+  .tiles{--pat-o:calc(var(--lite) * var(--str))}
+  .tiles .l,.tiles .pl{fill:#fff;opacity:var(--pat-o)}
+  .tiles .pc{fill:none;stroke:var(--table);stroke-width:1.6}
+  .tiles .pf{fill:#fff;opacity:min(1,calc(var(--pat-o) * 2.6))}
+  .tiles .wf{fill:var(--table)}
+  .tiles .wv{fill:none;stroke:#fff;stroke-width:3;stroke-opacity:var(--pat-o)}
+  .tiles .wv2{fill:none;stroke:#fff;stroke-width:2.4;stroke-opacity:var(--pat-o)}
+  .tiles .rb{opacity:calc(var(--pat-o) * 1.15)}
+  .tiles .rsh{fill:#00140d}
+  .tiles .ro{fill:none;stroke:#e8f2ec;stroke-width:1.5;stroke-dasharray:1.6 .9;stroke-linecap:round}
+  .tiles .wl{fill:none;stroke:var(--table);stroke-width:1;stroke-linecap:round}
+  .tiles .ph{fill:#fff;opacity:var(--pat-o);font:var(--han-w) 26px/1 var(--han)}
 
-/* narrow screens: the line goes under the name */
-@media (max-width:700px){.hero-copy{flex-direction:column;gap:8px;min-height:0}}
-@media (max-width:900px){
-  .tag .pill{font-size:12px;padding:5px 9px 5px 7px}
-  /* one column: heading and line first, then the room, then the work */
-  .item{display:flex;flex-direction:column;padding-bottom:clamp(40px,8vw,64px)}
-  .item .body{display:contents}
-  .item .body > *{order:4;margin-left:var(--g);margin-right:var(--g)}
-  .item .body > h2{order:1;margin-top:clamp(32px,7vw,56px)}
-  .item .body > .lede{order:2;margin-bottom:20px}
-  .item .obj{order:3;position:relative;top:0;height:auto;min-height:0;border-right:0;padding-top:0;padding-inline:0;margin-inline:var(--g);align-self:stretch;background:none}
-  .item .obj img{max-height:42svh}
-  .item .obj .scene{aspect-ratio:auto;height:min(44svh,110vw)}
-  .works.c3{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:520px){.bar nav{gap:10px;font-size:13px}.bar nav .dot{display:none}.track{gap:8px 14px}.play{width:48px;height:48px}.track .name{font-size:18px}.track .name small{font-size:15px}
-  .track{grid-template-columns:auto 1fr auto}.track .sl{grid-column:1/-1;width:min(40%,150px);margin:0 0 6px}
-  /* phones: the control floats at the bottom corner, clear of the four links */
-  .np{position:fixed;right:var(--g);bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;height:44px;padding:0 16px 0 8px;font-size:14px;
-    box-shadow:0 1px 0 rgba(0,0,0,.05),0 12px 26px -12px rgba(0,0,0,.45)}
-  .np .ic{width:28px;height:28px}
-  body:has(.np:not([hidden])) footer{padding-bottom:92px}}
-/* phones: the room is a taller strip you swipe across */
-@media (max-width:700px){
-  .hero .stage{height:min(62svh,520px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
-  .hero .stage::-webkit-scrollbar{display:none}
-  .hero .stage > img{width:auto;height:100%;max-width:none;object-fit:fill}
-  .hero .swipe{display:block;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:25;
-    padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink-2);pointer-events:none;white-space:nowrap;transition:opacity .4s}
-  .moved > .swipe,.frame:has(> .card.show) > .swipe{opacity:0}
-  .frame > .hint{display:none}   /* the swipe line says it on phones */
-  .published{grid-template-columns:1fr;align-items:start}.published img{max-width:220px}
-  .item .obj:not(:has(.scene)){min-height:0}.item .obj:not(:has(.scene)) img{max-height:30svh}
-}
+  /* ---------- the tabletop ---------- */
+  .table{position:relative;z-index:1;min-height:0;display:grid;gap:18px;padding:18px clamp(12px,2vw,28px);
+    grid-template-columns:320px minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(140px,24svh,190px)}
+  .sheet{grid-column:1;grid-row:1}
+  .card{grid-column:1;grid-row:2}
+  .ticket{grid-column:2;grid-row:1}
+  .side{grid-column:2;grid-row:2}
+  /* wide screens: the card for the dish in front of you takes the middle, so the work is the biggest thing on the page. The order sheet lies
+     to its left; to its right is the near edge of the lazy susan, the rest of it running off the window, its seat facing the card */
+  @media (min-width:1100px){
+    .table{grid-template-columns:344px minmax(0,1fr) clamp(220px,18vw,320px);grid-template-rows:minmax(0,1fr) auto}
+    .sheet{grid-column:1;grid-row:1}
+    .card{grid-column:1;grid-row:2}
+    .ticket{grid-column:2;grid-row:1 / 3}
+    .side{grid-column:3;grid-row:1 / 3}
+  }
+
+  .paper{position:relative;z-index:2;color:var(--ink);background:var(--paper-tex),var(--paper);background-blend-mode:multiply;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 1px rgba(0,0,0,.14),0 16px 30px -16px rgba(0,0,0,.45)}
+
+  /* the order sheet, laid out like a dim sum card: label column, rows, stamp column */
+  .sheet{--ear:34px;--cut:polygon(1.5px 1px,100% 0,100% calc(100% - var(--ear)),calc(100% - var(--ear)) 100%,0.5px calc(100% - 1.5px));align-self:start;max-height:100%;display:flex;flex-direction:column;font-size:var(--row);line-height:1.3;
+    background:none;box-shadow:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.16)) drop-shadow(0 12px 14px rgba(0,0,0,.3))}
+  .sheet::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper-tex),var(--paper);background-blend-mode:multiply;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+    clip-path:var(--cut)}
+  .sheet::after{content:"";position:absolute;right:0;bottom:0;width:var(--ear);height:var(--ear);pointer-events:none;
+    clip-path:polygon(0 0,100% 0,0 100%);filter:drop-shadow(-2px -2px 2px rgba(0,0,0,.22));
+    background:linear-gradient(135deg,color-mix(in srgb,var(--paper) 90%,#000) 0,color-mix(in srgb,var(--paper) 97%,#000) 38%,color-mix(in srgb,var(--paper) 82%,#000) 50%)}
+  .sheet{transform:rotate(-0.8deg)}
+  .sheet-scroll{min-height:0;overflow:auto;padding:12px;clip-path:var(--cut);scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 45%,transparent) transparent}
+  .sheet-in{position:relative;background:var(--paper-tex),var(--paper);background-blend-mode:multiply}   /* same paper as the sheet behind it, stated here so the text has a real background */
+  .sheet-in{border:1.5px solid var(--ink);outline:1px solid var(--ink);outline-offset:2px}
+  .head{padding:12px 12px 10px;text-align:center;border-bottom:1.5px solid var(--ink)}
+  .name{font-family:var(--head);font-size:32px;line-height:1;font-weight:var(--head-w);font-stretch:var(--head-st);letter-spacing:var(--head-sp);text-transform:uppercase}
+  .who-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .name [lang]{font:700 25px/1 var(--han);color:var(--stamp);margin-left:.3em;letter-spacing:0}
+  .how{margin-top:7px;color:var(--ink-2);font-size:14px;line-height:1.4;text-wrap:balance}
+  .grp{display:grid;grid-template-columns:48px minmax(0,1fr);border-bottom:1.5px solid var(--ink)}
+  .lab{display:grid;place-content:center;justify-items:center;gap:3px;border-right:1.5px solid var(--ink);padding:6px 0}
+  /* square seal: line-height sets its width in vertical writing, so one character sits dead centre and two stack in a taller seal */
+  .lab b{font:var(--han-w) 16px/24px var(--han);writing-mode:vertical-rl;text-orientation:upright;width:24px;padding:4px 0;text-align:center;background:var(--ink);color:var(--paper);border-radius:3px}
+  .lab span{font-family:var(--head);font-stretch:var(--head-st);font-weight:var(--head-w);font-size:12px;letter-spacing:.04em;padding-left:.04em;text-transform:uppercase}
+  .row{transition:background-color var(--t1) linear;display:grid;grid-template-columns:20px minmax(0,1fr) 64px;gap:6px;align-items:center;width:100%;min-height:34px;padding:3px 6px 3px 7px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative}
+  .row + .row{border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+  /* each time a piece is served its line gets another 李 stamp, as a dim sum card is stamped when each dish arrives; they pile up, overlapping, to five */
+  .pile{position:relative;align-self:stretch;margin:-3px 0}
+  .seal{position:absolute;top:50%;width:23px;height:23px;margin-top:-11.5px;border-radius:50%;border:2px solid var(--stamp);color:var(--stamp);font:var(--han-w) 13px/19px var(--han);text-align:center;
+    opacity:var(--press);mix-blend-mode:multiply;transform:translate(var(--dy)) rotate(var(--tilt));animation:press var(--t1) var(--ease) both}
+  @keyframes press{from{opacity:0;transform:translate(var(--dy)) rotate(var(--tilt)) scale(1.45)}}
+  .row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+  .row:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+  .no{color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .row.cur .no{color:var(--stamp);font-weight:var(--bold)}
+  .ttl{text-wrap:balance}
+  .row.cur .ttl{font-weight:var(--bold)}
+  .i1{filter:url(#ink1)} .i2{filter:url(#ink2)} .i3{filter:url(#ink3)}
+  .text{transition:text-decoration-thickness var(--t1) linear;background:none;border:0;padding:8px 0;min-height:36px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+  .text:hover{text-decoration-thickness:3px}
+  .text:active{color:var(--ink-2)}
+  .mast{display:none}
+  .text:disabled{color:var(--ink-2);text-decoration:none;cursor:default}
+
+  /* the name card, as restaurants leave theirs in a dish by the till: cream stock printed in one red, as on the diner's card Kevin sent,
+     and only the seal, the name and the address, stacked in the middle. Business-card proportions (3.5 x 2 in); --u is 1/300 of its width. */
+  .card{align-self:end;justify-self:start;position:relative;z-index:2;width:min(100%,300px);aspect-ratio:7 / 4;margin:0 0 6px 8px;transform:rotate(-1.4deg);container-type:inline-size;
+    box-shadow:0 1px 1px rgba(0,0,0,.2),0 14px 24px -12px rgba(0,0,0,.55)}
+  .card-in{--u:calc(100cqi / 300);position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:calc(10 * var(--u));
+    background:var(--paper-tex),var(--paper);background-blend-mode:multiply;color:var(--stamp);font-family:var(--face)}
+  .card .who{font-weight:700;font-size:max(15px,calc(21 * var(--u)));letter-spacing:.26em;padding-left:.26em;line-height:1;text-transform:uppercase}
+  .card .addr{margin-top:calc(-4 * var(--u));color:var(--stamp);font-weight:500;font-size:max(13px,calc(15 * var(--u)));letter-spacing:.02em;white-space:nowrap;
+    text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:transparent;transition:text-decoration-color var(--t1) linear}
+  .card .addr:hover{text-decoration-color:currentColor}
+  .card :focus-visible{outline:1px solid var(--stamp);outline-offset:3px}
+  .namechop{display:block;width:calc(64 * var(--u));height:auto;transform:rotate(-3deg);overflow:visible}
+  .namechop .ink{fill:none;stroke:var(--stamp);stroke-linecap:round;stroke-linejoin:round}
+  .namechop .rim{stroke-width:8}
+  .namechop .ch{stroke-width:7}
+  .namechop .ro{fill:var(--stamp);stroke:var(--stamp)}   /* a rabbit's outline: every part drawn fat in ink, then filled with paper, leaving the outer edge */
+  .namechop .rf{fill:var(--paper);stroke:none}
+  .namechop .re{fill:var(--stamp);stroke:none}
+  /* laptops with short windows (a 1366 x 768 screen under browser bars): a smaller card and a tighter sheet, so both fit without the sheet scrolling */
+  @media (min-width:1100px) and (max-height:780px){
+    .card{width:240px}
+    .row{min-height:27px;padding-top:1px;padding-bottom:1px;line-height:1.2}
+    .head{padding:8px 12px 7px}
+  }
+
+  /* the served card: a small line for the section and its place in the order, the title printed large, the details, then the picture */
+  .ticket{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:14px 16px 12px;min-height:0;container:ticket / inline-size}
+  .tk{padding:0 2px 12px;border-bottom:1.5px solid var(--ink)}
+  .tk-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--ink-2);
+    font-family:var(--head);font-stretch:var(--head-st);font-weight:var(--head-w);font-size:13.5px;letter-spacing:.09em;text-transform:uppercase}
+  .tk-line b{font:var(--han-w) 14px/1 var(--han);letter-spacing:0;margin-right:.4em;color:var(--ink)}
+  .tk-what{margin-top:6px;min-width:0}
+  .tk-what h2{font-family:var(--head);font-stretch:var(--title-st);font-weight:500;font-size:clamp(26px,3.2vw,42px);line-height:1.04;letter-spacing:-.005em;text-wrap:balance;hyphens:auto;overflow-wrap:break-word}
+  @container ticket (max-width:300px){
+    .tk-what h2{font-size:clamp(21px,9cqi,28px)}
+  }
+  .tk-line > span,.tk-foot .text{white-space:nowrap}
+  .cells{display:flex;flex-wrap:wrap;gap:5px 14px;margin:7px 0 0}
+  .cells div{display:flex;align-items:baseline;gap:6px}
+  .cells dt{white-space:nowrap;font-family:var(--head);font-stretch:var(--head-st);font-weight:var(--head-w);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+  .cells dd{margin:0;font-size:15.5px;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+  .cells a{color:var(--ink)}
+  .tk-note{margin-top:6px;color:var(--ink-2);font-size:15px;line-height:1.35;max-width:62ch}
+  .tk-note:empty{display:none}
+  .frame{position:relative;min-height:0;margin:12px 0 4px;overflow:hidden}
+  .big{position:absolute;inset:0;transition:transform var(--t2) var(--ease),opacity var(--t2) var(--ease);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
+  .big img{display:block;min-width:0;min-height:0;max-width:100%;max-height:100%;width:auto;height:auto}
+  .tk-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--ink-2)}
+  .tk-foot .solid{min-height:40px;padding:8px 22px;font-size:15px}
+  .solid:disabled{background:color-mix(in srgb,var(--ink) 35%,var(--paper));cursor:default}
+  .solid:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .big .zoom{cursor:zoom-in;transition:transform var(--t1) var(--ease),box-shadow var(--t1) var(--ease)}
+  @media (hover:hover){.big .zoom:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.18),0 14px 24px -12px rgba(0,0,0,.45)}}
+  .big .zoom:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  /* the larger view: the picture alone on the dark of the table, its title and a way back underneath */
+  .look{border:0;padding:0;margin:0;width:100vw;height:100svh;max-width:none;max-height:none;background:none;color:var(--paper);cursor:zoom-out}
+  .look::backdrop{background:rgba(4,26,18,.9)}
+  .look[open]{animation:look-in var(--t1) var(--ease)}
+  @keyframes look-in{from{opacity:0}}
+  .look figure{margin:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:12px;padding:3svh 3vw 2svh}
+  .look img{display:block;min-height:0;max-width:100%;max-height:100%;width:auto;height:auto;align-self:center;box-shadow:0 24px 60px -24px rgba(0,0,0,.7)}
+  .look figcaption{display:flex;align-items:baseline;gap:28px;font-family:var(--head);font-stretch:var(--title-st);font-weight:var(--head-w);font-size:20px;letter-spacing:.02em}
+  .look .text{color:var(--paper);font-family:var(--face);font-weight:400;font-size:15px;letter-spacing:0}
+
+  /* the lazy susan */
+  .side{position:relative;min-width:0;min-height:0}
+  @media (min-width:1100px){.side{margin-right:calc(-1 * clamp(12px,2vw,28px));clip-path:inset(-50vh 0 -50vh -50vw)}}   /* up to the window edge, so the glass runs off it */
+  /* glass disc rendered in Blender (img/susan-glass.webp): lit from the upper left, so it stays still while the table turns beneath the dishes */
+  .susan{position:absolute;border-radius:50%;background:url("img/susan-glass.webp") center/104% no-repeat;
+    box-shadow:10px 16px 40px -20px rgba(0,0,0,.4)}
+  /* --rot is registered so it animates itself: the table and every vessel's counter-turn read the same in-between value */
+  @property --rot{syntax:"<angle>";inherits:true;initial-value:0deg}
+  .turn{position:absolute;inset:0;border-radius:50%;transform:rotate(var(--rot,0deg));transition:--rot var(--turn-ms,500ms) var(--coast);touch-action:none;cursor:grab}
+  .turn.held{cursor:grabbing;transition:none}
+  .slot{position:absolute;left:50%;top:50%}
+  /* each piece on its own dish round the lazy susan, in a vessel for its kind */
+  .dish{display:block;position:relative;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;
+    opacity:0;transform:scale(1.09);pointer-events:none;transition:opacity var(--t1) linear,transform var(--t2) var(--ease)}
+  /* set down: a dish arrives held a little above the glass, its shadow soft and well away from it, and lands as the shadow closes in underneath.
+     Picking one up runs the same thing backwards, faster. */
+  .dish.on{transition:opacity var(--t1) linear,transform var(--t3) var(--coast)}
+  .shades{position:absolute;inset:0;pointer-events:none}
+  .shade .v .sh{opacity:0;transform:translate(4%,5.5%) scale(1.05);transition:transform var(--t2) var(--ease),opacity var(--t2) var(--ease)}
+  .shade.on .v .sh{opacity:.6;transform:none;transition:transform var(--t3) var(--coast),opacity var(--t3) var(--coast)}
+  .dish.on{opacity:1;transform:none;pointer-events:auto}
+  @media (hover:hover){.dish.on:hover{transform:scale(1.04);transition:opacity var(--t1) linear,transform var(--t1) var(--ease)}}
+  .dish:focus-visible{outline:3px solid var(--paper);outline-offset:4px;box-shadow:0 0 0 9px var(--ink)}
+  .dish.cur{outline:3px solid var(--stamp);outline-offset:5px}
+  /* vessels are Blender renders lit by one low light from the upper left (img/v-*.webp). Each turns back against the table (--a + --rot)
+     so its light and shadow stay put while the dish travels round; photos and labels stay upright too. */
+  .v{position:absolute;inset:0;border-radius:50%;transform:rotate(calc(-1 * (var(--a,0deg) + var(--rot,0deg))))}
+  .v img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+  .v .sh,.v .vb,.v .vl{left:50%;top:50%;width:var(--w);height:var(--w);translate:-50% -50%}
+  .v .sh{--w:var(--shw);opacity:.6}
+  .v .vb,.v .vl{--w:var(--vw)}
+  .steamer{--vw:105.9%;--shw:213.6%}
+  .plate{--vw:106.3%;--shw:220%}
+  .bowl{--vw:103%;--shw:266.7%}
+  .teapot{--vw:133%;--shw:299%}
+  /* the picture sits on the steamer's paper liner, or in the plate's well */
+  .v .food,.v .well{position:absolute;border-radius:50%;overflow:hidden}
+  .v .food{inset:17%;box-shadow:inset 3px 4px 7px rgba(60,35,10,.45)}
+  .v .well{inset:19%;box-shadow:inset 2px 3px 5px rgba(0,0,0,.18)}
+  .v .food img,.v .well img{position:static;width:100%;height:100%;object-fit:cover}
+  /* lids lift off toward the light when the dish is in front of you */
+  .vl{transition:transform var(--t3) var(--ease),opacity var(--t2) var(--ease),filter var(--t3) var(--ease)}
+  /* a covered dish shows what is under it when you point at it, or at its line on the sheet: the lid lifts toward the light */
+  .dish.peek:not(.open) .v:not(.teapot) .vl{transform:translate(-22%,-24%);filter:drop-shadow(5px 7px 5px rgba(0,0,0,.32));
+    transition:transform var(--t2) var(--ease),filter var(--t2) var(--ease)}
+  .row.hot{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+  .open .steamer .vl{transform:translate(-9%,-12%) scale(1.1);opacity:0}
+  .open .teapot .vl{transform:translate(-13%,-11%);filter:drop-shadow(4px 6px 4px rgba(0,0,0,.35))}
+  /* every dish arrives covered; the cover comes off only for the one in front of you */
+  .open .bowl .vl,.open .plate .vl{transform:translate(-9%,-12%) scale(1.1);opacity:0}
+  .player{display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;align-items:center;gap:12px;width:100%;height:100%}
+  /* on the card the bowl sits on the paper with its lid on; the lid comes off while the recording plays, as it does on the table */
+  .bigbowl{position:relative;height:100%;max-height:250px;width:auto;aspect-ratio:1}
+  .bigbowl img{max-width:none;max-height:none}
+  .bigbowl .sh{opacity:.42;mix-blend-mode:multiply;mask-image:radial-gradient(closest-side,#000 30%,transparent 49%)}   /* the tall lid throws a long shadow: fade it before the card edge */
+  .bigbowl.playing .vl{transform:translate(-9%,-12%) scale(1.1);opacity:0}
+  .solid{transition:background-color var(--t1) linear;background:var(--ink);color:var(--paper);border:0;padding:9px 22px;min-height:42px;cursor:pointer;font-weight:var(--bold)}
+  .solid:hover{background:color-mix(in srgb,var(--ink) 82%,#000)}
+  .solid:active{background:var(--ink-2)}
+  /* the contact card: the teapot from the table, lid left ajar, and the address once underneath, sized so it always fits on one line */
+  .cells:empty{display:none}
+  .pot{display:grid;grid-template-columns:100%;justify-items:center;align-content:center;gap:clamp(22px,5svh,48px);width:100%;height:100%}
+  .seat{position:relative;width:min(60%,34svh);aspect-ratio:1}
+  .pot img{max-width:none;max-height:none}   /* the vessel layers overhang their seat on purpose (body 133%, shadow 299%) */
+  .pot .sh{opacity:.42;mix-blend-mode:multiply}   /* paper is lighter than the cloth, so the same shadow reads heavier here */
+  .pot .vl{transform:translate(-13%,-11%);filter:drop-shadow(4px 6px 4px rgba(0,0,0,.35))}
+  .mail{transition:text-decoration-thickness var(--t1) linear;font-size:min(26px,7.6cqi);font-weight:var(--bold);color:var(--ink);white-space:nowrap;text-underline-offset:.22em;text-decoration-thickness:1.5px}
+  .mail:hover{text-decoration-thickness:3px}
+  .big.two{grid-template-columns:minmax(0,1fr) minmax(0,24%);gap:12px}
+  .big .cover{box-shadow:0 1px 2px rgba(0,0,0,.2),0 10px 18px -10px rgba(0,0,0,.4)}
+  .ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;width:100%}
+  .ctl input{flex:1 1 140px;max-width:320px;min-height:32px;margin:0;accent-color:var(--stamp);cursor:pointer}
+  .ctl span{font-size:13.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .err{margin:0;color:var(--stamp);font-size:13.5px;text-align:center;max-width:44ch}
+  .err:empty{display:none}
+  .tk-note a{color:var(--ink)}
+
+  @media (prefers-reduced-motion:reduce){
+    .turn,.vl{transition:none} .seal{animation:none}
+    .dish.peek:not(.open) .v:not(.teapot) .vl{transform:none;filter:none;opacity:.3;transition:opacity var(--t1) linear}
+    /* dishes still fade in and out so the order is acknowledged, but nothing travels */
+    .dish,.dish.on{transform:none;transition:opacity var(--t1) linear}
+    .shade .v .sh{transform:none;transition:opacity var(--t1) linear}
+    .big{transition:opacity var(--t1) linear}
+    .look[open]{animation:none}
+  }
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  /* phones: who this is, then the near edge of the table with the dish in front of you, then its card; the order sheet last, a tap away from the top */
+  @media (max-width:640px){
+    body{height:auto;min-height:100svh;overflow:auto;display:block}
+    .table{gap:12px;padding:12px 12px 20px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 164px 70svh auto auto}
+    .mast{display:block;grid-column:1;grid-row:1;padding:9px}
+    .mast-in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:6px 12px;padding:10px 12px 9px;margin:3px;border:1.5px solid var(--ink);outline:1px solid var(--ink);outline-offset:2px}
+    .mast .head{display:contents;text-align:left}
+    .mast .name{grid-column:1;grid-row:1;font-size:30px}
+    .mast .who-h{position:static;display:block;width:auto;height:auto;overflow:visible;clip-path:none;margin-bottom:6px;color:var(--stamp);font-size:15px;letter-spacing:.26em}
+    .mast .text{grid-column:2;grid-row:1;color:var(--ink);padding:0;min-height:0;font-size:13.5px;position:relative}
+    .mast .text::after{content:"";position:absolute;inset:-12px -12px -10px}   /* a thumb-sized target round the short link */
+    .mast .how{grid-column:1 / -1;grid-row:2;margin:0;font-size:14px;line-height:1.4}
+    .row{min-height:44px}
+    .side{grid-column:1;grid-row:2;scroll-margin-top:12px}
+    .ticket{grid-column:1;grid-row:3}
+    .sheet{grid-column:1;grid-row:4;max-height:none;transform:rotate(-0.4deg);scroll-margin-top:12px}
+    .card{grid-column:1;grid-row:5;justify-self:center;width:min(100%,340px);margin:8px 0 0}
+    .turn{touch-action:pan-y}   /* a swipe up or down across the strip scrolls the page; sideways turns the table */
+    .sheet-scroll{overflow:visible}
+    .side{overflow:hidden}
+  }
+  /* a wide but very short window: let the page scroll instead of squeezing the picture */
+  @media (min-width:641px) and (max-height:560px){
+    body{height:auto;min-height:100svh;overflow:auto}
+    .table{height:560px}
+  }
 </style>
 </head>
-<body>
-<a class="skip" href="#art">Skip to Art</a>
-<header class="bar">
-  <a class="brand" href="#top">Kevin Li<span class="han">李</span></a>
-  <button class="np" type="button" hidden><span class="ic"></span><span class="np-t"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-  <nav aria-label="Sections">
-    <a href="#art" style="--c:var(--pink)"><span class="dot"></span>Art</a>
-    <a href="#food" style="--c:var(--cocoa)"><span class="dot"></span>Food</a>
-    <a href="#music" style="--c:var(--gold)"><span class="dot"></span>Music</a>
-    <a href="#contact" style="--c:var(--tomato)"><span class="dot"></span>Contact</a>
-  </nav>
-</header>
+<body data-pat="plain" data-str="1">
 
-<main id="top">
-<section class="hero" aria-label="Kevin Li">
-  <div class="hero-copy">
-    <h1>Kevin Li</h1>
-    <p>Things I've made.</p>
-  </div>
-  <div class="frame">
-  <div class="stage" data-w="2400" data-h="1350" data-top="1" data-pan="1">
-    <img src="img/hero.webp" alt="A wood-panelled room with a ribbed teal-blue carpet, in three parts. On the left, Kevin's paintings around a low oatmeal cabinet: Low Tide hung above it, the Academic Medicine issue with his cover on a stand, the woman with tomatoes on the floor against its doors, and his oil portrait on a dark easel turned in beside it. In the middle, a round table laid for two on a round rug under a black pendant, with spaghetti in a red pot, his fig tart and apple rose tart, a fennel salad, candles and red wine, and a loose cluster from the real birthday dinners on the wall above: two framed photos and a printed menu taped up beside them. On the right, a black upright piano with the score of his Chopin étude open on the stand, a brass piano lamp and a walnut metronome, a saxophone and a floor lamp with a glossy oatmeal shade." width="2400" height="1350" fetchpriority="high">
-  <a class="tag" data-k="oil" href="#art" style="--c:var(--pink)"><span class="pill"><i></i>Art</span><span class="stem"></span><span class="pin"></span></a>
-  <a class="tag" data-k="figtart" href="#food" style="--c:var(--cocoa)"><span class="pill"><i></i>Food</span><span class="stem"></span><span class="pin"></span></a>
-  <a class="tag" data-k="record" href="#music" style="--c:var(--gold)"><span class="pill"><i></i>Music</span><span class="stem"></span><span class="pin"></span></a>
-  </div>
-  </div>
-</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- rubber-stamp ink: edges roughened a little, and patches where the ink did not take -->
+  <filter id="ink1" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".24" numOctaves="3" seed="8"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6 0 0 0 4.15" result="holes"/><feComposite in="rough" in2="holes" operator="in"/></filter>
+  <filter id="chop" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".13" numOctaves="3" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 0 0 6.1" result="holes"/><feComposite in="rough" in2="holes" operator="in"/></filter>
+  <filter id="ink2" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="3" seed="21"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6.5 0 0 0 4.4" result="holes"/><feComposite in="rough" in2="holes" operator="in"/></filter>
+  <filter id="ink3" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="3" seed="34"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -5.5 0 0 0 3.9" result="holes"/><feComposite in="rough" in2="holes" operator="in"/></filter>
+</svg>
+<svg class="tiles" aria-hidden="true" focusable="false">
+  <defs id="pats"></defs>
+  <rect id="patbg" width="100%" height="100%" fill="none"/>
+</svg>
 
-<section class="item" id="art" style="--c:var(--pink)" aria-labelledby="art-h">
-  <div class="obj">
-    <div class="scene" data-scene="art" data-w="1000" data-h="1250">
-      <img src="img/scene_art.webp" alt="The painting corner up close in morning light: a low oatmeal cabinet on a chrome frame with Low Tide hung above it, a jar of brushes on its glass top beside the Academic Medicine issue with Kevin's cover on a stand, books, a vase and a paint box on its open shelf, the woman with tomatoes and three small oil studies after Sargent leaning against its doors, and his oil portrait on a dark easel turned in beside it." width="1000" height="1250" loading="lazy">
+<main class="table" id="stage">
+  <!-- phones only: the name and intro from the top of the sheet are moved in here by the script, so they come before the table -->
+  <header class="mast paper" id="mast"><div class="mast-in"><a class="text" href="#sheet">Order sheet</a></div></header>
+
+  <section class="sheet paper" id="sheet" aria-label="Order sheet">
+    <div class="sheet-scroll"><div class="sheet-in">
+      <div class="head">
+        <h1 class="name"><span class="who-h">Kevin Li<span class="vh">: </span></span>Menu<span lang="zh-Hant">菜單</span></h1>
+        <p class="how">I paint, cook and play piano. Pick a line, or turn the table.</p>
+      </div>
+      <div id="rows"></div>
+    </div></div>
+  </section>
+
+  <section class="ticket paper" id="ticket" aria-live="polite" aria-label="In front of you">
+    <header class="tk">
+      <p class="tk-line"><span><b id="th" aria-hidden="true"></b><span id="tk"></span></span><span id="tof"></span></p>
+      <div class="tk-what"><h2 id="ttl"></h2><dl class="cells" id="tf"></dl><p class="tk-note" id="tn"></p></div>
+    </header>
+    <div class="frame" id="frame"><div class="big" id="big"></div></div>
+    <footer class="tk-foot">
+      <button class="text" type="button" id="prev">Turn back</button>
+      
+      <button class="text" type="button" id="zoom" hidden>View larger</button>
+      <button class="solid" type="button" id="next">Next</button>
+    </footer>
+  </section>
+
+  <div class="side" id="side"><div class="susan" id="susan"><div class="turn" id="turn"></div></div></div>
+
+  <section class="card" id="contact" aria-label="Contact">
+    <div class="card-in">
+      <svg class="namechop" id="namechop" viewBox="0 0 200 200" aria-hidden="true" focusable="false"></svg>
+      <p class="who">Kevin Li</p>
+      <a class="addr" href="mailto:hello@kevinjli.ca">hello@kevinjli.ca</a>
     </div>
-    <dl><dt>Works</dt><dd>4 paintings, nos. 01–04</dd><dt>Medium</dt><dd>Digital, oil, mixed media</dd><dt>Published</dt><dd>Cover, <i>Academic Medicine</i>, Aug. 2025</dd></dl>
-  </div>
-  <div class="body">
-    <h2 id="art-h" tabindex="-1">Art <span class="it" aria-hidden="true">01–04</span></h2>
-    <p class="lede">Paintings: digital, oil and mixed media.</p>
-    <div class="published" id="published">
-      <a href="https://academic.oup.com/academicmedicine/article/100/8/909/8361588" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/art/academic-medicine-2025-08.webp" alt="The August 2025 cover of Academic Medicine, Volume 100, Number 8, showing Kevin's painting Silent Blooms, Silent Struggles, a figure with a flowerpot head." width="400" height="535" loading="lazy"></a>
-      <div><p class="cr">Cover art for <i>Academic Medicine</i>, the journal of the Association of American Medical Colleges.</p>
-        <p class="dt">No. 03 · <i>Silent Blooms, Silent Struggles</i> · Mixed media, 2024</p>
-        <p class="dt">August 2025 · Volume 100, Number 8</p>
-        <p class="dt"><a class="out" href="https://academic.oup.com/academicmedicine/article/100/8/909/8361588" target="_blank" rel="noopener">Read it in <i>Academic Medicine</i><svg class="ne" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="vh"> (opens in a new tab)</span></a></p></div>
-    </div>
-    <ul class="works c3" id="art-works"></ul>
-  </div>
-</section>
+  </section>
 
-<section class="item" id="food" style="--c:var(--cocoa)" aria-labelledby="food-h">
-  <div class="obj">
-    <div class="scene" data-scene="food" data-w="1000" data-h="1250">
-      <img src="img/scene_food.webp" alt="The table at sunset, laid for two with the candles lit: spaghetti alle vongole in a red pot, Kevin's fig tart on a stand and his apple rose tart, a fennel and blood-orange salad, melon wrapped in prosciutto, roasted radishes and red wine, with two framed photos of the real birthday dinners and a printed birthday menu taped up on the wall behind." width="1000" height="1250" loading="lazy">
-    </div>
-    <dl><dt>Dishes</dt><dd>5, nos. 05–09</dd></dl>
-  </div>
-  <div class="body">
-    <h2 id="food-h" tabindex="-1">Food <span class="it" aria-hidden="true">05–09</span></h2>
-    <p class="lede">Things I've cooked and baked.</p>
-    <h3 class="works-h">Baked <span>05–07</span></h3>
-    <ul class="works c3" id="food-baked"></ul>
-    <h3 class="works-h">Dinners <span>08–09</span></h3>
-    <ul class="works c3" id="food-dinners"></ul>
-  </div>
-</section>
-
-<section class="item" id="music" style="--c:var(--gold)" aria-labelledby="music-h">
-  <div class="obj">
-    <div class="scene" data-scene="music" data-w="1000" data-h="1250">
-      <img src="img/scene_music.webp" alt="The black upright piano at night, lit by its brass lamp, with the score of Kevin's Chopin étude open on the stand, a walnut metronome on top, a saxophone beside it and a floor lamp with a glossy oatmeal shade." width="1000" height="1250" loading="lazy">
-    </div>
-    <dl id="music-dl"></dl>
-  </div>
-  <div class="body">
-    <h2 id="music-h" tabindex="-1">Music <span class="it" id="music-nos" aria-hidden="true"></span></h2>
-    <p class="lede">Played and recorded by me.</p>
-    <div class="tracks" id="tracks"></div>
-    <audio id="audio" preload="none"></audio>
-  </div>
-</section>
-
-<section class="contact" id="contact" aria-labelledby="contact-h">
-  <h2 id="contact-h" tabindex="-1">Contact</h2>
-  <p>Email is the best way to reach me: <a class="mail" href="mailto:hello@kevinjli.ca">hello@kevinjli.ca</a></p>
-</section>
 </main>
-<footer class="mono"><span>© 2026 Kevin Li</span><a href="#top">Back to the top</a></footer>
-<dialog id="view" aria-label="Enlarged image"><div class="foot"><p class="cap mono"></p><form method="dialog"><button>Close</button></form></div></dialog>
-<script src="mockups.js?v=11"></script>
+
+<dialog class="look" id="look" aria-label="Larger view">
+  <figure><img id="lookimg" alt=""><figcaption><span id="lookttl"></span><button class="text" type="button" id="lookx">Close</button></figcaption></figure>
+</dialog>
+
 <script>
-  const two = n => String(n).padStart(2, "0");
-  const touch = matchMedia("(hover:none)").matches, reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  // the cover has its own block above the grid, so the grid holds the other paintings
-  Mock.works("art-works", Mock.ART.filter(a => !a.credit), it => `<span>${it.short}${it.desc ? `<span class="desc">${it.desc}</span>` : ""}</span><span class="mono">${it.no}</span>`, "ph", "(max-width:900px) 46vw, 19vw");
-  const order = [1, 2, 0, 3, 4];   // Black Forest, fig tart, apple rose first, in the same order as the hero
-  const dishes = order.map((i, j) => ({ ...Mock.FOOD[i], no: two(5 + j) })), dishCap = it => `<span>${it.short}${it.desc ? `<span class="desc">${it.desc}</span>` : ""}</span><span class="mono">${it.no}</span>`;
-  Mock.works("food-baked", dishes.slice(0, 3), dishCap, "ph", "(max-width:900px) 46vw, 19vw");      // the bakes
-  Mock.works("food-dinners", dishes.slice(3), dishCap, "ph", "(max-width:900px) 46vw, 19vw");      // the table photos
-
-  // ---- recordings. To add one: put the file in assets/music and add a line here; the numbers and the list follow.
-  //   len: its length as m:ss (shown before it loads, so nothing downloads until play).
-  //   note: an optional line about the piece, shown under the title.  excerpt: true labels it as a snippet.
-  //   short: the name in the top bar while it plays.  pic: an optional square render of an object on a transparent ground (the étude's is the metronome from the piano).
-  const TRACKS = [
-    { title: "Chopin, Étude in E major, Op. 10, No. 3", short: "Chopin, Op. 10, No. 3", by: "Kevin Li, piano", src: "assets/music/etude-op10-no3.m4a", len: "4:10", pic: "img/track_etude.webp", note: "Recorded July 2026." },
-    // waiting on the audio files (drop them in assets/music/ and uncomment; fill in len):
-    // { title: "Liszt, Liebestraum No. 3", short: "Liszt, Liebestraum No. 3", by: "Kevin Li, piano", src: "assets/music/liebestraum-3.m4a", len: "", note: "Recorded May 2025." },
-    // { title: "Debussy, Clair de lune", short: "Debussy, Clair de lune", by: "Kevin Li, piano", src: "assets/music/clair-de-lune.m4a", len: "", note: "Recorded April 2024." },
-    // { title: "Chopin, Ballade No. 1 in G minor, Op. 23", short: "Chopin, Ballade No. 1", by: "Kevin Li, piano", src: "assets/music/ballade-1.m4a", len: "", note: "Recorded December 2023." },
-    // { title: "Kosma, Autumn Leaves", short: "Autumn Leaves", by: "Kevin Li, saxophone", src: "assets/music/autumn-leaves.m4a", len: "", note: "Recorded January 2026." },
+(() => {
+  const A = "assets/art/", F = "assets/food/";
+  const ARTICLE = "https://academic.oup.com/academicmedicine/article/100/8/909/8361588";
+  // k: section. t: title. s: shorter title for the sheet. f: labelled details. n: a note under them.
+  // at: the point of the picture kept in view when it is cropped to a round dish.
+  const P = [
+    { k: "Art",  t: "Woman with tomatoes", f: [["Medium", "Digital"], ["Year", "2025"]], img: A + "apples", w: 1600, h: 2000, at: "44% 30%",
+      alt: "Painting of a woman lying back on checked fabric with a tomato balanced on her forehead." },
+    { k: "Art",  t: "Untitled", f: [["Medium", "Oil on panel"], ["Size", "30 × 41 cm"], ["Year", "2024"]], img: A + "oil-portrait", w: 1200, h: 1600, at: "50% 26%",
+      alt: "Oil portrait of a young person with curly red hair, a pink scarf and a white shirt, against a green ground." },
+    { k: "Art",  t: "Silent Blooms, Silent Struggles", f: [["Medium", "Mixed media"], ["Year", "2024"]],
+      n: `Cover art for <i>Academic Medicine</i>, August 2025. <a href="${ARTICLE}" target="_blank" rel="noopener">Open the article<span class="vh"> (opens in a new tab)</span></a>`,
+      img: A + "flowerpot", w: 1120, h: 1260, at: "50% 42%", side: A + "academic-medicine-2025-08.webp",
+      alt: "A person whose head is a cracked terracotta flowerpot, with flowers, leaves, nerve cells and two small brains growing out of it, against a dark tangle of branches." },
+    { k: "Art",  t: "Low Tide", f: [["Medium", "Digital"], ["Year", "2026"]], n: "Printed at 28 × 43 cm for the silent auction at the International Congress on Academic Medicine.", img: A + "seascape", w: 1571, h: 2000, at: "50% 34%",
+      alt: "A pink and violet seascape at sunset, with five small figures standing in the shallows." },
+    { k: "Art",  t: "Three studies after Sargent", f: [["Medium", "Oil on canvas board"], ["Year", "2026"]], img: A + "studies", w: 2200, h: 1004, at: "50% 40%",
+      alt: "Three small oil studies after John Singer Sargent portraits, side by side: a young man half in shadow, a fair-haired girl with a grey bow, and a dark-haired young woman on bare linen." },
+    { k: "Food", t: "Fig and frangipane tart", f: [["With", "Mascarpone"], ["Occasion", "Stress baking"], ["Date", "September 2025"]], img: F + "fig-tart", w: 1200, h: 1200, at: "50% 58%",
+      alt: "Round frangipane tart on a white plate, covered in halved figs on mascarpone." },
+    { k: "Food", t: "Apple rose tart", f: [["Occasion", "Just because"], ["Date", "April 2024"]], img: F + "apple-rose", w: 1200, h: 1200, at: "50% 56%",
+      alt: "Tart of thinly sliced red-skinned apples arranged into one large rose, on a white plate in low sun." },
+    { k: "Food", t: "A table for friends", f: [["Occasion", "Birthday dinner"], ["Date", "February 2024"]], n: "Spaghetti alle vongole, fennel and citrus salad, and melon wrapped in prosciutto.", img: F + "table", w: 1080, h: 1080, at: "50% 46%",
+      alt: "A birthday dinner from above: spaghetti alle vongole in a red pot, a fennel and blood-orange salad, melon wrapped in prosciutto, clementines and candles." },
+    { k: "Food", t: "Salmon crudo", f: [["With", "Cilantro coconut sauce and chili oil"], ["Occasion", "Birthday dinner"], ["Date", "February 2025"]], img: F + "salmon", w: 1200, h: 1200, at: "50% 50%",
+      alt: "Salmon crudo with herbs, a green cilantro coconut sauce and chili oil." },
+    { k: "Music", t: "Chopin, Étude in E major, Op. 10, No. 3", s: "Chopin, Étude Op. 10 No. 3", f: [["Played by", "Kevin Li, piano"], ["Recorded", "July 2026"], ["Length", "4:10"]], src: "assets/music/etude-op10-no3.m4a", len: "4:10" },
   ];
-  const FIRST = 10;   // music numbers carry on after the food (05–09)
-  TRACKS.forEach((t, i) => t.no = two(FIRST + i));
-  const many = TRACKS.length > 1, nos = many ? `${TRACKS[0].no}–${TRACKS.at(-1).no}` : TRACKS[0].no;
-  if (many) document.getElementById("music-nos").textContent = nos;   // a range only once there is more than one
-  const instruments = [...new Set(TRACKS.map(t => t.by.split(", ").pop()))];
-  document.getElementById("music-dl").innerHTML = `<dt>Recordings</dt><dd>${TRACKS.length} recording${many ? "s" : ""} · No${many ? "s" : ""}. ${nos}</dd>` +
-    `<dt>Played on</dt><dd>${instruments.map(s => s[0].toUpperCase() + s.slice(1)).join(", ")}</dd>`;
-  const tracksEl = document.getElementById("tracks"), audio = document.getElementById("audio");
-  const ICONS = `<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>`;
-  const nb = s => s.replace(/ /g, " ");
-  tracksEl.innerHTML = TRACKS.map(t => `<div class="track">
-      ${t.pic ? `<img class="sl" src="${t.pic}" alt="" width="480" height="480" loading="lazy" decoding="async">` : `<span class="sl"></span>`}
-      <button class="play" type="button" aria-pressed="false" aria-label="Play ${nb(t.title)}">${ICONS}</button>
-      <div class="name">${t.title}<small>${t.by}${t.excerpt ? " · excerpt" : ""}</small>${t.note ? `<span class="note">${t.note}</span>` : ""}</div>
-      <span class="mono len">${t.len || ""}</span>
-      <p class="err" role="status"></p>
-      <div class="bar-wrap"><input type="range" min="0" max="1000" value="0" aria-label="Position in ${nb(t.title)}"><div class="t mono"><span class="cur">0:00</span><span>No. ${t.no}</span></div></div>
-    </div>`).join("");
-  const rows = [...tracksEl.querySelectorAll(".track")];
-  rows[0].querySelector(".play").dataset.land = "";   // the Music link lands here, ready to press
-  const np = document.querySelector(".np"); np.querySelector(".ic").innerHTML = ICONS;
-  np.addEventListener("click", () => toggle(curI));
-  let curI = 0, held = false;
-  const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${two(Math.floor(s % 60))}` : "–:––";
-  const listeners = new Set();   // hover cards that show "Playing" refresh through this
-  function sync() {
-    rows.forEach((r, j) => { const on = j === curI && !audio.paused, b = r.querySelector(".play");
-      b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", `${on ? "Pause" : "Play"} ${nb(TRACKS[j].title)}`); });
-    document.documentElement.classList.toggle("playing", !audio.paused);
-    const t = TRACKS[curI], on = !audio.paused;
-    np.hidden = !audio.getAttribute("src") || audio.ended;
-    np.classList.toggle("on", on); np.querySelector(".np-t").textContent = t.short || t.title;
-    np.setAttribute("aria-label", `${on ? "Pause" : "Play"} ${nb(t.title)}`);
-    listeners.forEach(f => f());
-  }
-  function toggle(i) {
-    rows.forEach(r => r.querySelector(".err").textContent = "");
-    if (i === curI && audio.getAttribute("src")) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
-    curI = i; audio.src = TRACKS[i].src; rows.forEach((r, j) => r.classList.toggle("on", j === i)); audio.play().catch(() => {});
-  }
-  rows.forEach((r, i) => {
-    r.querySelector(".play").addEventListener("click", () => toggle(i));
-    const seek = r.querySelector("input");
-    seek.addEventListener("pointerdown", () => held = true); seek.addEventListener("pointerup", () => held = false);
-    seek.addEventListener("input", () => { if (i === curI && audio.duration) audio.currentTime = seek.value / 1000 * audio.duration; });
-  });
-  ["play", "pause"].forEach(ev => audio.addEventListener(ev, sync));
-  audio.addEventListener("ended", () => { if (curI + 1 < TRACKS.length) toggle(curI + 1); else sync(); });
-  audio.addEventListener("loadedmetadata", () => { rows[curI].querySelector(".len").textContent = fmt(audio.duration); });
-  audio.addEventListener("error", () => {
-    if (!audio.getAttribute("src")) return;
-    rows[curI].querySelector(".err").textContent = "This recording didn't load. Check your connection, then press play to try again.";
-    rows[curI].classList.remove("on"); audio.removeAttribute("src"); audio.load(); sync();
-  });
-  audio.addEventListener("timeupdate", () => {
-    const r = rows[curI], seek = r.querySelector("input");
-    r.querySelector(".cur").textContent = fmt(audio.currentTime);
-    if (!held && audio.duration) seek.value = Math.round(audio.currentTime / audio.duration * 1000);
-    seek.setAttribute("aria-valuetext", `${fmt(audio.currentTime)} of ${fmt(audio.duration)}`);
-  });
+  const HAN = { Art: "畫", Food: "食", Music: "樂", Contact: "聯絡" };
+  const N = P.length, two = n => String(n).padStart(2, "0");
+  const $ = id => document.getElementById(id);
+  const stage = $("stage"), side = $("side"), susan = $("susan"), turn = $("turn"), big = $("big"), rowsEl = $("rows");
+  const wideQ = matchMedia("(min-width: 1100px)"), phoneQ = matchMedia("(max-width: 640px)");
+  // On a phone the name and intro lead the page, above the table; elsewhere they head the order sheet. One heading, moved, never copied.
+  const head = document.querySelector(".head"), sheetIn = document.querySelector(".sheet-in"), mastIn = document.querySelector(".mast-in");
+  const placeHead = () => phoneQ.matches ? mastIn.prepend(head) : sheetIn.prepend(head);
+  placeHead(); phoneQ.addEventListener("change", placeHead);
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---- every picture of a room works the same way: point at (or tab to) a thing to see the piece, click to open it.
-  // Boxes are % of the render (Blender camera projection). The picture is cropped to fill its box (cover);
-  // the hero keeps its top edge and, on phones, becomes a strip you swipe across.
-  function frameOf(wrap) {
-    const W = wrap.clientWidth, H = wrap.clientHeight, w0 = +wrap.dataset.w, h0 = +wrap.dataset.h;
-    if (wrap.dataset.pan && matchMedia("(max-width:700px)").matches) return { dw: H * w0 / h0, dh: H, ox: 0, oy: 0, W, H, pan: true };
-    const s = Math.max(W / w0, H / h0), dw = w0 * s, dh = h0 * s;
-    return { dw, dh, ox: (W - dw) / 2, oy: wrap.dataset.top ? 0 : (H - dh) / 2, W, H };
-  }
-  const A = Mock.ART, F = Mock.FOOD, COVER = "https://academic.oup.com/academicmedicine/article/100/8/909/8361588";
-  const art = i => ({ no: A[i].no, kind: "Art", title: A[i].short, img: A[i].src, alt: A[i].alt, desc: A[i].desc });
-  const food = (i, no) => ({ no, kind: "Food", title: F[i].short, img: F[i].src, alt: F[i].alt, desc: F[i].desc });
-  const etude = { no: TRACKS[0].no, kind: "Music", title: TRACKS[0].title, img: "img/track_etude.webp", desc: "Played and recorded by me, July 2026.", act: "play", track: 0 };
-  const cap = it => it.no ? `No. ${it.no} · ${it.title}` : it.title;
-  const ITEMS = {
-    easel: art(0), seascape: art(1), oil: art(3),
-    journal: { ...art(2), img: "assets/art/academic-medicine-2025-08.webp", desc: "Mixed media, 2024. On the cover of Academic Medicine, August 2025.", href: COVER },
-    cake: food(1, "05"), figtart: food(2, "06"), rosetart: food(0, "07"),
-    studies: { kind: "Art", title: "Three studies after Sargent", img: "assets/art/studies.webp", thumb: "assets/art/study-bow.webp",
-      alt: "Three small oil studies after John Singer Sargent portraits, on canvas board, side by side: a young man half in shadow, a fair-haired girl with a grey bow, and a dark-haired young woman on bare linen.",
-      desc: "Oil on canvas board, 2026. Studies after portraits by John Singer Sargent." },
-    meal: food(4, "09"),          // the dinner on the rendered table is the 2024 birthday dinner
-    piano: etude, record: etude,
+  // ---- table patterns, drawn in a lighter shade of the table
+  const grains = (cx, cy) => Array.from({ length: 6 }, (_, k) => `<ellipse class="l" cx="${cx}" cy="${cy - 11.5}" rx="2.7" ry="6.6" transform="rotate(${k * 60} ${cx} ${cy})"/>`).join("") + `<circle class="l" cx="${cx}" cy="${cy}" r="1.7"/>`;
+  // lattice: four-lobed shapes in rows, every other row shifted half a step, each split by a fine cross with a small flower at its centre
+  const lobe = (x, y) => `<g transform="translate(${x} ${y})"><g class="pl"><circle cx="-13" r="12"/><circle cx="13" r="12"/><circle cy="-9" r="10.5"/><circle cy="9" r="10.5"/></g><path class="pc" d="M-27 0H27M0 -21V21"/><g class="pf"><ellipse rx="6.5" ry="2.4" transform="rotate(45)"/><ellipse rx="6.5" ry="2.4" transform="rotate(135)"/></g></g>`;
+  // waves: overlapping scales of concentric arcs, each row half hidden by the next
+  let waves = ""; for (let k = -2; k <= 4; k++) for (const x of (k % 2 ? [-36, 36, 108] : [0, 72])) waves += `<circle class="wf" cx="${x}" cy="${k * 18}" r="36"/>` + [33, 26, 19, 12, 5].map(r => `<circle class="wv" cx="${x}" cy="${k * 18}" r="${r}"/>`).join("");
+  // coins: interlocking circles, the linked-coin diaper, with a small diamond where they meet
+  const d = 56, cr = d / Math.SQRT2;
+  const coins = [[0, 0], [d, 0], [0, d], [d, d]].map(([x, y]) => `<circle class="wv2" cx="${x}" cy="${y}" r="${cr}"/><rect class="pl" x="${x - 4}" y="${y - 4}" width="8" height="8" transform="rotate(45 ${x} ${y})"/>`).join("");
+  // roundels: the family name in a double ring, alternating with a small rosette
+  const li = (x, y) => `<circle class="wv2" cx="${x}" cy="${y}" r="25"/><circle class="wv2" cx="${x}" cy="${y}" r="20.5" style="stroke-width:1"/><text class="ph" x="${x}" y="${y + 1}" text-anchor="middle" dominant-baseline="central">李</text>`;
+  const rosette = (x, y) => `<g class="pl" transform="translate(${x} ${y})">${Array.from({ length: 8 }, (_, k) => `<ellipse cy="-9.5" rx="3.6" ry="7.5" transform="rotate(${k * 45})"/>`).join("")}</g><circle class="wf" cx="${x}" cy="${y}" r="3"/>`;
+  // rabbits: five poses built from ellipses. Ears get a fine inner line and the eye is a hole, both in the table colour.
+  // Embroidered: each part is filled with satin stitches running across its short side, so the thread changes direction from body to head to ear;
+  // threads lying one way catch more light than the other, which gives the silk its sheen. A running stitch outlines the whole shape, and a soft
+  // shadow down and to the right lifts it off the cloth. Colours inside one rabbit are solid so overlapping parts do not double up.
+  const stitch = (id, rot, hi, mid, lo) => `<pattern id="${id}" width="1.5" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(${rot})"><rect width="1.5" height="10" fill="${lo}"/><rect x=".1" width="1.2" height="10" fill="${mid}"/><rect x=".35" width=".55" height="10" fill="${hi}"/></pattern>`;
+  const rab = parts => fc => { let shp = "", f = "", c = "";
+    for (const [t, cx, cy, rx, ry, a = 0] of parts) {
+      if (t === "eye") { c += `<circle class="wf" cx="${cx}" cy="${cy}" r="${rx}"/>`; continue; }
+      const geo = t === "c" ? `<circle cx="${cx}" cy="${cy}" r="${rx}"` : `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${a} ${cx} ${cy})"`;
+      shp += geo + "/>";
+      f += geo + ` fill="${t === "c" || rx >= ry ? "url(#st-a)" : "url(#st-b)"}"/>` + geo + ` fill="url(#sheen)"/>`;   // each section padded: lit near the top, darker at its rim
+      if (t === "ear") { const r = a * Math.PI / 180, dx = Math.sin(r), dy = -Math.cos(r), pt = k => `${(cx + dx * ry * k).toFixed(2)} ${(cy + dy * ry * k).toFixed(2)}`; c += `<path class="wl" d="M${pt(-0.35)} L${pt(0.62)}"/>`; }
+    }
+    return `<g class="rb"><g class="rsh" transform="translate(${0.8 * fc} 1.1)">${shp}</g><g class="ro">${shp}</g>${f}</g>${c}`; };
+  const POSE = {
+    sit: ([["e",-4,4,13,9.5],["c",-9,3,10],["e",5,4,6.5,8],["ear",-0.5,-11.5,2.5,8,-62],["e",9,-4,7.2,6.2,-12],["ear",3.5,-13,2.8,8.6,-40],["c",-19,0,3.2],["e",7.5,12.4,4.8,2],["eye",12.2,-5.2,1.05]]),
+    leap: ([["e",-1,0,14,7,-10],["e",-9,2,8.5,7.5],["e",-16,6.5,9.5,2.6,16],["e",9,1,6.5,5.5,-20],["e",14,6.5,7,2,36],["ear",2,-10.5,2.5,8.8,-74],["e",13.5,-6,6.8,5.6,-18],["c",-17,-4,3.2],["eye",16.6,-7.4,1.05]]),
+    ball: ([["c",0,3,11.5],["ear",-9,-15.5,2.4,7.4,-12],["e",-8,-6,6.3,5.6,20],["ear",-3.5,-15.5,2.6,8.2,14],["c",11,-1,3],["eye",-11.6,-6.4,1]]),
+    hop: ([["e",0,0,12.5,7.8,20],["c",-7,-4,8],["e",-14,-6.5,7.5,2.4,-30],["e",10.5,9.5,5.4,2,70],["e",13,3,6.4,5.6,10],["ear",6.5,-6,2.5,8.4,-44],["c",-14,-10,3],["eye",16,2,1]]),
+    sniff: ([["e",-2,2,15,7.5,4],["c",-10,0,8.5],["e",11,5,6.5,5.4,22],["ear",2,-5,2.4,8.6,-80],["e",9.5,10.5,4.6,1.8,8],["c",-21,-2,3],["eye",14,4,1]]),
   };
-  const playing = it => it.act === "play" && curI === it.track && !audio.paused;
-  const verb = it => it.href ? "read the article" : it.act === "play" ? "play it" : it.goto ? `go to ${it.kind}` : "enlarge";
-  const go = it => playing(it) ? `Playing · ${touch ? "tap" : "click"} to pause` : `${touch ? "Tap again" : "Click"} to ${verb(it)}`;
-  const label = it => `${it.no ? `No. ${it.no}, ` : ""}${it.title}. ${it.href ? "Read the article (opens in a new tab)" : it.act === "play" ? (playing(it) ? "Pause" : "Play") : it.goto ? `Go to ${it.kind}` : "Enlarge"}`;
-  function jump(sel) {
-    const t = document.querySelector(sel); if (!t) return;
-    t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-    setTimeout(() => { const h = t.querySelector("[data-land]") || t.querySelector("h2") || t.querySelector("button, a"); if (h) h.focus({ preventScroll: true }); }, reduced ? 0 : 450);
-  }
-  const MIN = touch ? 40 : 32;   // no target smaller than this, however small the thing is in the picture
-  const CORE = touch ? 1 : 0.7;  // with a mouse, only the middle 70% of an object answers, so passing over its edge does nothing
-  const REST = 220;              // and the cursor has to rest on it this long (ms) before the card shows
+  const RAB = Object.fromEntries(Object.entries(POSE).map(([k, v]) => [k, rab(v)]));
 
-  function room(wrap, boxes, host, { tagged = [], quiet = false, hint = false } = {}) {
-    const veil = document.createElement("div"); veil.className = "veil";
-    const card = document.createElement("div"); card.className = "card"; card.setAttribute("aria-hidden", "true");
-    let cur = null, timer = 0, wait = 0, lastTouch = false; const hits = {};
-    const map = b => { const f = frameOf(wrap); return [f.ox + b[0] / 100 * f.dw, f.oy + b[1] / 100 * f.dh, (b[2] - b[0]) / 100 * f.dw, (b[3] - b[1]) / 100 * f.dh, f]; };
-    const layout = () => Object.entries(hits).forEach(([k, h]) => {
-      const [x, y, w, hh, f] = map(boxes[k]), cx = x + w / 2, cy = y + hh / 2;
-      const bw = Math.max(w * CORE, MIN), bh = Math.max(hh * CORE, MIN), right = f.pan ? f.dw : f.W;   // grown around its centre, kept inside the picture
-      const l = Math.min(Math.max(cx - bw / 2, 0), right - bw), t = Math.min(Math.max(cy - bh / 2, 0), f.H - bh);
-      Object.assign(h.style, { left: l + "px", top: t + "px", width: bw + "px", height: bh + "px" });
-      // an object cropped out of view is skipped, not left as a stray target
-      h.hidden = !f.pan && (cx < 0 || cx > f.W || cy < 0 || cy > f.H);
-    });
-    function show(k) {
-      const it = ITEMS[k]; clearTimeout(timer); if (!it) return;
-      wrap.classList.add("seen"); host.classList.add("seen");
-      if (cur !== k) {
-        cur = k;
-        card.innerHTML = `${it.img ? `<div class="im${it.kind === "Food" || it.kind === "Music" ? " sq" : ""}"><img src="${Mock.at(it.thumb || it.img, 480)}" alt=""></div>` : ""}<div class="meta mono"><span>${it.no ? "No. " + it.no : ""}</span><span>${it.kind}</span></div>
-          <h3>${it.title}</h3>${it.desc ? `<p>${it.desc}</p>` : ""}<span class="go mono">${go(it)}</span>`;
-        card.classList.toggle("noim", !it.img);
-        const [x, y, w, h] = map(boxes[k]), p = 6;
-        Object.assign(veil.style, { left: (x - p) + "px", top: (y - p) + "px", width: (w + 2 * p) + "px", height: (h + 2 * p) + "px" });
-        if (host !== wrap) card.classList.toggle("r", x + w / 2 - wrap.scrollLeft < wrap.clientWidth / 2);
+  // ---- the name seal on the card: a rounded frame with two breaks, 凯 top right and 文 bottom left (a seal reads right column first),
+  //   and a rabbit from the cloth in each of the other corners, cut in outline. The ink filter roughens it like a real impression.
+  const outline = (parts, w, eye) => { let shp = "", dot = "";
+    for (const [t, cx, cy, rx, ry, a = 0] of parts) {
+      if (t === "eye") { dot += `<circle class="re" cx="${cx}" cy="${cy}" r="${eye}"/>`; continue; }
+      shp += t === "c" ? `<circle cx="${cx}" cy="${cy}" r="${rx}"/>` : `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${a} ${cx} ${cy})"/>`;
+    }
+    return `<g class="ro" stroke-width="${w * 2}">${shp}</g><g class="rf">${shp}</g>${dot}`; };
+  // 凱文 in small seal script, traced from the Shuowen forms on Wikimedia Commons (public domain): 凱 written as 豈, its ancient form, beside 几; 文 below left.
+  //   Every line, the rabbits' included, has the same weight. Where a stroke reaches the frame it runs into it (豈's top, 文's arm and both feet),
+  //   the sitting rabbit sits on the bottom edge and the leaping one pushes off the left, and the frame is broken beside the joins, as on a carved seal.
+  const KAI = "M126.0 9.0 Q 115.5 15.1 115.5 24.0 Q 115.7 33.0 124.1 39.4M118.1 26.0 Q 127.2 20.8 136.2 15.4M124.1 39.4 Q 133.1 36.2 141.0 31.1M104.0 46.8 H 147.0M116.2 56.4 H 135.3 Q 138.2 56.4 138.2 60.2 V 68.5 Q 138.2 72.4 135.3 72.4 H 116.2 Q 113.3 72.4 113.3 68.5 V 60.2 Q 113.3 56.4 116.2 56.4 ZM120.7 72.4 V 97.0M130.3 72.4 V 97.0M104.5 97.0 H 146.5 M152.0 98.0 Q 153.2 77.1 153.2 50.1 V 32.8 Q 153.2 22.0 164.8 22.0 Q 176.1 22.0 176.1 32.8 V 68.1 Q 176.3 83.0 178.0 98.0";
+  const WEN = "M9 135L22 131.9 M55.7 104.0 V 116.6M22.0 131.9 Q 38.6 121.3 55.7 116.6M55.7 116.6 Q 76.5 120.6 94.0 129.6M34.9 124.6 Q 48.8 130.6 55.7 136.5 Q 70.0 148.5 76.9 162.8 Q 82.9 177.1 86.6 191.0M77.4 123.3 Q 62.6 129.9 55.7 136.5 Q 42.3 148.5 36.3 162.8 Q 31.2 177.1 29.4 191.0";
+  // the frame's breaks, measured along the rounded square from its top-left (x 33 on the top edge), clockwise: [where, how long]
+  const RIM = 4 * (182 - 48) + 2 * Math.PI * 24, BREAKS = [[100, 5], [258.7, 6], [404.4, 6], [537, 5]];
+  const rimDash = (() => { let at = 0, d = []; for (const [p, g] of BREAKS) { d.push(p - at, g); at = p + g; } d.push(RIM - at, 0); return d.map(n => n.toFixed(1)).join(" "); })();
+  const stampRab = (pose, x, y, k) => { const s = Math.abs(k); return `<g transform="translate(${x} ${y}) scale(${k} ${s})">${outline(POSE[pose], 7 / s, 3 / s)}</g>`; };
+  $("namechop").innerHTML = `<g filter="url(#chop)">
+    <rect class="ink rim" x="9" y="9" width="182" height="182" rx="24" stroke-dasharray="${rimDash}"/>
+    <path class="ink ch" d="${KAI}"/>
+    <path class="ink ch" d="${WEN}"/>
+    ${stampRab("leap", 57, 56, 1.5)}
+    ${stampRab("sit", 138, 161, -1.75)}</g>`;
+
+  // a half-drop repeat: rows of rabbits, every other row shifted half a step and turned to face the other way, two poses alternating along each row
+  const CS = 70, RH = 46, RTW = CS * 2, RTH = RH * 4;
+  const ROWS = [[["leap", 1, -6], ["sniff", 1, 0]], [["sit", -1, 0], ["ball", 1, 0]], [["hop", 1, 0], ["leap", 1, -6]], [["ball", 1, 0], ["sit", -1, 0]]];
+  // each rabbit is drawn into the tile and, where it crosses an edge, again on the far side so the repeat has no seams
+  const sew = (rows, cs, rh) => { const tw = cs * 2, th = rh * rows.length; let out = "";
+    rows.forEach((row, i) => row.forEach(([k, fc, r], j) => {
+      const x = cs * j + (i % 2 ? 0 : cs / 2), y = rh * (i + 0.5);
+      for (const ox of [-tw, 0, tw]) for (const oy of [-th, 0, th]) {
+        const X = x + ox, Y = y + oy; if (X < -30 || X > tw + 30 || Y < -30 || Y > th + 30) continue;
+        out += `<g transform="translate(${X} ${Y}) rotate(${r}) scale(${fc} 1)">${RAB[k](fc)}</g>`;
       }
-      wrap.classList.add("peek"); card.classList.add("show");
+    }));
+    return out; };
+  const rabbits = sew(ROWS, CS, RH);
+  // scattered: the same half-drop with one rabbit to a row and the rows further apart, so the cloth reads as cloth and the dishes lead
+  const SROWS = [[["leap", 1, -6]], [["sit", -1, 0]], [["hop", 1, 0]], [["ball", 1, 0]]], SCS = 70, SRH = 82;
+  const scattered = sew(SROWS, SCS, SRH);
+  $("pats").innerHTML =
+    `<radialGradient id="sheen" cx=".4" cy=".32" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#00140d" stop-opacity="0"/><stop offset="1" stop-color="#00140d" stop-opacity=".35"/></radialGradient>` +
+    stitch("st-a", 12, "#ffffff", "#c9ddd2", "#5f8a76") + stitch("st-b", 102, "#dbe9e1", "#a8c4b5", "#4f7c68") +
+    `<pattern id="p-rabbits" width="${RTW}" height="${RTH}" patternUnits="userSpaceOnUse" patternTransform="scale(1.8)">${rabbits}</pattern>` +
+    `<pattern id="p-scattered" width="${SCS * 2}" height="${SRH * SROWS.length}" patternUnits="userSpaceOnUse" patternTransform="scale(1.8)">${scattered}</pattern>` +
+    `<pattern id="p-lattice" width="64" height="88" patternUnits="userSpaceOnUse">${lobe(32, 22)}${lobe(0, 66)}${lobe(64, 66)}</pattern>` +
+    `<pattern id="p-waves" width="72" height="36" patternUnits="userSpaceOnUse">${waves}</pattern>` +
+    `<pattern id="p-coins" width="${d}" height="${d}" patternUnits="userSpaceOnUse">${coins}</pattern>` +
+    `<pattern id="p-roundels" width="128" height="128" patternUnits="userSpaceOnUse">${li(32, 32)}${li(96, 96)}${rosette(96, 32)}${rosette(32, 96)}</pattern>` +
+    `<pattern id="p-rice" width="92" height="92" patternUnits="userSpaceOnUse">${grains(23, 23)}${grains(69, 69)}</pattern>`;
+  $("patbg").setAttribute("fill", document.body.dataset.pat === "plain" ? "none" : `url(#p-${document.body.dataset.pat})`);
+
+  // ---- the sheet: one block per section, label column on the left as on a dim sum card
+  let html = "";
+  ["Art", "Food", "Music"].forEach(k => {
+    html += `<div class="grp" role="group" aria-label="${k}"><p class="lab"><b aria-hidden="true">${HAN[k]}</b><span>${k}</span></p><div>`;
+    P.forEach((p, i) => { if (p.k === k) html += `<button class="row" type="button" data-i="${i}"><span class="no" aria-hidden="true">${two(i + 1)}</span><span class="ttl" aria-hidden="true">${p.s || p.t}</span><span class="pile" aria-hidden="true"></span><span class="vh">No. ${two(i + 1)}, ${p.t}<span class="was"></span></span></button>`; });
+    html += `</div></div>`;
+  });
+  rowsEl.innerHTML = html;
+  const rows = [...rowsEl.querySelectorAll(".row")].sort((a, b) => a.dataset.i - b.dataset.i);
+
+  // ---- the dishes: each piece in its own vessel. Food in a bamboo steamer whose lid lifts when it is in front of you; art on porcelain with a green band;
+  //   art under a wide, low porcelain cover; music in a covered bowl with a blossom painted inside; the address as the teapot in the middle, since at dim sum you leave the lid ajar to call someone over.
+  const im = (c, f) => `<img class="${c}" src="img/v-${f}.webp" alt="" draggable="false">`;
+  const vessel = (p, i) => {
+    const pic = p.img && `<img src="${p.img}-480.webp" alt="" draggable="false" style="object-position:${p.at}">`;
+    return p.img && p.k === "Food" ? `<span class="v steamer">${im("vb", "steamer")}<span class="food">${pic}</span>${im("vl", "steamer-lid")}</span>`
+      : p.img ? `<span class="v plate">${im("vb", "plate")}<span class="well">${pic}</span>${im("vl", "plate-cover")}</span>`
+      : p.src ? `<span class="v bowl">${im("vb", "bowl")}${im("vl", "bowl-lid")}</span>`
+      : `<span class="v teapot">${im("vb", "teapot")}${im("vl", "teapot-lid")}</span>`;
+  };
+  const kind = p => p.img && p.k === "Food" ? ["steamer", "steamer-sh"] : p.img ? ["plate", "plate-sh"] : p.src ? ["bowl", "bowl-sh"] : ["teapot", "teapot-sh"];
+  // Shadows lie on the glass, under every dish: one layer for all of them, so one dish's shadow never paints over its neighbour.
+  const shades = document.createElement("div"); shades.className = "shades"; turn.append(shades);
+  const shadeSlots = P.map(p => {
+    const s = document.createElement("div"); s.className = "slot shade"; const [k, f] = kind(p);
+    s.innerHTML = `<span class="v ${k}">${im("sh", f)}</span>`; shades.append(s); return s;
+  });
+  const slots = P.map((p, i) => {
+    const s = document.createElement("div"); s.className = "slot";
+    s.innerHTML = `<button class="dish" type="button" tabindex="-1" aria-label="Bring No. ${two(i + 1)}, ${p.t}, round to me">${vessel(p, i)}</button>`;
+    turn.append(s);
+    return s;
+  });
+  const dishes = slots.map(s => s.firstChild);
+  // pointing at a dish lights its line on the sheet; pointing at a line (or tabbing to it) lifts that dish's lid
+  const peek = (i, on) => { dishes[i].classList.toggle("peek", on && dishes[i].classList.contains("on")); rows[i].classList.toggle("hot", on); };
+  dishes.forEach((d, i) => { d.addEventListener("pointerenter", e => e.pointerType === "mouse" && peek(i, true)); d.addEventListener("pointerleave", () => peek(i, false)); });
+  rows.forEach((r, i) => {
+    r.addEventListener("pointerenter", e => e.pointerType === "mouse" && peek(i, true)); r.addEventListener("pointerleave", () => peek(i, false));
+    r.addEventListener("focusin", () => peek(i, true)); r.addEventListener("focusout", () => peek(i, false));
+  });
+
+  // Places round the table. Up to eleven pieces share one ring; past that a second, smaller ring sits further in, as on a big banquet table, and both turn together.
+  // Each place has an angle from the seat (the place in front of you) and a distance from the centre. Dishes shrink a little if that is what it takes to keep them apart.
+  let PL = [], dir = [-1, 0], cur = -1, rot = 0, token = 0, S = 0;      // dir: which way the seat lies from the centre; rot: how far the table has turned, in degrees
+  const ordered = new Set(), at = new Array(N).fill(-1);                // at[i]: which place dish i sits at
+  // The tea goes in the middle, as it does on a real table: it does not travel round, and the rest are spaced round it.
+  const MID = P.findIndex(p => p.k === "Contact"), NR = N - (MID >= 0 ? 1 : 0), CENTRE = NR;   // CENTRE: the place after every ring place
+  const inMiddle = i => i === MID;
+  const wrap = a => ((a % 360) + 540) % 360 - 180;
+  const off = p => wrap(PL[p].a + rot);                                 // where place p is now, in degrees from the seat
+  const free = () => PL.map((_, p) => p).filter(p => !PL[p].mid && !at.includes(p)).sort((p, q) => PL[q].r - PL[p].r || Math.abs(off(p)) - Math.abs(off(q)) || off(q) - off(p))[0] ?? 0;   // outer ring first, nearest the seat
+  const put = i => { const q = PL[at[i]], t = `rotate(${q.a}deg) translate(${dir[0] * q.r}px,${dir[1] * q.r}px)`;
+    for (const s of [slots[i].style, shadeSlots[i].style]) { s.transform = t; s.setProperty("--a", `${q.a}deg`); } };
+  const spin = () => turn.style.setProperty("--rot", `${rot}deg`);
+  // how long a turn of d degrees takes: further turns coast longer, from a quick nudge to 0.6s for half the table
+  const coastMs = d => Math.round(Math.min(600, 300 + Math.abs(d) * 2.5));
+  const setCoast = d => { const ms = coastMs(d); turn.style.setProperty("--turn-ms", ms + "ms"); return ms; };
+  const ring = (n, r, half) => Array.from({ length: n }, (_, k) => ({ a: (k + (half ? .5 : 0)) * 360 / n, r }));
+  const apart = (n, r, s) => n < 2 || 2 * r * Math.sin(Math.PI / n) >= s * 1.08;
+
+  function layout() {
+    const w = side.clientWidth, h = side.clientHeight; let D, cx, cy;
+    if (wideQ.matches) {
+      // only the near edge of the table shows, at the right: one ring, big enough to keep the dishes apart, its seat on the left facing the card
+      S = Math.min(150, h * .17, w * .52); const r = Math.max(S * 1.08 / (2 * Math.sin(Math.PI / Math.max(NR, 2))), h * .3);
+      D = 2 * (r + S / 2 + 16); cx = D / 2 + 6; cy = h / 2; dir = [-1, 0];
+      PL = ring(NR, r);
+    } else {
+      // on a phone only the near edge of the table shows: one ring, made as big as it needs to be to keep the dishes apart
+      S = Math.min(124, w * .27, h - 34); const r = Math.max(S * 1.08 / (2 * Math.sin(Math.PI / Math.max(NR, 2))), w * .725 - S / 2 - 16, 300 - S / 2 - 16);
+      D = 2 * (r + S / 2 + 16); cx = w / 2; cy = D / 2 + 4; dir = [0, -1];
+      PL = ring(NR, r);
     }
-    function hide(now) {
-      clearTimeout(timer);
-      const off = () => { wrap.classList.remove("peek"); card.classList.remove("show"); cur = null; };
-      now ? off() : timer = setTimeout(off, 120);
-    }
-    function act(k) {
-      const it = ITEMS[k]; if (!it) return;
-      if (it.act === "play") toggle(it.track);
-      else if (it.href) window.open(it.href, "_blank", "noopener");
-      else if (it.goto) { hide(true); jump(it.goto); }
-      else Mock.view(it.img, it.alt, cap(it));
-    }
-    listeners.add(() => {
-      const it = cur && ITEMS[cur], g = card.querySelector(".go"); if (it && g) g.textContent = go(it);
-      Object.entries(hits).forEach(([k, b]) => { if (ITEMS[k].act === "play") b.setAttribute("aria-label", label(ITEMS[k])); });
-    });
-    const area = b => (b[2] - b[0]) * (b[3] - b[1]);
-    const keys = Object.keys(boxes).filter(k => ITEMS[k]);
-    // smaller objects sit above bigger ones (the desserts over the table); tab order runs left to right
-    const z = Object.fromEntries([...keys].sort((p, q) => area(boxes[q]) - area(boxes[p])).map((k, i) => [k, 1 + i]));
-    keys.sort((p, q) => (boxes[p][0] + boxes[p][2]) - (boxes[q][0] + boxes[q][2])).forEach(k => {
-      const b = document.createElement("button"); b.type = "button"; b.className = "hit" + (tagged.includes(k) ? " tagged" : "");
-      b.style.zIndex = z[k]; b.innerHTML = `<span class="dot"></span>`; b.setAttribute("aria-label", label(ITEMS[k])); hits[k] = b;
-      // every object in the hero reappears in a room below, so there the three labels are the keyboard's way in;
-      // and where two objects stand for one piece (the piano and the record on it) only the first is a tab stop
-      const twin = Object.keys(hits).some(o => o !== k && ITEMS[o] === ITEMS[k]);
-      if (quiet || twin) { b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); }
-      if (twin) b.classList.add("tagged");
-      b.addEventListener("pointerdown", e => lastTouch = e.pointerType === "touch");
-      b.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") { clearTimeout(wait); wait = setTimeout(() => show(k), REST); } });
-      b.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") { clearTimeout(wait); hide(); } });
-      b.addEventListener("focus", () => { if (!lastTouch) show(k); });
-      b.addEventListener("blur", () => hide());
-      // on a touch screen the first tap shows the card, the second opens the piece
-      b.addEventListener("click", () => { if (lastTouch && cur !== k) { show(k); return; } act(k); });
-      wrap.append(b);
-    });
-    wrap.addEventListener("click", e => { if (cur && !e.target.closest(".hit")) hide(true); });   // a tap on the wall puts the card away
-    document.addEventListener("keydown", e => { lastTouch = false; if (e.key === "Escape" && cur) hide(true); });
-    wrap.append(veil); host.append(card);
-    if (hint) { const h = document.createElement("span"); h.className = "hint mono"; h.textContent = touch ? "Tap something in the room" : "Point at something in the room"; host.append(h); }
-    const img = wrap.querySelector("img");
-    new ResizeObserver(layout).observe(wrap); img.complete ? layout() : img.addEventListener("load", layout);
-    document.addEventListener("click", e => { if (cur && !wrap.contains(e.target)) hide(true); });
-    return layout;
+    PL.push({ a: 0, r: 0, mid: true });
+    S = Math.round(S);
+    susan.style.cssText = `width:${D}px;height:${D}px;left:${cx - D / 2}px;top:${cy - D / 2}px`;
+    slots.forEach((s, i) => { for (const e of [s, shadeSlots[i]]) { e.style.width = e.style.height = S + "px"; e.style.margin = `${-S / 2}px 0 0 ${-S / 2}px`; } if (at[i] >= 0) put(i); });
+    spin();
   }
 
-  // ---- the hero: three section labels pinned to the render, and every thing in it can be pointed at like the rooms below
-  const S = Mock.SPOTS.hero || {};
-  const stage = document.querySelector(".hero .stage"), heroImg = stage.querySelector("img"), frame = stage.parentNode;
-  const swipe = document.createElement("span"); swipe.className = "swipe mono"; swipe.textContent = touch ? "Swipe to look around, tap anything" : "Scroll sideways to look around"; frame.append(swipe);
-  const tags = [...document.querySelectorAll(".tag[data-k]")];
-  function layoutHero() {
-    const f = frameOf(stage);
-    tags.forEach(a => {
-      const p = S[a.dataset.k]; if (!p) return;
-      const x = f.ox + p[0] / 100 * f.dw, y = f.oy + (p[1] - 0.6) / 100 * f.dh;
-      a.style.left = x + "px"; a.style.top = y + "px";
-      a.style.visibility = (f.pan || (x > 8 && x < f.W - 8 && y > 8 && y < f.H - 8)) ? "" : "hidden";
-    });
-    if (f.pan && !stage.dataset.centred && stage.scrollWidth > f.W) { stage.scrollLeft = (stage.scrollWidth - f.W) / 2; stage.dataset.centred = 1; }
+  // ---- the recording: one player, wired to whichever card is showing it
+  const audio = new Audio(); audio.preload = "none";
+  const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  const sync = () => { const b = $("play"), r = $("rec"); if (b) { b.textContent = audio.paused ? "Play" : "Pause"; b.setAttribute("aria-pressed", String(!audio.paused)); } if (r) r.classList.toggle("playing", !audio.paused); };
+  const tick = () => { const s = $("seek"), t = $("time"); if (s && audio.duration) { s.value = audio.currentTime / audio.duration * 100; t.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`; } };
+  audio.onplay = audio.onpause = audio.onended = sync; audio.ontimeupdate = tick;
+  audio.onerror = () => { const e = $("err"); if (e) e.textContent = "This recording didn't load. Check your connection, then press play to try again."; audio.removeAttribute("src"); sync(); };
+  function wire(p) {
+    const play = $("play"); if (!play) return;
+    play.onclick = () => { $("err").textContent = ""; if (audio.paused) { if (!audio.getAttribute("src")) audio.src = p.src; audio.play().catch(() => {}); } else audio.pause(); };
+    $("seek").oninput = e => { if (audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; };
+    sync(); tick();
   }
-  new ResizeObserver(layoutHero).observe(stage);
-  heroImg.complete ? layoutHero() : heroImg.addEventListener("load", layoutHero);
-  room(stage, S.boxes || {}, frame, { tagged: tags.map(a => a.dataset.k), quiet: true, hint: true });
-  let userPan = false; ["touchstart", "pointerdown", "wheel"].forEach(ev => stage.addEventListener(ev, () => userPan = true, { passive: true }));
-  stage.addEventListener("scroll", () => { if (userPan) frame.classList.add("moved"); }, { passive: true });
 
-  // ---- the three rooms
-  const SC = Mock.SPOTS.scenes || {};
-  document.querySelectorAll(".scene[data-scene]").forEach(wrap => room(wrap, SC[wrap.dataset.scene] || {}, wrap));
+  // the card's footer: turning needs two dishes
+  const foot = () => { $("prev").disabled = $("next").disabled = ordered.size < 2; };
+  function show(i) {
+    const p = P[i];
+    foot();
+    if (!p) { $("zoom").hidden = true; $("ttl").textContent = "Nothing is on the table"; $("tf").innerHTML = ""; $("tn").textContent = "Pick something on the sheet."; $("th").textContent = ""; $("tk").textContent = ""; $("tof").textContent = ""; big.innerHTML = ""; return; }
+    $("ttl").textContent = p.t; $("th").textContent = HAN[p.k]; $("tk").textContent = p.k; $("tof").textContent = `No. ${two(i + 1)} of ${N}`;
+    $("tf").innerHTML = p.f.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join(""); $("tn").innerHTML = p.n || "";
+    big.innerHTML = p.img
+      ? `<img class="zoom" tabindex="0" role="button" aria-label="View larger: ${p.t}" src="${p.img}-960.webp" srcset="${p.img}-640.webp 640w, ${p.img}-960.webp 960w, ${p.img}.webp ${p.w}w" sizes="(max-width:640px) 90vw, 55vw" width="${p.w}" height="${p.h}" alt="${p.alt}" draggable="false">` +
+        (p.side ? `<img class="cover zoom" tabindex="0" role="button" aria-label="View the journal cover larger" src="${p.side}" width="400" height="535" alt="The August 2025 cover of Academic Medicine, showing the painting.">` : "")
+      : p.src ? `<div class="player"><span class="bigbowl" id="rec"><span class="v bowl">${im("sh", "bowl-sh")}${im("vb", "bowl")}${im("vl", "bowl-lid")}</span></span><div class="ctl"><button class="solid" type="button" id="play" aria-pressed="false">Play</button><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Position in the recording"><span id="time">0:00 / ${p.len}</span></div><p class="err" id="err" role="status"></p></div>`
+      : `<div class="pot"><span class="seat"><span class="v teapot">${im("sh", "teapot-sh")}${im("vb", "teapot")}${im("vl", "teapot-lid")}</span></span><a class="mail" href="mailto:${p.mail}">${p.mail}</a></div>`;
+    big.classList.toggle("two", !!p.side);
+    $("zoom").hidden = !p.img;
+    wire(p);
+  }
+  function mark() { rows.forEach((r, j) => { r.classList.toggle("cur", j === cur); r.toggleAttribute("aria-current", j === cur); }); dishes.forEach((d, j) => { d.classList.toggle("cur", j === cur); d.classList.toggle("open", j === cur); }); }
+
+  // Turn the shortest way round so that dish i is at the seat, then serve it.
+  function bring(i, wait = 0) {
+    const my = ++token;
+    if (cur !== i) audio.pause();
+    cur = i; mark();
+    const run = () => {
+      if (my !== token) return;
+      const d = PL[at[i]].mid ? 0 : off(at[i]); rot -= d; const ms = setCoast(d); spin();
+      big.style.transition = "opacity var(--t1) linear"; big.style.opacity = 0;
+      // the card changes as the dish slows into the seat, not after it has stopped
+      setTimeout(() => my === token && serve(i), still() ? 150 : (Math.abs(d) > .5 ? Math.max(260, ms * .45) : 160));
+    };
+    wait ? setTimeout(run, wait) : run();
+  }
+  // another stamp on its line, placed a little differently each time; past five the pile is full
+  const seen = new Array(N).fill(0);
+  function stampRow(i) {
+    const n = ++seen[i], r = rows[i];
+    r.querySelector(".was").textContent = n === 1 ? ", seen" : `, seen ${n} times`;
+    if (n > 5) return;
+    const h = (i * 37 + n * 53) % 97, s = document.createElement("span");
+    s.className = `seal i${(i + n) % 3 + 1}`; s.textContent = "李";
+    s.style.cssText = `left:${(n - 1) * 10 + h % 5 - 2}px;--dy:0 ${h % 9 - 4}px;--tilt:${h % 37 - 18}deg;--press:${[.88, .74, .82, .7, .9][(i + n) % 5]}`;
+    r.querySelector(".pile").append(s);
+  }
+  function serve(i) {
+    show(i); stampRow(i);
+    const img = big.querySelector("img");
+    const ready = img && !img.complete ? Promise.race([img.decode().catch(() => {}), new Promise(r => setTimeout(r, 250))]) : Promise.resolve();
+    ready.then(() => {
+      if (cur !== i) return;
+      big.style.transition = "none"; big.style.transform = ""; big.style.opacity = 1;
+      if (still()) { big.style.opacity = 0; big.getBoundingClientRect(); big.style.transition = ""; big.style.opacity = 1; return; }
+      big.style.transform = "translateY(10px) scale(.985)"; big.style.opacity = 0; big.getBoundingClientRect();
+      big.style.transition = ""; big.style.transform = ""; big.style.opacity = 1;
+    });
+  }
+  function seatDish(i, p = inMiddle(i) ? CENTRE : free()) { at[i] = p; put(i); slots[i].getBoundingClientRect(); shadeSlots[i].getBoundingClientRect(); ordered.add(i); dishes[i].classList.add("on"); shadeSlots[i].classList.add("on"); dishes[i].tabIndex = 0; }
+  function order(i) {
+    seatDish(i); bring(i, still() ? 0 : 420);
+    // On a phone the sheet is below the card, so go back up to the table to watch it arrive, with its card underneath.
+    // (Only the near edge of the table shows there, so for the teapot in the middle go straight to its card.)
+    if (phoneQ.matches) (inMiddle(i) ? $("ticket") : side).scrollIntoView({ block: "start", behavior: still() ? "auto" : "smooth" });
+  }
+  // round the table from the seat; at the same angle the outer ring comes first
+  const pos = i => PL[at[i]].mid ? 1e6 : (off(at[i]) + 360.5) % 360;
+  // (the teapot in the middle has no place on the ring: it comes where it stands in TOUR, after the last dish, or at the end)
+  const round = () => {
+    const list = [...ordered].filter(i => !PL[at[i]].mid).sort((a, b) => pos(a) - pos(b) || PL[at[b]].r - PL[at[a]].r);
+    if (ordered.has(MID)) { const k = list.indexOf(TOUR[TOUR.indexOf(MID) - 1]); list.splice(k < 0 ? list.length : k + 1, 0, MID); }
+    return list;
+  };
+  function step(d) { const list = round(); if (list.length < 2) return; const k = Math.max(0, list.indexOf(cur)); bring(list[(k + d + list.length) % list.length]); }
+
+  // a line brings its dish round (or orders it, if it is not down yet); on a phone, where the sheet sits below the card, go up to the card
+  rowsEl.addEventListener("click", e => {
+    const r = e.target.closest(".row"); if (!r) return;
+    const i = +r.dataset.i;
+    if (!ordered.has(i)) return order(i);
+    if (i !== cur) bring(i);
+    if (phoneQ.matches) $("ticket").scrollIntoView({ block: "start", behavior: still() ? "auto" : "smooth" });
+  });
+  $("next").onclick = () => step(1);
+  $("prev").onclick = () => step(-1);
+  susan.addEventListener("wheel", e => { e.preventDefault(); if (!susan.dataset.lock) { susan.dataset.lock = 1; step(e.deltaY + e.deltaX > 0 ? 1 : -1); setTimeout(() => delete susan.dataset.lock, 340); } }, { passive: false });
+
+  // ---- turning the lazy susan by hand: it follows the pointer, then settles on the nearest dish
+  let drag = null, dragged = false;
+  turn.addEventListener("pointerdown", e => {
+    if (e.button || !ordered.size) return;
+    const r = susan.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    drag = { cx, cy, last: Math.atan2(e.clientY - cy, e.clientX - cx), sum: 0, from: rot, on: false, trail: [[e.timeStamp, 0]] };
+  });
+  addEventListener("pointermove", e => {
+    if (!drag) return;
+    const a = Math.atan2(e.clientY - drag.cy, e.clientX - drag.cx); let d = (a - drag.last) * 180 / Math.PI;
+    d = ((d + 540) % 360) - 180; drag.last = a; drag.sum += d;
+    drag.trail.push([e.timeStamp, drag.sum]); while (drag.trail.length > 2 && e.timeStamp - drag.trail[0][0] > 90) drag.trail.shift();   // the last ~90 ms, for the speed at release
+    if (!drag.on && Math.abs(drag.sum) > 3) { drag.on = true; turn.classList.add("held"); token++; big.style.transition = "opacity var(--t1) linear"; big.style.opacity = .35; }
+    if (drag.on) turn.style.setProperty("--rot", `${drag.from + drag.sum}deg`);
+  });
+  const drop = () => {
+    if (!drag) return; const g = drag; drag = null;
+    if (!g.on) return;
+    dragged = true; setTimeout(() => dragged = false, 0);
+    turn.classList.remove("held");
+    // let go while it is still moving and it carries on, slowing on the bearing, and comes to rest with the nearest dish at the seat
+    const [t0, s0] = g.trail[0], [t1, s1] = g.trail[g.trail.length - 1];
+    const v = t1 - t0 > 8 && performance.now() - t1 < 60 ? (s1 - s0) / (t1 - t0) : 0;     // degrees per ms; none if the pointer had stopped before release
+    const r = g.from + g.sum, travel = still() ? 0 : Math.max(-300, Math.min(300, v * 260));
+    let best = -1, bestD = 1e9;
+    ordered.forEach(i => { if (PL[at[i]].mid) return; const d = wrap(PL[at[i]].a + r + travel); if (Math.abs(d) < Math.abs(bestD)) { bestD = d; best = i; } });
+    if (best < 0) { rot = r; setCoast(0); spin(); return; }                // only the teapot is down: nothing to bring round
+    rot = r + travel - bestD; const ms = setCoast(rot - r); spin();
+    const my = ++token; if (cur !== best) audio.pause(); cur = best; mark();
+    setTimeout(() => my === token && serve(best), still() ? 0 : Math.max(260, ms * .45));
+  };
+  addEventListener("pointerup", drop);
+  // the browser took the gesture (a phone scrolling the page): put the table back where it was and leave the card as it is
+  addEventListener("pointercancel", () => { if (drag?.on) { turn.classList.remove("held"); spin(); big.style.transition = "opacity var(--t1) linear"; big.style.opacity = 1; } drag = null; });
+  dishes.forEach((d, i) => d.addEventListener("click", () => { if (!dragged) bring(i); }));
+
+  // ---- the larger view: any picture on the card opens near the size of the window; a click, Esc or Close puts it back
+  const look = $("look"), lookImg = $("lookimg");
+  const enlarge = im => {
+    const p = P[cur]; if (!p) return;
+    const side = im.classList.contains("cover");
+    lookImg.removeAttribute("srcset"); lookImg.src = side ? p.side : p.img + ".webp";
+    if (!side) lookImg.srcset = `${p.img}-960.webp 960w, ${p.img}.webp ${p.w}w`, lookImg.sizes = "94vw";
+    lookImg.alt = im.alt; $("lookttl").textContent = side ? "Academic Medicine, August 2025" : p.t;
+    look.showModal();
+  };
+  big.addEventListener("click", e => { const im = e.target.closest(".zoom"); if (im) enlarge(im); });
+  big.addEventListener("keydown", e => { const im = e.target.closest(".zoom"); if (im && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); enlarge(im); } });
+  $("zoom").onclick = () => { const im = big.querySelector(".zoom"); if (im) enlarge(im); };
+  look.addEventListener("click", () => look.close());
+  const scrolls = () => document.scrollingElement.scrollHeight > innerHeight + 1;
+  addEventListener("keydown", e => {
+    if (look.open || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.matches("input,button,a,[role=button]")) return;
+    const vert = e.key === "ArrowDown" || e.key === "ArrowUp"; if (vert && scrolls()) return;   // where the page scrolls, up and down keep scrolling it
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); step(-1); }
+  });
+
+  // Only the near edge of the table shows, so the teapot in the middle is out of sight: it is reached from the sheet or by going round.
+  if (MID >= 0) slots[MID].style.visibility = shadeSlots[MID].style.visibility = "hidden";
+  new ResizeObserver(layout).observe(side); wideQ.addEventListener("change", layout);
+
+  // Open with everything already on the table, tea in the middle and the oil portrait in front of you, so nothing has to be ordered before it can be seen.
+  layout();
+  // They go round the ring in the order Next walks them: Art, Food, Music, Art, Food, Music…, a section skipped once it has run out, the address last.
+  // Within a section the lead pieces come first (the oil portrait and the journal cover, then a dinner for friends), then the rest in number order,
+  // so a reviewer meets every section in the first three pieces.
+  const find = f => P.findIndex(f);
+  const LEAD = [find(p => /oil-portrait$/.test(p.img || "")), find(p => p.side), find(p => /\/table$/.test(p.img || ""))].filter(i => i >= 0);
+  const queue = k => [...LEAD, ...P.map((_, i) => i)].filter((i, n, a) => P[i].k === k && a.indexOf(i) === n);
+  const Q = ["Art", "Food", "Music"].map(queue), TOUR = [];
+  while (Q.some(q => q.length)) Q.forEach(q => q.length && TOUR.push(q.shift()));
+  if (MID >= 0) TOUR.push(MID);
+  const FIRST = TOUR[0];
+  const opening = TOUR.filter(i => i !== MID);
+  if (MID >= 0) seatDish(MID);
+  opening.forEach((i, k) => still() || !k ? seatDish(i, k) : setTimeout(() => ordered.has(i) || (seatDish(i, at.includes(k) ? free() : k), mark(), foot()), k * 60));   // skipped if the visitor got there first
+  cur = FIRST; mark(); show(FIRST); stampRow(FIRST);
+})();
 </script>
 </body>
 </html>
