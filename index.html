@@ -6,7 +6,7 @@
 <title>Kevin Li</title>
 <meta name="description" content="Kevin Li: art, food and music.">
 <link rel="canonical" href="https://kevinjli.ca/">
-<meta name="theme-color" content="#0E4435">
+<meta name="theme-color" content="#EDEAE3">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch.png">
 <meta property="og:type" content="website">
@@ -25,11 +25,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&text=%E8%8F%9C%E5%96%AE%E6%9D%8E%E7%95%AB%E9%A3%9F%E6%A8%82%E8%81%AF%E7%B5%A1&display=swap" rel="stylesheet">
 <style>
   /* Mockup H: a dim sum order sheet and a lazy susan. Tick a line on the sheet and the dish comes to the table.
-     Table pattern: set data-pat on <body> to scattered (a few rabbits), rabbits (a close repeat), lattice, waves, coins, roundels, rice or plain, and data-str to 1, 2 or 3 for how strongly it shows.
+     Table: a white linen tablecloth (img/linen-tile.webp, generated) with pressed fold lines, under smooth white card. The old printed patterns
+     (data-pat on <body>: scattered, rabbits, lattice, waves, coins, roundels, rice) were drawn for the dark green table and stay off (plain).
      Colour jobs: --ink is everything printed, --stamp is state only (what is in front of you, what is playing) and the 李 seal. */
   :root{
-    --table:#0E4435; --tile:#0A3A2C; --paper:#FBF8EC;
-    --paper-tex:url("img/paper-002.webp") 0 0/397px 512px;   /* ambientCG Paper002 (CC0), greyscale, multiplied over --paper */ --ink:#17603C; --ink-2:#3F6E54; --stamp:#C92B26; --pen:#1A1A1A;
+    --table:#F2F0EA; --tile:#E9E6DE; --paper:#FEFDFA;
+    --paper-tex:none;   /* smooth card stock: no fibre texture, so it reads apart from the woven cloth */ --ink:#23201C; --ink-2:#6A625A; --stamp:#C92B26; --pen:#1A1A1A;
     --lite:.09;
     /* one rounded gothic throughout, after the diner's card Kevin sent: regular for entries, bold for labels and titles */
     --face:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Arial Rounded MT Bold",sans-serif;
@@ -186,7 +187,7 @@
   .big .zoom:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   /* the larger view: the picture alone on the dark of the table, its title and a way back underneath */
   .look{border:0;padding:0;margin:0;width:100vw;height:100svh;max-width:none;max-height:none;background:none;color:var(--paper);cursor:zoom-out}
-  .look::backdrop{background:rgba(4,26,18,.9)}
+  .look::backdrop{background:rgba(22,20,18,.92)}
   .look[open]{animation:look-in var(--t1) var(--ease)}
   @keyframes look-in{from{opacity:0}}
   .look figure{margin:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:12px;padding:3svh 3vw 2svh}
@@ -307,6 +308,20 @@
     body{height:auto;min-height:100svh;overflow:auto}
     .table{height:560px}
   }
+  /* the tablecloth: woven linen tile, two pressed fold lines each way, a soft unevenness where the cloth lies, and a faint warm cast so the white card sits on top */
+  .tiles{background:
+    linear-gradient(rgb(190 172 140/.09),rgb(190 172 140/.09)),
+    linear-gradient(90deg,transparent calc(25% - 16px),rgb(70 55 40/.035) calc(25% - 2px),rgb(255 255 255/.55) 25%,rgb(70 55 40/.02) calc(25% + 3px),transparent calc(25% + 14px)),
+    linear-gradient(90deg,transparent calc(75% - 16px),rgb(70 55 40/.035) calc(75% - 2px),rgb(255 255 255/.55) 75%,rgb(70 55 40/.02) calc(75% + 3px),transparent calc(75% + 14px)),
+    linear-gradient(180deg,transparent calc(64% - 16px),rgb(70 55 40/.04) calc(64% - 2px),rgb(255 255 255/.6) 64%,rgb(70 55 40/.02) calc(64% + 3px),transparent calc(64% + 14px)),
+    linear-gradient(180deg,transparent calc(20% - 16px),rgb(70 55 40/.035) calc(20% - 2px),rgb(255 255 255/.55) 20%,rgb(70 55 40/.02) calc(20% + 3px),transparent calc(20% + 14px)),
+    radial-gradient(60% 50% at 20% 80%,rgb(255 255 255/.35),transparent 70%),
+    radial-gradient(70% 60% at 85% 15%,rgb(80 65 45/.035),transparent 70%),
+    url("img/linen-tile.webp") 0 0/512px 512px,
+    var(--table)}
+  /* glass on white cloth: the Blender disc was lit for the dark table, so lighten the glass only (not the dishes on it) and let the cloth show through */
+  .susan{background-image:none}
+  .susan::before{content:"";position:absolute;inset:0;border-radius:50%;background:url("img/susan-glass.webp") center/104% no-repeat;filter:brightness(1.3) contrast(.75) saturate(1.2);mix-blend-mode:multiply;pointer-events:none}
 </style>
 </head>
 <body data-pat="plain" data-str="1">
