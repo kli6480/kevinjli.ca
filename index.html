@@ -45,6 +45,7 @@
   }
 
   *{box-sizing:border-box}
+  html{-webkit-tap-highlight-color:transparent}   /* no grey box flashed over a dish or a line when tapped on a phone; each shows its own press instead */
   html{color-scheme:light;scrollbar-color:color-mix(in srgb,var(--paper) 40%,var(--table)) var(--table)}
   html,body{height:100%}
   body{margin:0;background:var(--table);color:var(--paper);font:400 15px/1.45 var(--face);display:grid;grid-template-rows:minmax(0,1fr);height:100svh;overflow:hidden}
@@ -119,6 +120,7 @@
   @keyframes press{from{opacity:0;transform:translate(var(--dy)) rotate(var(--tilt)) scale(1.45)}}
   .row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
   .row:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+  .row:active{background:color-mix(in srgb,var(--ink) 7%,transparent)}
   .no{color:var(--ink-2);font-variant-numeric:tabular-nums}
   .row.cur .no{color:var(--stamp);font-weight:var(--bold)}
   .ttl{text-wrap:balance}
@@ -624,14 +626,16 @@
   // ---- the recording: one player, wired to whichever card is showing it
   const audio = new Audio(); audio.preload = "none";
   const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
-  const sync = () => { const b = $("play"), r = $("rec"); if (b) { b.textContent = audio.paused ? "Play" : "Pause"; b.setAttribute("aria-pressed", String(!audio.paused)); } if (r) r.classList.toggle("playing", !audio.paused); };
-  const tick = () => { const s = $("seek"), t = $("time"); if (s && audio.duration) { s.value = audio.currentTime / audio.duration * 100; t.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`; } };
+  // One player for every recording. It holds whichever one was last played; a card for a different one shows its own recording from the start.
+  const loaded = p => !!p && audio.getAttribute("src") === p.src;
+  const sync = () => { const b = $("play"), r = $("rec"); if (!loaded(P[cur])) { if (b) { b.textContent = "Play"; b.setAttribute("aria-pressed", "false"); } r?.classList.remove("playing"); return; } if (b) { b.textContent = audio.paused ? "Play" : "Pause"; b.setAttribute("aria-pressed", String(!audio.paused)); } if (r) r.classList.toggle("playing", !audio.paused); };
+  const tick = () => { const s = $("seek"), t = $("time"); if (s && loaded(P[cur]) && audio.duration) { s.value = audio.currentTime / audio.duration * 100; t.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`; } };
   audio.onplay = audio.onpause = audio.onended = sync; audio.ontimeupdate = tick;
   audio.onerror = () => { const e = $("err"); if (e) e.textContent = "This recording didn't load. Check your connection, then press play to try again."; audio.removeAttribute("src"); sync(); };
   function wire(p) {
     const play = $("play"); if (!play) return;
-    play.onclick = () => { $("err").textContent = ""; if (audio.paused) { if (!audio.getAttribute("src")) audio.src = p.src; audio.play().catch(() => {}); } else audio.pause(); };
-    $("seek").oninput = e => { if (audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; };
+    play.onclick = () => { $("err").textContent = ""; if (audio.paused || !loaded(p)) { if (!loaded(p)) audio.src = p.src; audio.play().catch(() => {}); } else audio.pause(); };
+    $("seek").oninput = e => { if (loaded(p) && audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; else e.target.value = 0; };
     sync(); tick();
   }
 
