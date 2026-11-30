@@ -113,10 +113,11 @@
   .lab span{font-family:var(--head);font-stretch:var(--head-st);font-weight:var(--head-w);font-size:12px;letter-spacing:.04em;padding-left:.04em;text-transform:uppercase}
   .row{transition:background-color var(--t1) linear;display:grid;grid-template-columns:20px minmax(0,1fr) 64px;gap:6px;align-items:center;width:100%;min-height:34px;padding:3px 6px 3px 7px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative}
   .row + .row{border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
-  /* each time a piece is served its line gets another 李 stamp, as a dim sum card is stamped when each dish arrives; they pile up, overlapping, to five */
+  /* each time a piece is served its line gets another stamp of the name card's chop, as a dim sum card is stamped when each dish arrives; they pile up, overlapping, to five */
   .pile{position:relative;align-self:stretch;margin:-3px 0}
-  .seal{position:absolute;top:50%;width:23px;height:23px;margin-top:-11.5px;border-radius:50%;border:2px solid var(--stamp);color:var(--stamp);font:var(--han-w) 13px/19px var(--han);text-align:center;
+  .seal{position:absolute;top:50%;width:28px;height:28px;margin-top:-14px;
     opacity:var(--press);mix-blend-mode:multiply;transform:translate(var(--dy)) rotate(var(--tilt));animation:press var(--t1) var(--ease) both}
+  .seal svg{display:block;width:100%;height:100%;overflow:visible}
   @keyframes press{from{opacity:0;transform:translate(var(--dy)) rotate(var(--tilt)) scale(1.45)}}
   .row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
   .row:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -128,7 +129,6 @@
   .ttl .by{display:block;color:var(--ink-2);font-weight:400;font-size:.9em}
   .tk-by{margin-top:5px;color:var(--ink-2);font-size:clamp(16px,1.4vw,19px);line-height:1.3}
   .tk-by:empty{display:none}
-  .i1{filter:url(#ink1)} .i2{filter:url(#ink2)} .i3{filter:url(#ink3)}
   .text{transition:text-decoration-thickness var(--t1) linear;background:none;border:0;padding:8px 0;min-height:36px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
   .text:hover{text-decoration-thickness:3px}
   .text:active{color:var(--ink-2)}
@@ -147,12 +147,10 @@
   .card .addr:hover{text-decoration-color:currentColor}
   .card :focus-visible{outline:1px solid var(--stamp);outline-offset:3px}
   .namechop{display:block;width:calc(64 * var(--u));height:auto;transform:rotate(-3deg);overflow:visible}
-  .namechop .ink{fill:none;stroke:var(--stamp);stroke-linecap:round;stroke-linejoin:round}
-  .namechop .rim{stroke-width:8}
-  .namechop .ch{stroke-width:7}
-  .namechop .ro{fill:var(--stamp);stroke:var(--stamp)}   /* a rabbit's outline: every part drawn fat in ink, then filled with paper, leaving the outer edge */
-  .namechop .rf{fill:var(--paper);stroke:none}
-  .namechop .re{fill:var(--stamp);stroke:none}
+  .chopmark .ink{fill:none;stroke:var(--stamp);stroke-linecap:round;stroke-linejoin:round}
+  .chopmark .ro{fill:var(--stamp);stroke:var(--stamp)}   /* a rabbit's outline: every part drawn fat in ink, then filled with paper, leaving the outer edge */
+  .chopmark .rf{fill:var(--paper);stroke:none}
+  .chopmark .re{fill:var(--stamp);stroke:none}
   /* laptops with short windows (a 1366 x 768 screen under browser bars): a smaller card and a tighter sheet, so both fit without the sheet scrolling */
   @media (min-width:1100px) and (max-height:780px){
     .card{width:240px}
@@ -333,10 +331,8 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <!-- rubber-stamp ink: edges roughened a little, and patches where the ink did not take -->
-  <filter id="ink1" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".24" numOctaves="3" seed="8"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6 0 0 0 4.15" result="holes"/><feComposite in="rough" in2="holes" operator="in"/></filter>
+  <filter id="chop-s" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".028" numOctaves="2" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 0 0 7.2" result="holes"/><feComposite in="rough" in2="holes" operator="in"/></filter>
   <filter id="chop" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".13" numOctaves="3" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 0 0 6.1" result="holes"/><feComposite in="rough" in2="holes" operator="in"/></filter>
-  <filter id="ink2" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="3" seed="21"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6.5 0 0 0 4.4" result="holes"/><feComposite in="rough" in2="holes" operator="in"/></filter>
-  <filter id="ink3" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="3" seed="34"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -5.5 0 0 0 3.9" result="holes"/><feComposite in="rough" in2="holes" operator="in"/></filter>
 </svg>
 <svg class="tiles" aria-hidden="true" focusable="false">
   <defs id="pats"></defs>
@@ -374,7 +370,7 @@
 
   <section class="card" id="contact" aria-label="Contact">
     <div class="card-in">
-      <svg class="namechop" id="namechop" viewBox="0 0 200 200" aria-hidden="true" focusable="false"></svg>
+      <svg class="namechop chopmark" id="namechop" viewBox="0 0 200 200" aria-hidden="true" focusable="false"></svg>
       <p class="who">Kevin Li</p>
       <a class="addr" href="mailto:hello@kevinjli.ca">hello@kevinjli.ca</a>
     </div>
@@ -481,13 +477,16 @@
   // the frame's breaks, measured along the rounded square from its top-left (x 33 on the top edge), clockwise: [where, how long]
   const RIM = 4 * (182 - 48) + 2 * Math.PI * 24, BREAKS = [[100, 5], [258.7, 6], [404.4, 6], [537, 5]];
   const rimDash = (() => { let at = 0, d = []; for (const [p, g] of BREAKS) { d.push(p - at, g); at = p + g; } d.push(RIM - at, 0); return d.map(n => n.toFixed(1)).join(" "); })();
-  const stampRab = (pose, x, y, k) => { const s = Math.abs(k); return `<g transform="translate(${x} ${y}) scale(${k} ${s})">${outline(POSE[pose], 7 / s, 3 / s)}</g>`; };
-  $("namechop").innerHTML = `<g filter="url(#chop)">
-    <rect class="ink rim" x="9" y="9" width="182" height="182" rx="24" stroke-dasharray="${rimDash}"/>
-    <path class="ink ch" d="${KAI}"/>
-    <path class="ink ch" d="${WEN}"/>
-    ${stampRab("leap", 57, 56, 1.5)}
-    ${stampRab("sit", 138, 161, -1.75)}</g>`;
+  const stampRab = (pose, x, y, k, b) => { const s = Math.abs(k); return `<g transform="translate(${x} ${y}) scale(${k} ${s})">${outline(POSE[pose], 7 * b / s, 3 * b / s)}</g>`; };
+  // b: how heavy the lines are. The name card's chop is drawn at 1; the stamps on the sheet's lines are 28px across, so their lines are drawn twice as heavy, with a coarser ink texture (#chop-s), to still print.
+  const chop = (b, f = "chop") => `<g filter="url(#${f})">
+    <rect class="ink rim" x="9" y="9" width="182" height="182" rx="24" stroke-width="${8 * b}" stroke-dasharray="${rimDash}"/>
+    <path class="ink ch" stroke-width="${7 * b}" d="${KAI}"/>
+    <path class="ink ch" stroke-width="${7 * b}" d="${WEN}"/>
+    ${stampRab("leap", 57, 56, 1.5, b)}
+    ${stampRab("sit", 138, 161, -1.75, b)}</g>`;
+  $("namechop").innerHTML = chop(1);
+  const SEAL = `<svg class="chopmark" viewBox="0 0 200 200" focusable="false">${chop(2, "chop-s")}</svg>`;
 
   // a half-drop repeat: rows of rabbits, every other row shifted half a step and turned to face the other way, two poses alternating along each row
   const CS = 70, RH = 46, RTW = CS * 2, RTH = RH * 4;
@@ -679,7 +678,7 @@
     r.querySelector(".was").textContent = n === 1 ? ", seen" : `, seen ${n} times`;
     if (n > 5) return;
     const h = (i * 37 + n * 53) % 97, s = document.createElement("span");
-    s.className = `seal i${(i + n) % 3 + 1}`; s.textContent = "李";
+    s.className = "seal"; s.innerHTML = SEAL;
     s.style.cssText = `left:${(n - 1) * 10 + h % 5 - 2}px;--dy:0 ${h % 9 - 4}px;--tilt:${h % 37 - 18}deg;--press:${[.88, .74, .82, .7, .9][(i + n) % 5]}`;
     r.querySelector(".pile").append(s);
   }
