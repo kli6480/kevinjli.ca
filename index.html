@@ -423,6 +423,10 @@
   const HAN = { Art: "畫", Food: "食", Music: "樂", Contact: "聯絡" };
   const N = P.length, two = n => String(n).padStart(2, "0");
   const full = p => p.by ? `${p.t}, ${p.by}` : p.t;   // title, then composer, for screen readers and labels
+  // Visit counts go to GoatCounter (kli6480.goatcounter.com): no cookies, nothing that identifies a person. Besides the page view it counts
+  //   which pieces are brought to the card ("piece/…") and which recordings are started ("play/…"). The script skips localhost and file pages.
+  const slug = p => p.t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const count = (kind, p) => { try { window.goatcounter?.count?.({ path: `${kind}/${slug(p)}`, title: full(p), event: true }); } catch {} };
   const $ = id => document.getElementById(id);
   const stage = $("stage"), side = $("side"), susan = $("susan"), turn = $("turn"), big = $("big"), rowsEl = $("rows");
   const wideQ = matchMedia("(min-width: 1100px)"), phoneQ = matchMedia("(max-width: 640px)");
@@ -639,7 +643,7 @@
   audio.onerror = () => { const e = $("err"); if (e) e.textContent = "This recording didn't load. Check your connection, then press play to try again."; audio.removeAttribute("src"); sync(); };
   function wire(p) {
     const play = $("play"); if (!play) return;
-    play.onclick = () => { $("err").textContent = ""; if (audio.paused || !loaded(p)) { if (!loaded(p)) audio.src = p.src; audio.play().catch(() => {}); } else audio.pause(); };
+    play.onclick = () => { $("err").textContent = ""; if (audio.paused || !loaded(p)) { if (!loaded(p)) { audio.src = p.src; count("play", p); } audio.play().catch(() => {}); } else audio.pause(); };
     $("seek").oninput = e => { if (loaded(p) && audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; else e.target.value = 0; };
     sync(); tick();
   }
@@ -696,7 +700,7 @@
     r.querySelector(".pile").append(s);
   }
   function serve(i) {
-    show(i); stampRow(i);
+    show(i); stampRow(i); count("piece", P[i]);
     const img = big.querySelector("img");
     const ready = img && !img.complete ? Promise.race([img.decode().catch(() => {}), new Promise(r => setTimeout(r, 250))]) : Promise.resolve();
     ready.then(() => {
@@ -829,5 +833,6 @@
   cur = FIRST; mark(); show(FIRST); stampRow(FIRST); chopCard(FIRST);
 })();
 </script>
+<script data-goatcounter="https://kli6480.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
