@@ -54,7 +54,7 @@
   ::selection{background:var(--ink);color:var(--paper)}
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-  .tiles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .tiles{position:fixed;left:0;top:0;width:100%;height:100%;height:100lvh;z-index:0;pointer-events:none}   /* lvh: not resized, so not redrawn, as a phone's toolbar slides in and out */
   /* table patterns: flat repeats, drawn in a lighter shade of the table. --str sets how strongly they show. */
   [data-str="1"]{--str:1} [data-str="2"]{--str:1.9} [data-str="3"]{--str:3.3}
   .tiles{--pat-o:calc(var(--lite) * var(--str))}
@@ -105,7 +105,6 @@
   .name{font-family:var(--head);font-size:32px;line-height:1;font-weight:var(--head-w);font-stretch:var(--head-st);letter-spacing:var(--head-sp);text-transform:uppercase}
   .who-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .name [lang]{font:700 25px/1 var(--han);color:var(--stamp);margin-left:.3em;letter-spacing:0}
-  .how{margin-top:7px;color:var(--ink-2);font-size:14px;line-height:1.4;text-wrap:balance}
   .grp{display:grid;grid-template-columns:48px minmax(0,1fr);border-bottom:1.5px solid var(--ink)}
   .lab{display:grid;place-content:center;justify-items:center;gap:3px;border-right:1.5px solid var(--ink);padding:6px 0}
   /* square seal: line-height sets its width in vertical writing, so one character sits dead centre and two stack in a taller seal */
@@ -204,10 +203,11 @@
   /* glass disc rendered in Blender (img/susan-glass.webp): lit from the upper left, so it stays still while the table turns beneath the dishes */
   .susan{position:absolute;border-radius:50%;background:url("img/susan-glass.webp") center/104% no-repeat;
     box-shadow:10px 16px 40px -20px rgba(0,0,0,.4)}
-  /* --rot is registered so it animates itself: the table and every vessel's counter-turn read the same in-between value */
-  @property --rot{syntax:"<angle>";inherits:true;initial-value:0deg}
-  .turn{position:absolute;inset:0;border-radius:50%;transform:rotate(var(--rot,0deg));transition:--rot var(--turn-ms,500ms) var(--coast);touch-action:none;cursor:grab}
-  .turn.held{cursor:grabbing;transition:none}
+  /* --rot is where the table rests. Turns between resting places are Web Animations of transform on the table and on each vessel's counter-turn,
+     started together so they stay in step and run on the GPU compositor (see spin() in the script). */
+  .turn{position:absolute;inset:0;border-radius:50%;transform:rotate(var(--rot,0deg));touch-action:none;cursor:grab;will-change:transform}
+  .turn.held{cursor:grabbing}
+  .turn.held .v{will-change:transform}   /* while a finger turns the table, every vessel on its own layer, so following the finger never repaints them */
   .slot{position:absolute;left:50%;top:50%}
   /* each piece on its own dish round the lazy susan, in a vessel for its kind */
   .dish{display:block;position:relative;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;
@@ -276,7 +276,7 @@
   .tk-note a{color:var(--ink)}
 
   @media (prefers-reduced-motion:reduce){
-    .turn,.vl{transition:none} .seal{animation:none}
+    .vl{transition:none} .seal{animation:none}
     .dish.peek:not(.open) .v:not(.teapot) .vl{transform:none;filter:none;opacity:.3;transition:opacity var(--t1) linear}
     /* dishes still fade in and out so the order is acknowledged, but nothing travels */
     .dish,.dish.on{transform:none;transition:opacity var(--t1) linear}
@@ -296,7 +296,6 @@
     .mast .who-h{position:static;display:block;width:auto;height:auto;overflow:visible;clip-path:none;margin-bottom:6px;color:var(--stamp);font-size:15px;letter-spacing:.26em}
     .mast .text{grid-column:2;grid-row:1;color:var(--ink);padding:0;min-height:0;font-size:13.5px;position:relative}
     .mast .text::after{content:"";position:absolute;inset:-12px -12px -10px}   /* a thumb-sized target round the short link */
-    .mast .how{grid-column:1 / -1;grid-row:2;margin:0;font-size:14px;line-height:1.4}
     .row{min-height:44px}
     .side{grid-column:1;grid-row:2;scroll-margin-top:12px}
     .ticket{grid-column:1;grid-row:3}
@@ -322,9 +321,10 @@
     radial-gradient(70% 60% at 85% 15%,rgb(80 65 45/.035),transparent 70%),
     url("img/linen-tile.webp") 0 0/512px 512px,
     var(--table)}
-  /* glass on white cloth: the Blender disc was lit for the dark table, so lighten the glass only (not the dishes on it) and let the cloth show through */
-  .susan{background-image:none}
-  .susan::before{content:"";position:absolute;inset:0;border-radius:50%;background:url("img/susan-glass.webp") center/104% no-repeat;filter:brightness(1.3) contrast(.75) saturate(1.2);mix-blend-mode:multiply;pointer-events:none}
+  /* glass on white cloth: the Blender disc was lit for the dark table, so it is lightened and laid over the cloth as a plain see-through layer.
+     img/susan-glass-light.webp bakes in what used to be a live filter (brightness 1.3, contrast .75) and a multiply blend:
+     those had to be redone on the phone's GPU on every frame of a scroll or a turn. */
+  .susan{background:url("img/susan-glass-light.webp") center/104% no-repeat}
 </style>
 </head>
 <body data-pat="plain" data-str="1">
@@ -349,7 +349,6 @@
     <div class="sheet-scroll"><div class="sheet-in">
       <div class="head">
         <h1 class="name"><span class="who-h">Kevin Li<span class="vh">: </span></span>Menu<span lang="zh-Hant">菜單</span></h1>
-        <p class="how">I paint, cook and play piano. Pick a line, or turn the table.</p>
       </div>
       <div id="rows"></div>
     </div></div>
@@ -571,10 +570,34 @@
   const free = () => PL.map((_, p) => p).filter(p => !PL[p].mid && !at.includes(p)).sort((p, q) => PL[q].r - PL[p].r || Math.abs(off(p)) - Math.abs(off(q)) || off(q) - off(p))[0] ?? 0;   // outer ring first, nearest the seat
   const put = i => { const q = PL[at[i]], t = `rotate(${q.a}deg) translate(${dir[0] * q.r}px,${dir[1] * q.r}px)`;
     for (const s of [slots[i].style, shadeSlots[i].style]) { s.transform = t; s.setProperty("--a", `${q.a}deg`); } };
-  const spin = () => turn.style.setProperty("--rot", `${rot}deg`);
   // how long a turn of d degrees takes: further turns coast longer, from a quick nudge to 0.6s for half the table
   const coastMs = d => Math.round(Math.min(600, 300 + Math.abs(d) * 2.5));
-  const setCoast = d => { const ms = coastMs(d); turn.style.setProperty("--turn-ms", ms + "ms"); return ms; };
+  // The table turns as Web Animations of transform: on the table, and the opposite way on every vessel so its light stays put.
+  // All start in the same task, so they share a start time and run in step on the compositor, clear of the main thread.
+  let rest = 0, turning = null;                                         // rest: the angle --rot holds; turning: the turn in flight
+  const COAST = "cubic-bezier(0.33, 1, 0.68, 1)";
+  const vOf = i => [slots[i].firstChild.firstChild, shadeSlots[i].firstChild];
+  const settle = a => { rest = a; turn.style.setProperty("--rot", `${a}deg`); };
+  function shown() {                                                    // the angle on screen now, part way through a turn included
+    if (!turning || turning.list[0].playState !== "running") return rest;
+    const { from, to, list: [an] } = turning, t = Math.min(1, (an.currentTime || 0) / an.effect.getTiming().duration), est = from + (to - from) * (1 - (1 - t) ** 3);
+    const m = new DOMMatrixReadOnly(getComputedStyle(turn).transform), a = Math.atan2(m.b, m.a) * 180 / Math.PI;
+    return a + 360 * Math.round((est - a) / 360);                       // the exact angle, unwrapped to the turn it is on
+  }
+  function stop() { const a = shown(); turning?.list.forEach(x => x.cancel()); turning = null; return a; }
+  function spin(ms = 0) {                                               // turn to rot, coasting for ms (0: at once)
+    const from = stop(); settle(rot);
+    if (!ms || still() || Math.abs(rot - from) < .05) return;
+    const o = { duration: ms, easing: COAST }, R = a => ({ transform: `rotate(${a}deg)` }), list = [turn.animate([R(from), R(rot)], o)];
+    at.forEach((p, i) => { if (p >= 0) for (const v of vOf(i)) list.push(v.animate([R(-(PL[p].a + from)), R(-(PL[p].a + rot))], o)); });
+    turning = { from, to: rot, list, o };
+  }
+  // a dish set down while the table is turning joins the turn already under way
+  function join(i) {
+    if (!turning || turning.list[0].playState !== "running") return;
+    const { from, to, o, list } = turning, a = PL[at[i]].a, R = x => ({ transform: `rotate(${x}deg)` });
+    for (const v of vOf(i)) { const x = v.animate([R(-(a + from)), R(-(a + to))], o); if (list[0].startTime != null) x.startTime = list[0].startTime; list.push(x); }
+  }
   const ring = (n, r, half) => Array.from({ length: n }, (_, k) => ({ a: (k + (half ? .5 : 0)) * 360 / n, r }));
   const apart = (n, r, s) => n < 2 || 2 * r * Math.sin(Math.PI / n) >= s * 1.08;
 
@@ -638,7 +661,7 @@
     cur = i; mark();
     const run = () => {
       if (my !== token) return;
-      const d = PL[at[i]].mid ? 0 : off(at[i]); rot -= d; const ms = setCoast(d); spin();
+      const d = PL[at[i]].mid ? 0 : off(at[i]); rot -= d; const ms = coastMs(d); spin(ms);
       big.style.transition = "opacity var(--t1) linear"; big.style.opacity = 0;
       // the card changes as the dish slows into the seat, not after it has stopped
       setTimeout(() => my === token && serve(i), still() ? 150 : (Math.abs(d) > .5 ? Math.max(260, ms * .45) : 160));
@@ -668,7 +691,7 @@
       big.style.transition = ""; big.style.transform = ""; big.style.opacity = 1;
     });
   }
-  function seatDish(i, p = inMiddle(i) ? CENTRE : free()) { at[i] = p; put(i); slots[i].getBoundingClientRect(); shadeSlots[i].getBoundingClientRect(); ordered.add(i); dishes[i].classList.add("on"); shadeSlots[i].classList.add("on"); dishes[i].tabIndex = 0; }
+  function seatDish(i, p = inMiddle(i) ? CENTRE : free()) { at[i] = p; put(i); join(i); slots[i].getBoundingClientRect(); shadeSlots[i].getBoundingClientRect(); ordered.add(i); dishes[i].classList.add("on"); shadeSlots[i].classList.add("on"); dishes[i].tabIndex = 0; }
   function order(i) {
     seatDish(i); bring(i, still() ? 0 : 420);
     // On a phone the sheet is below the card, so go back up to the table to watch it arrive, with its card underneath.
@@ -702,15 +725,15 @@
   turn.addEventListener("pointerdown", e => {
     if (e.button || !ordered.size) return;
     const r = susan.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    drag = { cx, cy, last: Math.atan2(e.clientY - cy, e.clientX - cx), sum: 0, from: rot, on: false, trail: [[e.timeStamp, 0]] };
+    drag = { cx, cy, last: Math.atan2(e.clientY - cy, e.clientX - cx), sum: 0, from: 0, on: false, trail: [[e.timeStamp, 0]] };
   });
   addEventListener("pointermove", e => {
     if (!drag) return;
     const a = Math.atan2(e.clientY - drag.cy, e.clientX - drag.cx); let d = (a - drag.last) * 180 / Math.PI;
     d = ((d + 540) % 360) - 180; drag.last = a; drag.sum += d;
     drag.trail.push([e.timeStamp, drag.sum]); while (drag.trail.length > 2 && e.timeStamp - drag.trail[0][0] > 90) drag.trail.shift();   // the last ~90 ms, for the speed at release
-    if (!drag.on && Math.abs(drag.sum) > 3) { drag.on = true; turn.classList.add("held"); token++; big.style.transition = "opacity var(--t1) linear"; big.style.opacity = .35; }
-    if (drag.on) turn.style.setProperty("--rot", `${drag.from + drag.sum}deg`);
+    if (!drag.on && Math.abs(drag.sum) > 3) { drag.on = true; drag.from = stop() - drag.sum; turn.classList.add("held"); token++; big.style.transition = "opacity var(--t1) linear"; big.style.opacity = .35; }
+    if (drag.on) settle(drag.from + drag.sum);
   });
   const drop = () => {
     if (!drag) return; const g = drag; drag = null;
@@ -723,14 +746,14 @@
     const r = g.from + g.sum, travel = still() ? 0 : Math.max(-300, Math.min(300, v * 260));
     let best = -1, bestD = 1e9;
     ordered.forEach(i => { if (PL[at[i]].mid) return; const d = wrap(PL[at[i]].a + r + travel); if (Math.abs(d) < Math.abs(bestD)) { bestD = d; best = i; } });
-    if (best < 0) { rot = r; setCoast(0); spin(); return; }                // only the teapot is down: nothing to bring round
-    rot = r + travel - bestD; const ms = setCoast(rot - r); spin();
+    if (best < 0) { rot = r; spin(); return; }                // only the teapot is down: nothing to bring round
+    rot = r + travel - bestD; const ms = coastMs(rot - r); spin(ms);
     const my = ++token; if (cur !== best) audio.pause(); cur = best; mark();
     setTimeout(() => my === token && serve(best), still() ? 0 : Math.max(260, ms * .45));
   };
   addEventListener("pointerup", drop);
   // the browser took the gesture (a phone scrolling the page): put the table back where it was and leave the card as it is
-  addEventListener("pointercancel", () => { if (drag?.on) { turn.classList.remove("held"); spin(); big.style.transition = "opacity var(--t1) linear"; big.style.opacity = 1; } drag = null; });
+  addEventListener("pointercancel", () => { if (drag?.on) { turn.classList.remove("held"); spin(coastMs(rot - rest)); big.style.transition = "opacity var(--t1) linear"; big.style.opacity = 1; } drag = null; });
   dishes.forEach((d, i) => d.addEventListener("click", () => { if (!dragged) bring(i); }));
 
   // ---- the larger view: any picture on the card opens near the size of the window; a click, Esc or Close puts it back
