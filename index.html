@@ -6,7 +6,7 @@
 <title>Kevin Li</title>
 <meta name="description" content="Kevin Li: art, food and music.">
 <link rel="canonical" href="https://kevinjli.ca/">
-<meta name="theme-color" content="#EDEAE3">
+<meta name="theme-color" content="#EEEEEC">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch.png">
 <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Shippori+Mincho+B1:wght@600;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&text=%E8%8F%9C%E5%96%AE%E6%9D%8E%E7%95%AB%E9%A3%9F%E6%A8%82%E8%81%AF%E7%B5%A1&display=swap" rel="stylesheet">
 <style>
   /* Mockup H: a dim sum order sheet and a lazy susan. Tick a line on the sheet and the dish comes to the table.
@@ -29,10 +29,12 @@
      (data-pat on <body>: scattered, rabbits, lattice, waves, coins, roundels, rice) were drawn for the dark green table and stay off (plain).
      Colour jobs: --ink is everything printed, --stamp is state only (what is in front of you, what is playing) and the 李 seal. */
   :root{
-    --table:#F2F0EA; --tile:#E9E6DE; --paper:#FEFDFA;
-    --paper-tex:none;   /* smooth card stock: no fibre texture, so it reads apart from the woven cloth */ --ink:#23201C; --ink-2:#6A625A; --stamp:#C92B26; --pen:#1A1A1A;
+    --table:#F0F0EE; --tile:#E6E6E3; --paper:#FFFFFF;
+    --paper-tex:none;   /* smooth card stock: no fibre texture, so it reads apart from the woven cloth */ --ink:#202020; --ink-2:#626260; --stamp:#C92B26; --pen:#1A1A1A;
     --lite:.09;
-    /* one rounded gothic throughout, after the diner's card Kevin sent: regular for entries, bold for labels and titles */
+    /* a rounded gothic for everything that is read (entries, labels, details), after the diner's card Kevin sent. The name, "Menu" and each piece's
+       title are set in --disp, an inky old-style Mincho, as a printed menu's heading is: it also carries 菜單, so the two scripts match. */
+    --disp:"Shippori Mincho B1","Songti TC","Noto Serif TC",Georgia,serif;
     --face:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Arial Rounded MT Bold",sans-serif;
     --head:var(--face); --head-st:normal; --head-w:700; --head-sp:.08em; --title-st:normal;
     --num:var(--face); --num-w:900;
@@ -206,9 +208,8 @@
   /* the lazy susan */
   .side{position:relative;min-width:0;min-height:0}
   @media (min-width:1100px){.side{margin-right:calc(-1 * clamp(12px,2vw,28px));clip-path:inset(-50vh 0 -50vh -50vw)}}   /* up to the window edge, so the glass runs off it */
-  /* glass disc rendered in Blender (img/susan-glass.webp): it stays still while the table turns beneath the dishes */
-  .susan{position:absolute;border-radius:50%;background:url("img/susan-glass.webp") center/104% no-repeat;
-    box-shadow:10px 16px 40px -20px rgba(0,0,0,.4)}
+  /* the glass disc (drawn further down): it stays still while the table turns beneath the dishes */
+  .susan{position:absolute;border-radius:50%}
   /* --rot is where the table rests. Turns between resting places are Web Animations of transform on the table and on each vessel's counter-turn,
      started together so they stay in step and run on the GPU compositor (see spin() in the script). */
   .turn{position:absolute;inset:0;border-radius:50%;transform:rotate(var(--rot,0deg));touch-action:none;cursor:grab;will-change:transform}
@@ -262,11 +263,12 @@
   .bigbowl img{max-width:none;max-height:none}
   .bigbowl .sh{opacity:.42;mix-blend-mode:multiply}
   .bigbowl.playing .vl{transform:translate(-9%,-12%) scale(1.1);opacity:0}
-  /* two joined notes painted in the bottom of the bowl. They are their own layer over the render, so they can turn like a record while the recording plays
-     and stop where they are when it pauses. Only transform-type properties move, so the turn runs on the compositor. */
+  /* two joined notes brushed in the flat well of the bowl, inside the fine ring the render paints there. They are their own layer, multiplied into the glaze
+     so its light shows through, and small enough to lie on the flat part, so they can turn like a record while the recording plays and stop where they
+     are when it pauses. Only transform-type properties move. */
   .bowl .vl{z-index:2}
-  .v.bowl::after{content:"";position:absolute;z-index:1;left:50%;top:50%;width:47%;aspect-ratio:1;translate:-50% -50%;
-    background:url("img/v-bowl-mark.svg") center/contain no-repeat;animation:platter 7s linear infinite paused}
+  .v.bowl::after{content:"";position:absolute;z-index:1;left:50%;top:50%;width:28%;aspect-ratio:1;translate:-50% -50%;
+    background:url("img/v-bowl-mark.svg") center/contain no-repeat;mix-blend-mode:multiply;animation:platter 7s linear infinite paused}
   .bigbowl.playing .v.bowl::after,.sounding .dish.open .v.bowl::after{animation-play-state:running}
   @keyframes platter{to{rotate:360deg}}
   .solid{transition:background-color var(--t1) linear;background:var(--ink);color:var(--paper);border:0;padding:9px 22px;min-height:42px;cursor:pointer;font-weight:var(--bold)}
@@ -326,22 +328,45 @@
     body{height:auto;min-height:100svh;overflow:auto}
     .table{height:560px}
   }
-  /* the tablecloth: woven linen tile, two pressed fold lines each way, a soft unevenness where the cloth lies, and a faint warm cast so the white card sits on top */
+  /* the tablecloth: woven linen tile (a neutral white), two pressed fold lines each way, a soft unevenness where the cloth lies,
+     and a faint grey over all so the pure white cards sit on top */
   .tiles{background:
-    linear-gradient(rgb(190 172 140/.09),rgb(190 172 140/.09)),
-    linear-gradient(90deg,transparent calc(25% - 16px),rgb(70 55 40/.035) calc(25% - 2px),rgb(255 255 255/.55) 25%,rgb(70 55 40/.02) calc(25% + 3px),transparent calc(25% + 14px)),
-    linear-gradient(90deg,transparent calc(75% - 16px),rgb(70 55 40/.035) calc(75% - 2px),rgb(255 255 255/.55) 75%,rgb(70 55 40/.02) calc(75% + 3px),transparent calc(75% + 14px)),
-    linear-gradient(180deg,transparent calc(64% - 16px),rgb(70 55 40/.04) calc(64% - 2px),rgb(255 255 255/.6) 64%,rgb(70 55 40/.02) calc(64% + 3px),transparent calc(64% + 14px)),
-    linear-gradient(180deg,transparent calc(20% - 16px),rgb(70 55 40/.035) calc(20% - 2px),rgb(255 255 255/.55) 20%,rgb(70 55 40/.02) calc(20% + 3px),transparent calc(20% + 14px)),
+    linear-gradient(rgb(120 120 116/.06),rgb(120 120 116/.06)),
+    linear-gradient(90deg,transparent calc(25% - 16px),rgb(55 55 52/.035) calc(25% - 2px),rgb(255 255 255/.55) 25%,rgb(55 55 52/.02) calc(25% + 3px),transparent calc(25% + 14px)),
+    linear-gradient(90deg,transparent calc(75% - 16px),rgb(55 55 52/.035) calc(75% - 2px),rgb(255 255 255/.55) 75%,rgb(55 55 52/.02) calc(75% + 3px),transparent calc(75% + 14px)),
+    linear-gradient(180deg,transparent calc(64% - 16px),rgb(55 55 52/.04) calc(64% - 2px),rgb(255 255 255/.6) 64%,rgb(55 55 52/.02) calc(64% + 3px),transparent calc(64% + 14px)),
+    linear-gradient(180deg,transparent calc(20% - 16px),rgb(55 55 52/.035) calc(20% - 2px),rgb(255 255 255/.55) 20%,rgb(55 55 52/.02) calc(20% + 3px),transparent calc(20% + 14px)),
     radial-gradient(60% 50% at 20% 80%,rgb(255 255 255/.35),transparent 70%),
-    radial-gradient(70% 60% at 85% 15%,rgb(80 65 45/.035),transparent 70%),
+    radial-gradient(70% 60% at 85% 15%,rgb(62 62 58/.035),transparent 70%),
     url("img/linen-tile.webp") 0 0/512px 512px,
     var(--table)}
-  /* glass on white cloth: the Blender disc was lit for the dark table, so it is lightened and laid over the cloth as a plain see-through layer.
-     img/susan-glass-light.webp bakes in what used to be a live filter (brightness 1.3, contrast .75) and a multiply blend:
-     those had to be redone on the phone's GPU on every frame of a scroll or a turn.
-     img/susan-glass-soft.webp is that image blurred a little, so the scratches and smudges read as faint marks, not drawn dashes; a thin line marks the edge. */
-  .susan{background:url("img/susan-glass-soft.webp") center/104% no-repeat;box-shadow:10px 16px 40px -20px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(70,70,70,.38)}
+  /* the glass of the lazy susan, drawn in CSS: clean, with no scratches or smudges (they read as a dirty screen). What says "glass" is its green edge with a
+     bright line inside it, a faint cool tint over the cloth underneath, one soft band of reflected light, and the shadow of the disc on the cloth. */
+  .susan{background:
+    linear-gradient(118deg,transparent 30%,rgb(255 255 255/.26) 37%,rgb(255 255 255/.07) 43%,transparent 50%,transparent 61%,rgb(255 255 255/.12) 64%,transparent 68%),
+    radial-gradient(closest-side,rgb(172 202 194/.12) 0,rgb(160 194 186/.17) 97.2%,rgb(92 146 130/.42) 98.3%,rgb(240 252 248/.9) 98.9%,rgb(74 124 108/.55) 99.6%,rgb(74 124 108/0) 100%);
+    box-shadow:6px 12px 26px -10px rgb(0 0 0/.3),0 1px 2px rgb(0 0 0/.14)}
+
+  /* ---- 2026-12-01: headings in the display face */
+  .name{font-family:var(--disp);font-weight:800;font-size:34px;letter-spacing:.07em}
+  .name [lang]{font:800 28px/1 var(--disp)}
+  .card .who{font-family:var(--disp);font-weight:800}
+  .tk-what h2{font-family:var(--disp);font-weight:600;font-size:clamp(27px,3.3vw,44px);letter-spacing:0}
+  .look figcaption{font-family:var(--disp);font-weight:600;letter-spacing:.01em}
+  @media (max-width:640px){.mast .name{font-size:31px}}
+
+  /* ---- the order sheet as a thing that was handled: torn off a pad along a perforated top edge, folded once, lit a little unevenly,
+     and the line in front of you ringed in red pen, the way a dim sum sheet is marked at the table */
+  .sheet::before{mask:radial-gradient(circle at 7px 0,transparent 2.6px,#000 3.2px) 0 0/14px 100%}
+  .sheet-in::after{content:"";position:absolute;inset:-12px;pointer-events:none;background:
+    linear-gradient(180deg,transparent calc(47% - 5px),rgb(0 0 0/.05) calc(47% - 1px),transparent 47%,rgb(0 0 0/.022) calc(47% + 1.5px),transparent calc(47% + 5px)),
+    linear-gradient(158deg,transparent 35%,rgb(40 50 60/.05) 100%)}
+  .row.cur .no{position:relative}
+  .row.cur .no::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:27px;translate:-52% -50%;pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 54'%3E%3Cpath d='M41 7C27 3 9 9 6 24c-3 14 11 24 28 23 16-1 29-10 28-23C61 12 47 5 33 6c-5 .4-9 1.6-12 3.400' fill='none' stroke='%23C92B26' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+    animation:ring var(--t2) var(--ease) both}
+  @keyframes ring{from{opacity:0;scale:1.25}}
+  @media (prefers-reduced-motion:reduce){.row.cur .no::after{animation:none}}
 </style>
 </head>
 <body data-pat="plain" data-str="1">
@@ -363,7 +388,7 @@
   <section class="sheet paper" id="sheet" aria-label="Order sheet">
     <div class="sheet-scroll"><div class="sheet-in">
       <div class="head">
-        <h1 class="name"><span class="who-h">Kevin Li<span class="vh">: </span></span>Menu<span lang="zh-Hant">菜單</span></h1>
+        <h1 class="name"><span class="who-h">Kevin Li<span class="vh">: </span></span>Menu</h1>
       </div>
       <div id="rows"></div>
     </div></div>
@@ -422,10 +447,12 @@
       alt: "Round frangipane tart on a white plate, covered in halved figs on mascarpone." },
     { k: "Food", t: "Apple rose tart", f: [["Occasion", "Just because"], ["Date", "April 2024"]], img: F + "apple-rose", w: 1200, h: 1200, at: "50% 56%",
       alt: "Tart of thinly sliced red-skinned apples arranged into one large rose, on a white plate in low sun." },
-    { k: "Food", t: "A table for friends", f: [["Occasion", "Birthday dinner"], ["Date", "February 2024"]], n: "Spaghetti alle vongole, fennel and citrus salad, and melon wrapped in prosciutto.", img: F + "table", w: 1080, h: 1080, at: "50% 46%",
-      alt: "A birthday dinner from above: spaghetti alle vongole in a red pot, a fennel and blood-orange salad, melon wrapped in prosciutto, clementines and candles." },
-    { k: "Food", t: "Salmon crudo", f: [["With", "Cilantro coconut sauce and chili oil"], ["Occasion", "Birthday dinner"], ["Date", "February 2025"]], img: F + "salmon", w: 1200, h: 1200, at: "50% 50%",
-      alt: "Salmon crudo with herbs, a green cilantro coconut sauce and chili oil." },
+    { k: "Food", t: "A table for friends", f: [["Occasion", "Birthday dinner"], ["Date", "February 2024"]], n: "Spaghetti alle vongole, fennel and citrus salad, and melon wrapped in prosciutto.", img: F + "table", w: 1200, h: 1200, at: "50% 50%",
+      alt: "A birthday dinner from above: white lilies in the middle, spaghetti alle vongole in a red pot, a fennel and blood-orange salad, melon wrapped in prosciutto, a dish of prosciutto-wrapped bites, clementines and candles." },
+    { k: "Food", t: "Inari sushi", f: [["Occasion", "Made with friends"], ["Date", "October 2024"]], img: F + "inari", w: 1200, h: 1200, at: "50% 50%",
+      alt: "An oval platter of inari sushi on shiso leaves, topped with salmon, tuna, seared salmon with roe, crab salad and beef." },
+    { k: "Food", t: "Basque cheesecake", f: [["Occasion", "Pandemic baking"], ["Date", "July 2020"]], img: F + "cheesecake", w: 1200, h: 1200, at: "54% 66%",
+      alt: "A slice of Basque cheesecake with a dark burnt top on a grey plate, with a peach, a green vase of lavender and a round mirror behind it." },
     { k: "Music", t: "Étude in E major, Op.\u00a010, No.\u00a03", s: "Étude Op.\u00a010 No.\u00a03", by: "Frédéric Chopin", f: [["Played by", "Kevin Li, piano"], ["Recorded", "July 2026"], ["Length", "4:10"]], src: "assets/music/etude-op10-no3.m4a", len: "4:10" },
     { k: "Music", t: "Autumn Leaves", by: "Joseph Kosma", f: [["Played by", "Kevin Li, tenor saxophone"], ["Length", "5:48"]], src: "assets/music/autumn-leaves.m4a", len: "5:48" },
     { k: "Music", t: "Clair de lune", by: "Claude Debussy", f: [["Played by", "Kevin Li, piano"], ["From", "Suite bergamasque"], ["Length", "5:22"]], src: "assets/music/clair-de-lune.m4a", len: "5:22" },
