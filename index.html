@@ -206,7 +206,7 @@
   /* the lazy susan */
   .side{position:relative;min-width:0;min-height:0}
   @media (min-width:1100px){.side{margin-right:calc(-1 * clamp(12px,2vw,28px));clip-path:inset(-50vh 0 -50vh -50vw)}}   /* up to the window edge, so the glass runs off it */
-  /* glass disc rendered in Blender (img/susan-glass.webp): lit from the upper left, so it stays still while the table turns beneath the dishes */
+  /* glass disc rendered in Blender (img/susan-glass.webp): it stays still while the table turns beneath the dishes */
   .susan{position:absolute;border-radius:50%;background:url("img/susan-glass.webp") center/104% no-repeat;
     box-shadow:10px 16px 40px -20px rgba(0,0,0,.4)}
   /* --rot is where the table rests. Turns between resting places are Web Animations of transform on the table and on each vessel's counter-turn,
@@ -223,17 +223,18 @@
   .dish.on{transition:opacity var(--t1) linear,transform var(--t3) var(--coast)}
   .shades{position:absolute;inset:0;pointer-events:none}
   .shade .v .sh{opacity:0;transform:translate(4%,5.5%) scale(1.05);transition:transform var(--t2) var(--ease),opacity var(--t2) var(--ease)}
-  .shade.on .v .sh{opacity:.6;transform:none;transition:transform var(--t3) var(--coast),opacity var(--t3) var(--coast)}
+  .shade.on .v .sh{opacity:.8;transform:none;transition:transform var(--t3) var(--coast),opacity var(--t3) var(--coast)}
   .dish.on{opacity:1;transform:none;pointer-events:auto}
   @media (hover:hover){.dish.on:hover{transform:scale(1.04);transition:opacity var(--t1) linear,transform var(--t1) var(--ease)}}
   .dish:focus-visible{outline:3px solid var(--paper);outline-offset:4px;box-shadow:0 0 0 9px var(--ink)}
   .dish.cur{outline:3px solid var(--stamp);outline-offset:5px}
-  /* vessels are Blender renders lit by one low light from the upper left (img/v-*.webp). Each turns back against the table (--a + --rot)
-     so its light and shadow stay put while the dish travels round; photos and labels stay upright too. */
+  /* vessels are Blender renders (img/v-*.webp, scene saved as renders/dimsum.blend), lit by one big soft light high above and a little to the upper left,
+     so shadows are short and soft. Each turns back against the table (--a + --rot) so its light and shadow stay put while the dish travels round;
+     photos and labels stay upright too. */
   .v{position:absolute;inset:0;border-radius:50%;transform:rotate(calc(-1 * (var(--a,0deg) + var(--rot,0deg))))}
   .v img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
   .v .sh,.v .vb,.v .vl{left:50%;top:50%;width:var(--w);height:var(--w);translate:-50% -50%}
-  .v .sh{--w:var(--shw);opacity:.6}
+  .v .sh{--w:var(--shw);opacity:.8}
   .v .vb,.v .vl{--w:var(--vw)}
   .steamer{--vw:105.9%;--shw:213.6%}
   .plate{--vw:106.3%;--shw:220%}
@@ -244,6 +245,7 @@
   .v .food{inset:17%;box-shadow:inset 3px 4px 7px rgba(60,35,10,.45)}
   .v .well{inset:19%;box-shadow:inset 2px 3px 5px rgba(0,0,0,.18)}
   .v .food img,.v .well img{position:static;width:100%;height:100%;object-fit:cover}
+  .steamer .vl{rotate:var(--lr,0deg)}   /* each basket's lid was put on at its own angle, so the four are not copies of one another */
   /* lids lift off toward the light when the dish is in front of you */
   .vl{transition:transform var(--t3) var(--ease),opacity var(--t2) var(--ease),filter var(--t3) var(--ease)}
   /* a covered dish shows what is under it when you point at it, or at its line on the sheet: the lid lifts toward the light */
@@ -258,8 +260,15 @@
   /* on the card the bowl sits on the paper with its lid on; the lid comes off while the recording plays, as it does on the table */
   .bigbowl{position:relative;height:100%;max-height:250px;width:auto;aspect-ratio:1}
   .bigbowl img{max-width:none;max-height:none}
-  .bigbowl .sh{opacity:.42;mix-blend-mode:multiply;mask-image:radial-gradient(closest-side,#000 30%,transparent 49%)}   /* the tall lid throws a long shadow: fade it before the card edge */
+  .bigbowl .sh{opacity:.42;mix-blend-mode:multiply}
   .bigbowl.playing .vl{transform:translate(-9%,-12%) scale(1.1);opacity:0}
+  /* two joined notes painted in the bottom of the bowl. They are their own layer over the render, so they can turn like a record while the recording plays
+     and stop where they are when it pauses. Only transform-type properties move, so the turn runs on the compositor. */
+  .bowl .vl{z-index:2}
+  .v.bowl::after{content:"";position:absolute;z-index:1;left:50%;top:50%;width:47%;aspect-ratio:1;translate:-50% -50%;
+    background:url("img/v-bowl-mark.svg") center/contain no-repeat;animation:platter 7s linear infinite paused}
+  .bigbowl.playing .v.bowl::after,.sounding .dish.open .v.bowl::after{animation-play-state:running}
+  @keyframes platter{to{rotate:360deg}}
   .solid{transition:background-color var(--t1) linear;background:var(--ink);color:var(--paper);border:0;padding:9px 22px;min-height:42px;cursor:pointer;font-weight:var(--bold)}
   .solid:hover{background:color-mix(in srgb,var(--ink) 82%,#000)}
   .solid:active{background:var(--ink-2)}
@@ -287,6 +296,7 @@
     /* dishes still fade in and out so the order is acknowledged, but nothing travels */
     .dish,.dish.on{transform:none;transition:opacity var(--t1) linear}
     .shade .v .sh{transform:none;transition:opacity var(--t1) linear}
+    .v.bowl::after{animation:none}
     .big{transition:opacity var(--t1) linear}
     .look[open]{animation:none}
   }
@@ -329,8 +339,9 @@
     var(--table)}
   /* glass on white cloth: the Blender disc was lit for the dark table, so it is lightened and laid over the cloth as a plain see-through layer.
      img/susan-glass-light.webp bakes in what used to be a live filter (brightness 1.3, contrast .75) and a multiply blend:
-     those had to be redone on the phone's GPU on every frame of a scroll or a turn. */
-  .susan{background:url("img/susan-glass-light.webp") center/104% no-repeat}
+     those had to be redone on the phone's GPU on every frame of a scroll or a turn.
+     img/susan-glass-soft.webp is that image blurred a little, so the scratches and smudges read as faint marks, not drawn dashes; a thin line marks the edge. */
+  .susan{background:url("img/susan-glass-soft.webp") center/104% no-repeat;box-shadow:10px 16px 40px -20px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(70,70,70,.38)}
 </style>
 </head>
 <body data-pat="plain" data-str="1">
@@ -538,11 +549,11 @@
   const rows = [...rowsEl.querySelectorAll(".row")].sort((a, b) => a.dataset.i - b.dataset.i);
 
   // ---- the dishes: each piece in its own vessel. Food in a bamboo steamer whose lid lifts when it is in front of you; art on porcelain with a green band;
-  //   art under a wide, low porcelain cover; music in a covered bowl with a blossom painted inside; the address as the teapot in the middle, since at dim sum you leave the lid ajar to call someone over.
+  //   art under a wide, low porcelain cover; music in a covered bowl with two notes painted inside, which turn while the recording plays; the address as the teapot in the middle, since at dim sum you leave the lid ajar to call someone over.
   const im = (c, f) => `<img class="${c}" src="img/v-${f}.webp" alt="" draggable="false">`;
   const vessel = (p, i) => {
     const pic = p.img && `<img src="${p.img}-480.webp" alt="" draggable="false" style="object-position:${p.at}">`;
-    return p.img && p.k === "Food" ? `<span class="v steamer">${im("vb", "steamer")}<span class="food">${pic}</span>${im("vl", "steamer-lid")}</span>`
+    return p.img && p.k === "Food" ? `<span class="v steamer" style="--lr:${(i * 47) % 37 - 18}deg">${im("vb", "steamer")}<span class="food">${pic}</span>${im("vl", "steamer-lid")}</span>`
       : p.img ? `<span class="v plate">${im("vb", "plate")}<span class="well">${pic}</span>${im("vl", "plate-cover")}</span>`
       : p.src ? `<span class="v bowl">${im("vb", "bowl")}${im("vl", "bowl-lid")}</span>`
       : `<span class="v teapot">${im("vb", "teapot")}${im("vl", "teapot-lid")}</span>`;
@@ -637,7 +648,7 @@
   const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
   // One player for every recording. It holds whichever one was last played; a card for a different one shows its own recording from the start.
   const loaded = p => !!p && audio.getAttribute("src") === p.src;
-  const sync = () => { const b = $("play"), r = $("rec"); if (!loaded(P[cur])) { if (b) { b.textContent = "Play"; b.setAttribute("aria-pressed", "false"); } r?.classList.remove("playing"); return; } if (b) { b.textContent = audio.paused ? "Play" : "Pause"; b.setAttribute("aria-pressed", String(!audio.paused)); } if (r) r.classList.toggle("playing", !audio.paused); };
+  const sync = () => { const b = $("play"), r = $("rec"); document.documentElement.classList.toggle("sounding", loaded(P[cur]) && !audio.paused); if (!loaded(P[cur])) { if (b) { b.textContent = "Play"; b.setAttribute("aria-pressed", "false"); } r?.classList.remove("playing"); return; } if (b) { b.textContent = audio.paused ? "Play" : "Pause"; b.setAttribute("aria-pressed", String(!audio.paused)); } if (r) r.classList.toggle("playing", !audio.paused); };
   const tick = () => { const s = $("seek"), t = $("time"); if (s && loaded(P[cur]) && audio.duration) { s.value = audio.currentTime / audio.duration * 100; t.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`; } };
   audio.onplay = audio.onpause = audio.onended = sync; audio.ontimeupdate = tick;
   audio.onerror = () => { const e = $("err"); if (e) e.textContent = "This recording didn't load. Check your connection, then press play to try again."; audio.removeAttribute("src"); sync(); };
