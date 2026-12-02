@@ -28,7 +28,7 @@
      Table: a white linen tablecloth (img/linen-tile.webp, generated) with pressed fold lines, under smooth white card. The old printed patterns
      (data-pat on <body>: scattered, rabbits, lattice, waves, coins, roundels, rice) were drawn for the dark green table and stay off (plain).
      Colour jobs: --ink is what is printed on the white cards. --blue is the cobalt painted on the porcelain, used on the cards for small labels and
-     buttons. There is one red, under two names: --mink is the menu's ink on the pink paper, --stamp the name card, the name on a phone and the ring
+     buttons. There is one red, under two names: --mink is the menu's ink on the pink paper, --stamp the name on a phone and the ring
      round the dish in front of you. It is about 4.8:1 on the paper and 6:1 on white. */
   :root{
     --table:#F0F0EE; --tile:#E6E6E3; --paper:#FFFFFF;
@@ -81,14 +81,13 @@
   .tiles .ph{fill:#fff;opacity:var(--pat-o);font:var(--han-w) 26px/1 var(--han)}
 
   /* ---------- the tabletop ---------- */
-  /* The menu on its clipboard and the name card under it set the height of the page. Where they are taller than the window the page scrolls, and the card
+  /* The menu on its clipboard sets the height of the page. Where it is taller than the window the page scrolls, and the card
      for the piece and the table stay in view the whole way: both are pinned to the window and are as tall as it (--vh). Nothing is squeezed to fit. */
   .table{position:relative;z-index:1;display:grid;gap:18px;padding:18px clamp(12px,2vw,28px);min-height:100svh;
     overflow:hidden;overflow:clip;   /* clip keeps the lazy susan, which runs off the window, from adding to the page's size; hidden is for browsers without clip */
     --vh:100svh;--strip:clamp(140px,24svh,190px);
     grid-template-columns:336px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
-  .sheet{grid-column:1;grid-row:1}
-  .card{grid-column:1;grid-row:2}
+  .sheet{grid-column:1;grid-row:1}   /* the second row is the rest of the window under a short menu */
   .table > .ticket{grid-column:2;grid-row:1 / 3;align-self:start;position:sticky;top:18px;height:calc(var(--vh) - 54px - var(--strip))}
   .table > .side{grid-column:2;grid-row:1 / 3;align-self:end;position:sticky;bottom:18px;height:var(--strip)}
   /* wide screens: the card for the dish in front of you takes the middle, so the work is the biggest thing on the page. The menu lies
@@ -137,10 +136,10 @@
   .lab{border-bottom:1px solid;padding:9px 0 4px 41px;font:400 11.5px/1 var(--disp);letter-spacing:.5em;text-transform:uppercase}
   .row{transition:background-color var(--t1) linear;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:11px;align-items:stretch;width:100%;padding:0 2px 0 0;
     border:0;border-bottom:1px solid color-mix(in srgb,var(--mink) 55%,transparent);background:none;color:inherit;text-align:left;cursor:pointer;position:relative;
-    font:400 var(--row)/1.34 var(--face);letter-spacing:.045em;text-transform:uppercase}
+    font:400 var(--row)/1.36 var(--face);letter-spacing:.01em}
   .no{display:grid;align-items:center;border-right:1px solid;padding:2.5px 0 1.5px 2px;font-variant-numeric:tabular-nums}
   .ttl{position:relative;align-self:center;padding:2.5px 0 1.5px}
-  .ttl .by{display:block;font:italic 400 .93em/1.2 var(--face);letter-spacing:.02em;text-transform:none}
+  .ttl .by{display:block;font:italic 400 .93em/1.2 var(--face)}
   .tag{align-self:center;font-variant-numeric:tabular-nums}
   /* the piece in front of you: its line tinted and set a little heavier, with a pointer in the gap after the number. Nothing shifts when it changes. */
   .row.cur{background:color-mix(in srgb,var(--mink) 13%,transparent)}
@@ -157,22 +156,6 @@
   .mast{display:none}
   .text:disabled{color:var(--ink-2);text-decoration:none;cursor:default}
 
-  /* the name card, as restaurants leave theirs in a dish by the till: cream stock printed in one red, as on the diner's card Kevin sent,
-     and only the seal, the name and the address, stacked in the middle. Business-card proportions (3.5 x 2 in); --u is 1/300 of its width. */
-  .card{align-self:end;justify-self:start;position:relative;z-index:2;width:min(100%,300px);aspect-ratio:7 / 4;margin:0 0 6px 8px;transform:rotate(-1.4deg);container-type:inline-size;
-    box-shadow:0 1px 1px rgba(0,0,0,.2),0 14px 24px -12px rgba(0,0,0,.55)}
-  .card-in{--u:calc(100cqi / 300);position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:calc(10 * var(--u));
-    background:var(--paper-tex),var(--paper);background-blend-mode:multiply;color:var(--stamp);font-family:var(--face)}
-  .card .who{font:300 max(13px,calc(17 * var(--u)))/1 var(--disp);letter-spacing:.3em;padding-left:.3em;text-transform:uppercase}
-  .card .addr{margin-top:calc(-3 * var(--u));color:var(--stamp);font-weight:400;font-size:max(12px,calc(13.5 * var(--u)));letter-spacing:.02em;white-space:nowrap;
-    text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:transparent;transition:text-decoration-color var(--t1) linear}
-  .card .addr:hover{text-decoration-color:currentColor}
-  .card :focus-visible{outline:1px solid var(--stamp);outline-offset:3px}
-  .namechop{display:block;width:calc(64 * var(--u));height:auto;transform:rotate(-3deg);overflow:visible}
-  .chopmark .ink{fill:none;stroke:var(--stamp);stroke-linecap:round;stroke-linejoin:round}
-  .chopmark .ro{fill:var(--stamp);stroke:var(--stamp)}   /* a rabbit's outline: every part drawn fat in ink, then filled with paper, leaving the outer edge */
-  .chopmark .rf{fill:var(--paper);stroke:none}
-  .chopmark .re{fill:var(--stamp);stroke:none}
   /* the served card: a small line for the section and its place in the order, the title printed large, the details, then the picture */
   .ticket{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:14px 16px 12px;min-height:0;container:ticket / inline-size}
   .ticket:focus{outline:0}   /* focus arrives here from the skip link; the card itself needs no ring */
@@ -314,7 +297,7 @@
   /* phones: the name, then the near edge of the table with the dish in front of you, then its card; the menu last, a tap away from the top.
      Nothing is pinned: the page is one column and scrolls. */
   @media (max-width:640px){
-    .table{gap:12px;padding:12px 12px 20px;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 164px 70svh auto auto}
+    .table{gap:12px;padding:12px 12px 20px;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 164px 70svh auto}
     .mast{display:flex;align-items:center;justify-content:space-between;gap:12px;grid-column:1;grid-row:1;padding:8px 4px 2px}
     .mname{color:var(--stamp);font:300 17px/1 var(--disp);letter-spacing:.3em;text-transform:uppercase}
     .mast .text{color:var(--ink);padding:0;min-height:0;font-weight:500;letter-spacing:.16em;position:relative}
@@ -324,7 +307,6 @@
     .sheet{grid-column:1;grid-row:4;transform:rotate(-.6deg);scroll-margin-top:8px;--row:13.5px}
     .sheet-in{padding:10px 16px 34px}
     .row{min-height:42px}   /* a line you can put a thumb on */
-    .card{grid-column:1;grid-row:5;justify-self:center;width:min(100%,340px);margin:8px 0 0}
     .turn{touch-action:pan-y}   /* a swipe up or down across the strip scrolls the page; sideways turns the table */
   }
   /* a wide but very short window: nothing is pinned, and the card for the piece keeps a workable height instead of shrinking with the window */
@@ -355,10 +337,6 @@
 </head>
 <body data-pat="plain" data-str="1">
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <!-- rubber-stamp ink for the seal on the name card: edges roughened a little, and patches where the ink did not take -->
-  <filter id="chop" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".13" numOctaves="3" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 0 0 6.1" result="holes"/><feComposite in="rough" in2="holes" operator="in"/></filter>
-</svg>
 <svg class="tiles" aria-hidden="true" focusable="false">
   <defs id="pats"></defs>
   <rect id="patbg" width="100%" height="100%" fill="none"/>
@@ -397,14 +375,6 @@
 
   <div class="side" id="side"><div class="susan" id="susan"><div class="turn" id="turn"></div></div></div>
 
-  <section class="card" id="contact" aria-label="Contact">
-    <div class="card-in">
-      <svg class="namechop chopmark" id="namechop" viewBox="0 0 200 200" aria-hidden="true" focusable="false"></svg>
-      <p class="who">Kevin Li</p>
-      <a class="addr" href="mailto:hello@kevinjli.ca">hello@kevinjli.ca</a>
-    </div>
-  </section>
-
 </main>
 
 <dialog class="look" id="look" aria-label="Larger view">
@@ -422,11 +392,11 @@
       alt: "Painting of a woman lying back on checked fabric with a tomato balanced on her forehead." },
     { k: "Art",  t: "Untitled", f: [["Medium", "Oil on panel"], ["Size", "30 × 41 cm"], ["Year", "2024"]], img: A + "oil-portrait", w: 986, h: 1293, at: "50% 26%",
       alt: "Oil portrait of a young person with curly red hair, a pink scarf and a white shirt, against a green ground." },
-    { k: "Art",  t: "Silent Blooms, Silent Struggles", f: [["Medium", "Mixed media"], ["Year", "2024"]],
+    { k: "Art",  t: "Silent blooms, silent struggles", f: [["Medium", "Mixed media"], ["Year", "2024"]],
       n: `Cover art for <i>Academic Medicine</i>, August 2025. <a href="${ARTICLE}" target="_blank" rel="noopener">Open the article<span class="vh"> (opens in a new tab)</span></a>`,
       img: A + "flowerpot", w: 1120, h: 1260, at: "50% 42%", side: A + "academic-medicine-2025-08.webp",
       alt: "A person whose head is a cracked terracotta flowerpot, with flowers, leaves, nerve cells and two small brains growing out of it, against a dark tangle of branches." },
-    { k: "Art",  t: "Low Tide", f: [["Medium", "Digital"], ["Year", "2026"]], n: "Printed at 28 × 43 cm for the silent auction at the International Congress on Academic Medicine.", img: A + "seascape", w: 1571, h: 2000, at: "50% 34%",
+    { k: "Art",  t: "Low tide", f: [["Medium", "Digital"], ["Year", "2026"]], n: "Printed at 28 × 43 cm for the silent auction at the International Congress on Academic Medicine.", img: A + "seascape", w: 1571, h: 2000, at: "50% 34%",
       alt: "A pink and violet seascape at sunset, with five small figures standing in the shallows." },
     { k: "Art",  t: "Three studies after Sargent", f: [["Medium", "Oil on canvas board"], ["Year", "2026"]], img: A + "studies", w: 2200, h: 1004, at: "50% 40%",
       alt: "Three small oil studies after John Singer Sargent portraits, side by side: a young man half in shadow, a fair-haired girl with a grey bow, and a dark-haired young woman on bare linen." },
@@ -441,7 +411,7 @@
     { k: "Food", t: "Basque cheesecake", f: [["Occasion", "Pandemic baking"], ["Date", "July 2020"]], img: F + "cheesecake", w: 1200, h: 1200, at: "54% 66%",
       alt: "A slice of Basque cheesecake with a dark burnt top on a grey plate, with a peach, a green vase of lavender and a round mirror behind it." },
     { k: "Music", t: "Étude in E major, Op.\u00a010, No.\u00a03", s: "Étude Op.\u00a010 No.\u00a03", by: "Frédéric Chopin", f: [["Played by", "Kevin Li, piano"], ["Recorded", "July 2026"], ["Length", "4:10"]], src: "assets/music/etude-op10-no3.m4a", len: "4:10" },
-    { k: "Music", t: "Autumn Leaves", by: "Joseph Kosma", f: [["Played by", "Kevin Li, tenor saxophone"], ["Length", "5:48"]], src: "assets/music/autumn-leaves.m4a", len: "5:48" },
+    { k: "Music", t: "Autumn leaves", by: "Joseph Kosma", f: [["Played by", "Kevin Li, tenor saxophone"], ["Length", "5:48"]], src: "assets/music/autumn-leaves.m4a", len: "5:48" },
     { k: "Music", t: "Clair de lune", by: "Claude Debussy", f: [["Played by", "Kevin Li, piano"], ["From", "Suite bergamasque"], ["Length", "5:22"]], src: "assets/music/clair-de-lune.m4a", len: "5:22" },
     { k: "Music", t: "Liebestraum No.\u00a03 in A-flat major", s: "Liebestraum No.\u00a03", by: "Franz Liszt", f: [["Played by", "Kevin Li, piano"], ["Excerpt", "First half"], ["Length", "1:54"]], src: "assets/music/liebestraum-no3.m4a", len: "1:54" },
   ];
@@ -492,31 +462,6 @@
   };
   const RAB = Object.fromEntries(Object.entries(POSE).map(([k, v]) => [k, rab(v)]));
 
-  // ---- the name seal on the card: a rounded frame with two breaks, 凯 top right and 文 bottom left (a seal reads right column first),
-  //   and a rabbit from the cloth in each of the other corners, cut in outline. The ink filter roughens it like a real impression.
-  const outline = (parts, w, eye) => { let shp = "", dot = "";
-    for (const [t, cx, cy, rx, ry, a = 0] of parts) {
-      if (t === "eye") { dot += `<circle class="re" cx="${cx}" cy="${cy}" r="${eye}"/>`; continue; }
-      shp += t === "c" ? `<circle cx="${cx}" cy="${cy}" r="${rx}"/>` : `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${a} ${cx} ${cy})"/>`;
-    }
-    return `<g class="ro" stroke-width="${w * 2}">${shp}</g><g class="rf">${shp}</g>${dot}`; };
-  // 凱文 in small seal script, traced from the Shuowen forms on Wikimedia Commons (public domain): 凱 written as 豈, its ancient form, beside 几; 文 below left.
-  //   Every line, the rabbits' included, has the same weight. Where a stroke reaches the frame it runs into it (豈's top, 文's arm and both feet),
-  //   the sitting rabbit sits on the bottom edge and the leaping one pushes off the left, and the frame is broken beside the joins, as on a carved seal.
-  const KAI = "M126.0 9.0 Q 115.5 15.1 115.5 24.0 Q 115.7 33.0 124.1 39.4M118.1 26.0 Q 127.2 20.8 136.2 15.4M124.1 39.4 Q 133.1 36.2 141.0 31.1M104.0 46.8 H 147.0M116.2 56.4 H 135.3 Q 138.2 56.4 138.2 60.2 V 68.5 Q 138.2 72.4 135.3 72.4 H 116.2 Q 113.3 72.4 113.3 68.5 V 60.2 Q 113.3 56.4 116.2 56.4 ZM120.7 72.4 V 97.0M130.3 72.4 V 97.0M104.5 97.0 H 146.5 M152.0 98.0 Q 153.2 77.1 153.2 50.1 V 32.8 Q 153.2 22.0 164.8 22.0 Q 176.1 22.0 176.1 32.8 V 68.1 Q 176.3 83.0 178.0 98.0";
-  const WEN = "M9 135L22 131.9 M55.7 104.0 V 116.6M22.0 131.9 Q 38.6 121.3 55.7 116.6M55.7 116.6 Q 76.5 120.6 94.0 129.6M34.9 124.6 Q 48.8 130.6 55.7 136.5 Q 70.0 148.5 76.9 162.8 Q 82.9 177.1 86.6 191.0M77.4 123.3 Q 62.6 129.9 55.7 136.5 Q 42.3 148.5 36.3 162.8 Q 31.2 177.1 29.4 191.0";
-  // the frame's breaks, measured along the rounded square from its top-left (x 33 on the top edge), clockwise: [where, how long]
-  const RIM = 4 * (182 - 48) + 2 * Math.PI * 24, BREAKS = [[100, 5], [258.7, 6], [404.4, 6], [537, 5]];
-  const rimDash = (() => { let at = 0, d = []; for (const [p, g] of BREAKS) { d.push(p - at, g); at = p + g; } d.push(RIM - at, 0); return d.map(n => n.toFixed(1)).join(" "); })();
-  const stampRab = (pose, x, y, k, b) => { const s = Math.abs(k); return `<g transform="translate(${x} ${y}) scale(${k} ${s})">${outline(POSE[pose], 7 * b / s, 3 * b / s)}</g>`; };
-  // b: how heavy the lines are (1 on the name card).
-  const chop = (b, f = "chop") => `<g filter="url(#${f})">
-    <rect class="ink rim" x="9" y="9" width="182" height="182" rx="24" stroke-width="${8 * b}" stroke-dasharray="${rimDash}"/>
-    <path class="ink ch" stroke-width="${7 * b}" d="${KAI}"/>
-    <path class="ink ch" stroke-width="${7 * b}" d="${WEN}"/>
-    ${stampRab("leap", 57, 56, 1.5, b)}
-    ${stampRab("sit", 138, 161, -1.75, b)}</g>`;
-  $("namechop").innerHTML = chop(1);
 
 
   // a half-drop repeat: rows of rabbits, every other row shifted half a step and turned to face the other way, two poses alternating along each row
