@@ -21,29 +21,34 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400&family=Jost:wght@300&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500&text=%E7%95%AB%E9%A3%9F%E6%A8%82%E8%81%AF%E7%B5%A1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700&text=%E7%95%AB%E9%A3%9F%E6%A8%82%E8%81%AF%E7%B5%A1&display=swap" rel="stylesheet">
 <style>
   /* The table: a printed menu on a small clipboard, and a lazy susan. Pick a line on the menu and the dish comes round to you.
      Table: a white linen tablecloth (img/linen-tile.webp, generated) with pressed fold lines, under smooth white card. The old printed patterns
      (data-pat on <body>: scattered, rabbits, lattice, waves, coins, roundels, rice) were drawn for the dark green table and stay off (plain).
      Colour jobs: --ink is what is printed on the white cards. --blue is the cobalt painted on the porcelain, used on the cards for small labels and
-     buttons. There is one red, under two names: --mink is the menu's ink on the pink paper, --stamp the name on a phone and the ring
-     round the dish in front of you. It is about 4.8:1 on the paper and 6:1 on white. */
+     buttons. There are two reds. The menu's red (--form, #dd5e4c) is the ink of the printed form on the menu and on the card, and the
+     ring round the dish in front of you; it is kept to rules, solids and type 19px and up. --stamp (#BF2622) is the red for smaller text off the menu
+     (the name on a phone, error lines), about 6:1 on white. */
   :root{
     --table:#F0F0EE; --tile:#E6E6E3; --paper:#FFFFFF;
-    --paper-tex:none;   /* smooth card stock: no fibre texture, so it reads apart from the woven cloth */ --ink:#202020; --ink-2:#626260; --stamp:#BF2622; --pen:#1A1A1A;
+    --paper-tex:url("img/card-stock.webp") 0 0/384px 384px;   /* white card stock: fine tooth, a few fibres and faint formation lit from the upper left, as the menu's paper is (renders/dimsum/card-stock.png). Under 1% in tone, neutral, no flecks or visible fibres. */ --ink:#202020; --ink-2:#626260; --stamp:#BF2622; --pen:#1A1A1A;
     --mink:var(--stamp); --blue:#22409A;
+    --form:#dd5e4c;   /* the menu's red */
+    --tw:"Courier Prime","Courier New",Courier,monospace;   /* the typewriter face of the menu */
+    --hn:"Noto Sans TC","PingFang TC","Heiti TC",sans-serif;   /* the section characters, on the menu and on the card */
     --lite:.09;
-    /* type, after the printed menu Kevin sent: a monospace for everything that is read, and a thin, wide-set sans (--disp) for the name and "Menu".
-       Each piece's title is in --title, a light geometric sans (Kevin's pick, 2026-12-01). The three section characters are a thin Song face. Nothing under 14px is set in a light weight, and no label is under 11.5px. */
-    --disp:"Unbounded","Avenir Next","Helvetica Neue",Arial,sans-serif;
+    /* type, after the printed menu Kevin sent: a monospace for everything that is read; the name and "Menu" are set in the menu's typewriter face (--tw, Courier Prime 700), on the menu and in the phone masthead.
+       Each piece's title is in --title, a light geometric sans (Kevin's pick, 2026-12-01). The section characters are Noto Sans TC 700 (--hn), on the menu and on the card. Nothing under 14px is set in a light weight, and no label is under 11.5px. */
     --title:"Jost","Futura","Avenir Next","Helvetica Neue",Arial,sans-serif;   /* the title of each piece: light and plain, so the picture is the loud thing on its card */
-    --face:"DM Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-    --head:var(--face); --head-st:normal; --head-w:500; --head-sp:.08em; --title-st:normal;
-    --num:var(--face); --num-w:500;
+    --face:var(--tw);   /* everything that is read is typed, in the menu's typewriter face (Courier Prime has 400 and 700 only) */
+    --head:var(--face); --head-st:normal; --head-w:700; --head-sp:.08em; --title-st:normal;
+    --num:var(--face); --num-w:700;
     --han:"Noto Serif TC","Songti TC","PMingLiU",serif; --han-w:500;
-    --bold:500; --row:13px;
+    --bold:700; --row:13px;
     /* three durations: quick (hover, press, fades), standard (swaps, lids pointed at), slow (setting a dish down, lids coming off) */
     --t1:160ms; --t2:320ms; --t3:520ms;
     --ease:cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -59,7 +64,7 @@
   button{font:inherit;color:inherit}
   :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   ::selection{background:var(--ink);color:var(--paper)}
-  .skip{position:absolute;left:12px;top:12px;z-index:10;padding:11px 16px;background:var(--blue);color:var(--paper);font-size:12.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+  .skip{position:absolute;left:12px;top:12px;z-index:10;padding:11px 16px;background:var(--blue);color:var(--paper);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
   .skip:not(:focus){width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* out of sight until a keyboard reaches it */
   .skip:focus{outline:2px solid var(--paper);outline-offset:-5px}
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -115,40 +120,64 @@
     /* the pixel it runs under each neighbour is kept to the board itself, so the soft shadow beside the board is never drawn twice:
        the mask is two plain rectangles, the piece less that pixel top and bottom, and a full-height strip inside the board's edges */
     --m:linear-gradient(#000 0 0) 0 1px/100% calc(100% - 2px) no-repeat,linear-gradient(#000 0 0) 50% 0/95% 100% no-repeat;-webkit-mask:var(--m);mask:var(--m)}
-  .sheet-in{position:relative;mix-blend-mode:multiply;color:var(--mink);
-    margin:calc(100cqi * 340 / 960) calc(100cqi * 51 / 960) calc(100cqi * 146 / 960);padding:8px 15px 26px}
-  /* one ink: the name as the masthead with "Menu" under it, the three sections as ringed characters you can press, fine rules, a numbered list with
-     the year or the length at the end of each line, and the address last, as a menu prints its own */
-  .head{text-align:center}
-  .name{font:300 23px/1 var(--disp);letter-spacing:.32em;padding-left:.32em;text-transform:uppercase}
-  .name .what{display:block;margin-top:10px;font:400 11.5px/1 var(--disp);letter-spacing:.6em;padding-left:.6em}
-  .badges{display:flex;justify-content:center;gap:20px;margin-top:11px;padding:9px 0 7px;border-top:1px solid;border-bottom:1px solid}
-  .badge{display:grid;justify-items:center;gap:5px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
-  .badge b{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;border:1px solid;outline:1px solid;outline-offset:2px;font:var(--han-w) 18px/1 var(--han);transition:background-color var(--t1) linear}
-  .badge i{font:500 11.5px/1 var(--face);letter-spacing:.16em;padding-left:.16em;text-transform:uppercase}
-  .badge:hover b{background:color-mix(in srgb,var(--mink) 9%,transparent)}
-  .badge.on b{background:color-mix(in srgb,var(--mink) 15%,transparent)}   /* the section the piece in front of you belongs to */
-  .badge:focus-visible{outline:2px solid var(--mink);outline-offset:4px}
-  .foot{margin-top:13px;text-align:center;font-size:12.5px;letter-spacing:.06em}
-  .foot a{color:inherit;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.24em;transition:text-decoration-color var(--t1) linear}
+  /* The menu is printed as a ruled form (after a bullfight handbill Kevin sent) and filled in on a typewriter, with the year or length rubber-stamped
+     (after a typed whisky list): one red frame with every block ruled inside it, a red pill with the name left as bare paper, each section's character and
+     name down a side column you can press, black Courier entries resting on the rules, blue tilted stamps multiplied over rule and type, and the rabbit chop
+     over the last corner. Small text is black; red is kept to 19px and up. Inks are set for how they read on the pink paper.
+     The print is made to look pressed, after the letterpress model in the claude-drawing skill, by the SVG filters at the end of <body>:
+       #print      everything on the sheet: the ink's edge goes ragged at the scale of the paper's tooth and spreads a hair, with a lens's softness
+       #knock      a red solid whose letters are bare paper (the pill, the number of the piece in front of you): coverage streaked the way a roller leaves it, with a few bare pits
+       #stampink2  a rubber stamp: a wandering edge, ink pooled at the edge of each stroke, uneven coverage
+       #chop       the seal: a rough edge and gaps where the stamp did not take
+     Each typed character sits a hair off the line and some take a little less ink on one side; each stamp is pressed harder on one side (set by the script). */
+  .sheet-in{position:relative;mix-blend-mode:multiply;
+    margin:calc(100cqi * 340 / 960) calc(100cqi * 51 / 960) calc(100cqi * 146 / 960);padding:8px 12px 30px;
+    --typed:#260a08;--stampink:var(--blue);--mink:var(--form);--ts:12.5px;--heavy:2px;--fine:1px;
+    color:var(--form);filter:url(#print)}
+  .wd{display:inline-block;white-space:nowrap}.ch{display:inline-block}
+  .head{text-align:center;border:var(--heavy) solid var(--form)}
+  .name{font:700 19px/1 var(--tw)}
+  .pillbox{display:block;padding:5px 5px 4px;border-bottom:var(--heavy) solid var(--form)}
+  .pill{display:flex;justify-content:space-between;align-items:center;height:38px;border-radius:19px;background:var(--form);padding:2px 20px 0 18px;filter:url(#knock)}
+  .pill i{font:normal 700 32px/1 var(--tw);color:#fff;transform:skewX(-14deg)}
+  .pill i.sp{width:0}
+  .name .what{display:block;padding:8px 0 5px .96em;letter-spacing:.96em;text-transform:uppercase}
+  #rows{border:var(--heavy) solid var(--form);border-top:0}
+  .grp{display:grid;grid-template-columns:31px minmax(0,1fr)}
+  .grp + .grp{border-top:var(--heavy) solid var(--form)}
+  /* the side column: the section's character, then its name set down the column. Pressing it brings round the section's first piece. */
+  .lab{display:flex;flex-direction:column;justify-content:space-between;align-items:center;margin:0;padding:6px 0 9px;border:0;border-right:var(--heavy) solid var(--form);
+    background:none;color:inherit;cursor:pointer;font:700 19px/1 var(--tw);transition:background-color var(--t1) linear}
+  .lab b{font:700 23px/1 var(--hn)}
+  .lab span{writing-mode:vertical-rl;letter-spacing:.3em;text-transform:uppercase}
+  .lab:focus-visible{outline:2px solid var(--typed);outline-offset:-3px}
+  .row{display:grid;grid-template-columns:27px minmax(0,1fr);align-items:stretch;width:100%;min-height:25.5px;margin:0;padding:0;
+    border:0;border-bottom:var(--fine) solid var(--form);background:none;color:var(--typed);text-align:left;cursor:pointer;position:relative;
+    font:700 var(--ts)/14px var(--tw);letter-spacing:0;transition:background-color var(--t1) linear}
+  .grp > div > .row:last-of-type{border-bottom:0}
+  .no{display:flex;align-items:flex-end;justify-content:center;border-right:var(--fine) solid var(--form)}
+  .no .wd{transform:translateY(2.5px)}
+  .ttl{align-self:end;position:relative;top:2.5px;padding:6px 56px 0 7px}
+  .ttl .by{display:block;padding-left:15px}
+  .tag{position:absolute;right:5px;bottom:2px;font:italic 700 18px/1 var(--tw);letter-spacing:.02em;color:var(--stampink);mix-blend-mode:multiply;white-space:pre;
+    transform-origin:0 100%;filter:url(#stampink2);pointer-events:none}
+  /* the piece in front of you: its number cell printed solid, the number left as bare paper */
+  .row.cur .no{background:var(--form);color:#fff;filter:url(#knock)}
+  .row:focus-visible{outline:2px solid var(--typed);outline-offset:-2px}
+  /* last box: the address, typed, and the chop over the corner of the frame */
+  .foot{position:relative;display:flex;align-items:flex-end;min-height:38px;padding:0 8px 6px;border:var(--heavy) solid var(--form);border-top:0;
+    font:700 var(--ts)/14px var(--tw);letter-spacing:.02em}
+  .foot a{color:var(--typed);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.24em;transition:text-decoration-color var(--t1) linear}
   .foot a:hover{text-decoration-color:currentColor}
-  .foot a:focus-visible{outline:2px solid var(--mink);outline-offset:3px}
-  .lab{border-bottom:1px solid;padding:9px 0 4px 41px;font:400 11.5px/1 var(--disp);letter-spacing:.5em;text-transform:uppercase}
-  .row{transition:background-color var(--t1) linear;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:11px;align-items:stretch;width:100%;padding:0 2px 0 0;
-    border:0;border-bottom:1px solid color-mix(in srgb,var(--mink) 55%,transparent);background:none;color:inherit;text-align:left;cursor:pointer;position:relative;
-    font:400 var(--row)/1.36 var(--face);letter-spacing:.01em}
-  .no{display:grid;align-items:center;border-right:1px solid;padding:2.5px 0 1.5px 2px;font-variant-numeric:tabular-nums}
-  .ttl{position:relative;align-self:center;padding:2.5px 0 1.5px}
-  .ttl .by{display:block;font:italic 400 .93em/1.2 var(--face)}
-  .tag{align-self:center;font-variant-numeric:tabular-nums}
-  /* the piece in front of you: its line tinted and set a little heavier, with a pointer in the gap after the number. Nothing shifts when it changes. */
-  .row.cur{background:color-mix(in srgb,var(--mink) 13%,transparent)}
-  .row.cur .no,.row.cur .ttl{font-weight:500}
-  .row.cur .ttl::before{content:"";position:absolute;left:-8.5px;top:50%;translate:0 -50%;border:3px solid transparent;border-left:4.5px solid;border-right:0}
-  .row:hover,.row:active{background:color-mix(in srgb,var(--mink) 8%,transparent)}
-  .row.cur:hover{background:color-mix(in srgb,var(--mink) 17%,transparent)}
-  .row:focus-visible{outline:2px solid var(--mink);outline-offset:-2px}
-  .tk-by{margin-top:6px;color:var(--ink-2);font:italic 300 15px/1.3 var(--face)}
+  .foot a:focus-visible{outline:2px solid var(--typed);outline-offset:3px}
+  .chopmark{position:absolute;right:-7px;bottom:-17px;width:52px;height:52px;transform:rotate(-6deg);display:block;overflow:visible;pointer-events:none}
+  .chopmark .ink{fill:none;stroke:var(--form);stroke-linecap:round;stroke-linejoin:round}.chopmark .ro{fill:var(--form);stroke:var(--form)}.chopmark .rf{fill:#fff;stroke:none}.chopmark .re{fill:var(--form);stroke:none}
+  .press{position:absolute;width:0;height:0}
+  /* the tint under the pointer is a layer of its own over the sheet, not part of the print: tinting a line inside the printed sheet would
+     run its filters again over the whole sheet on every hover (two frames a time); this way the print is drawn once */
+  .hl{position:absolute;left:0;top:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;background:rgb(221 94 76/.1);opacity:0;transition:opacity var(--t1) linear}
+  .hl.on{opacity:1}
+  .tk-by{margin-top:6px;color:var(--ink-2);font:italic 400 15px/1.3 var(--face)}
   .tk-by:empty{display:none}
   .text{transition:text-decoration-thickness var(--t1) linear;background:none;border:0;padding:8px 0;min-height:36px;cursor:pointer;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
   .text:hover{text-decoration-thickness:2px}
@@ -159,19 +188,32 @@
   /* the served card: a small line for the section and its place in the order, the title printed large, the details, then the picture */
   .ticket{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:14px 16px 12px;min-height:0;container:ticket / inline-size}
   .ticket:focus{outline:0}   /* focus arrives here from the skip link; the card itself needs no ring */
-  .tk{padding:0 2px 12px;border-bottom:1px solid var(--ink)}
   /* near-black text, so the picture stays the strongest colour; the small labels and the buttons take the porcelain's blue */
-  .tk-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--blue);font:500 11.5px/1 var(--face);letter-spacing:.16em;text-transform:uppercase}
-  .tk-line b{font:var(--han-w) 15px/1 var(--han);letter-spacing:0;margin-right:.4em}
+  .tk-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--blue);font:700 11.5px/1 var(--face);letter-spacing:.16em;text-transform:uppercase}
+  .tk-line b{font:700 15px/1 var(--hn);letter-spacing:0;margin-right:.4em}
   .tk-what{margin-top:6px;min-width:0}
   .tk-what h2{font:300 clamp(27px,3vw,42px)/1.1 var(--title);letter-spacing:.005em;text-wrap:balance;overflow-wrap:break-word}
   @container ticket (max-width:300px){
     .tk-what h2{font-size:clamp(22px,8.5cqi,27px)}
   }
   .tk-line > span,.tk-foot .text{white-space:nowrap}
+  /* the card is printed as the menu is: one red frame ruled just inside its edge, the head ruled off from the picture and the buttons, a fine rule
+     under the section line, and the piece's number rubber-stamped in the corner in the porcelain's blue. The rules and the head go through the
+     menu's #print filter, multiplied into the card stock; the picture and the buttons do not, so the filter never runs while they change. */
+  .ticket{padding:20px 22px 16px}
+  .ticket::before{content:"";position:absolute;inset:9px;border:2px solid var(--form);pointer-events:none;mix-blend-mode:multiply;filter:url(#print)}
+  .tk{margin:0 -11px;padding:0 13px 12px;border-bottom:2px solid var(--form);mix-blend-mode:multiply;filter:url(#print)}
+  .tk-line{margin:0 -13px;padding:0 13px 9px;border-bottom:1px solid var(--form)}
+  .tk-what{margin-top:10px}
+  #tof{display:inline-block;color:var(--blue);font:italic 700 16px/1 var(--tw);letter-spacing:.02em;text-transform:none;transform-origin:100% 100%;
+    transform:translateY(-2px) rotate(var(--tr,-7deg));filter:url(#stampink2);
+    -webkit-mask-image:linear-gradient(var(--tm,200deg),rgba(0,0,0,.72),#000 70%);mask-image:linear-gradient(var(--tm,200deg),rgba(0,0,0,.72),#000 70%)}
+  .tk-foot{position:relative;margin:0 -11px;padding:12px 11px 0}
+  .tk-foot::before{content:"";position:absolute;left:0;right:0;top:-4px;height:10px;background:linear-gradient(var(--form),var(--form)) 0 4px/100% 2px no-repeat;
+    pointer-events:none;mix-blend-mode:multiply;filter:url(#print)}
   .cells{display:flex;flex-wrap:wrap;gap:5px 16px;margin:9px 0 0}
   .cells div{display:flex;align-items:baseline;gap:6px}
-  .cells dt{white-space:nowrap;font:500 11.5px/1.3 var(--face);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  .cells dt{white-space:nowrap;font:700 11.5px/1.3 var(--face);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
   .cells dd{margin:0;font-size:13.5px;line-height:1.35;min-width:0;overflow-wrap:anywhere}
   .cells a{color:var(--ink)}
   .tk-note{margin-top:7px;color:var(--ink-2);font-size:13px;line-height:1.5;max-width:64ch}
@@ -219,7 +261,7 @@
   .dish.on{opacity:1;transform:none;pointer-events:auto}
   @media (hover:hover){.dish.on:hover{transform:scale(1.04);transition:opacity var(--t1) linear,transform var(--t1) var(--ease)}}
   .dish:focus-visible{outline:3px solid var(--paper);outline-offset:4px;box-shadow:0 0 0 9px var(--ink)}
-  .dish.cur{outline:3px solid var(--stamp);outline-offset:5px}
+  .dish.cur{outline:3px solid var(--form);outline-offset:5px}
   /* vessels are Blender renders (img/v-*.webp, scene saved as renders/dimsum.blend), lit by one big soft light high above and a little to the upper left,
      so shadows are short and soft. Each turns back against the table (--a + --rot) so its light and shadow stay put while the dish travels round;
      photos and labels stay upright too. */
@@ -262,7 +304,7 @@
     background:url("img/v-bowl-mark.svg") center/contain no-repeat;mix-blend-mode:multiply;animation:platter 7s linear infinite paused}
   .bigbowl.playing .v.bowl::after,.sounding .dish.open .v.bowl::after{animation-play-state:running}
   @keyframes platter{to{rotate:360deg}}
-  .solid{transition:background-color var(--t1) linear;background:var(--blue);color:var(--paper);border:0;padding:9px 22px;min-height:42px;cursor:pointer;font-size:12.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+  .solid{transition:background-color var(--t1) linear;background:var(--blue);color:var(--paper);border:0;padding:9px 22px;min-height:42px;cursor:pointer;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
   .solid:hover{background:color-mix(in srgb,var(--blue) 84%,#000)}
   .solid:active{background:color-mix(in srgb,var(--blue) 70%,#000)}
   /* the contact card: the teapot from the table, lid left ajar, and the address once underneath, sized so it always fits on one line */
@@ -299,14 +341,15 @@
   @media (max-width:640px){
     .table{gap:12px;padding:12px 12px 20px;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 164px 70svh auto}
     .mast{display:flex;align-items:center;justify-content:space-between;gap:12px;grid-column:1;grid-row:1;padding:8px 4px 2px}
-    .mname{color:var(--stamp);font:300 17px/1 var(--disp);letter-spacing:.3em;text-transform:uppercase}
-    .mast .text{color:var(--ink);padding:0;min-height:0;font-weight:500;letter-spacing:.16em;position:relative}
+    .mname{color:var(--stamp);font:700 17px/1 var(--tw);letter-spacing:.3em;text-transform:uppercase;transform:skewX(-14deg);transform-origin:0 100%}   /* set as the name is on the menu's pill */
+    .mast .text{color:var(--ink);padding:0;min-height:0;font-weight:700;letter-spacing:.16em;position:relative}
     .mast .text::after{content:"";position:absolute;inset:-12px -12px -10px}   /* a thumb-sized target round the short link */
     .table > .side{grid-column:1;grid-row:2;align-self:stretch;position:relative;bottom:auto;height:auto;scroll-margin-top:12px;overflow:hidden}
     .table > .ticket{grid-column:1;grid-row:3;align-self:stretch;position:relative;top:auto;height:auto}
     .sheet{grid-column:1;grid-row:4;transform:rotate(-.6deg);scroll-margin-top:8px;--row:13.5px}
-    .sheet-in{padding:10px 16px 34px}
-    .row{min-height:42px}   /* a line you can put a thumb on */
+    .sheet-in{--ts:13.5px;padding:10px 13px 38px}
+    .row{min-height:32px;line-height:15px}   /* each line is the sheet's full width, so 32px is plenty for a thumb (WCAG asks 24) */
+    .ttl{padding-right:58px}
     .turn{touch-action:pan-y}   /* a swipe up or down across the strip scrolls the page; sideways turns the table */
   }
   /* a wide but very short window: nothing is pinned, and the card for the piece keeps a workable height instead of shrinking with the window */
@@ -342,6 +385,53 @@
   <rect id="patbg" width="100%" height="100%" fill="none"/>
 </svg>
 
+<!-- the press: how the menu's ink sits in the paper (see the note on .sheet-in) -->
+<svg class="press" aria-hidden="true" focusable="false">
+<filter id="print" x="-2%" y="-1%" width="104%" height="102%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="tooth"/>
+<feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="ta"/>
+<feComponentTransfer in="SourceAlpha" result="sa"><feFuncA type="linear" slope="4"/></feComponentTransfer>
+<feGaussianBlur in="sa" stdDeviation=".3" result="ba"/>
+<feComposite in="ba" in2="ta" operator="arithmetic" k2="1" k3=".75" k4="-.39" result="e"/>
+<feComponentTransfer in="e" result="mask"><feFuncA type="linear" slope="3.2" intercept="-1.05"/></feComponentTransfer>
+<feMorphology in="SourceGraphic" operator="dilate" radius=".15" result="col"/>
+<feComposite in="col" in2="mask" operator="in" result="ink"/>
+<feGaussianBlur in="ink" stdDeviation=".28"/></filter>
+<filter id="knock" x="-3%" y="-6%" width="106%" height="112%" color-interpolation-filters="sRGB">
+<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -1.6 0 1.6 0" result="ra"/>
+<feGaussianBlur in="ra" stdDeviation=".4" result="rb"/>
+<feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="5" result="t2"/>
+<feColorMatrix in="t2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="t2a"/>
+<feComposite in="rb" in2="t2a" operator="arithmetic" k2="1" k3=".5" k4="-.25" result="re"/>
+<feComponentTransfer in="re" result="rm"><feFuncA type="linear" slope="3.4" intercept="-1.2"/></feComponentTransfer>
+<feTurbulence type="fractalNoise" baseFrequency=".006 .08" numOctaves="2" seed="31" result="n1"/>
+<feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="32" result="n2"/>
+<feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="2" seed="33" result="n3"/>
+<feColorMatrix in="n1" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .75 0 0 0 .175" result="d1"/>
+<feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .35 0 0 0 0" result="d2"/>
+<feColorMatrix in="n3" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .35 0 0 0 0" result="d3"/>
+<feComposite in="d1" in2="d2" operator="arithmetic" k2="1" k3="1" result="d12"/>
+<feComposite in="d12" in2="d3" operator="arithmetic" k2="1" k3="1" result="dens"/>
+<feColorMatrix in="t2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 0 0 0 -5.4" result="pits"/>
+<feComposite in="dens" in2="pits" operator="out" result="cov"/>
+<feComposite in="rm" in2="cov" operator="in" result="area"/>
+<feFlood flood-color="#dd5e4c"/><feComposite in2="area" operator="in" result="red"/>
+<feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -1.85" result="heavy"/>
+<feFlood flood-color="#c4412f"/><feComposite in2="heavy" operator="in"/><feComposite in2="area" operator="in"/>
+<feComposite in2="red" operator="over"/></filter>
+<filter id="stampink2" x="-15%" y="-40%" width="130%" height="180%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="21" result="n1"/>
+<feDisplacementMap in="SourceGraphic" in2="n1" scale="1" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+<feGaussianBlur in="rough" stdDeviation=".9" result="rb"/>
+<feComponentTransfer in="rb" result="core"><feFuncA type="linear" slope="2.4" intercept="-1.4"/></feComponentTransfer>
+<feComponentTransfer in="core" result="core2"><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+<feComposite in="rough" in2="core2" operator="out" result="rim"/>
+<feTurbulence type="fractalNoise" baseFrequency=".16 .22" numOctaves="2" seed="8"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.2 0 0 0 2.05" result="holes"/>
+<feComposite in="rim" in2="holes" operator="in"/></filter>
+<filter id="chop" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".13" numOctaves="3" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 0 0 6.1" result="holes"/><feComposite in="rough" in2="holes" operator="in"/></filter>
+</svg>
+
 <a class="skip" href="#ticket">Skip to the piece</a>
 <main class="table" id="stage">
   <!-- phones only: the name leads the page, with a way down to the menu -->
@@ -351,12 +441,17 @@
     <div class="board" aria-hidden="true"><i class="b2"></i><i class="b1"></i><i class="b3"></i></div>
     <div class="sheet-in">
       <div class="head">
-        <h1 class="name">Kevin Li<span class="vh">: </span><span class="what">Menu</span></h1>
-        <div class="badges"><button class="badge" type="button" data-k="Art" aria-label="Art: bring its first piece round"><b lang="zh-Hant" aria-hidden="true">畫</b><i aria-hidden="true">Art</i></button><button class="badge" type="button" data-k="Food" aria-label="Food: bring its first piece round"><b lang="zh-Hant" aria-hidden="true">食</b><i aria-hidden="true">Food</i></button><button class="badge" type="button" data-k="Music" aria-label="Music: bring its first piece round"><b lang="zh-Hant" aria-hidden="true">樂</b><i aria-hidden="true">Music</i></button></div>
+        <h1 class="name"><span class="pillbox" aria-hidden="true"><span class="pill"><i>K</i><i>E</i><i>V</i><i>I</i><i>N</i><i class="sp"></i><i>L</i><i>I</i></span></span><span class="vh">Kevin Li: </span><span class="what">Menu</span></h1>
       </div>
       <div id="rows"></div>
-      <p class="foot"><a href="mailto:hello@kevinjli.ca">hello@kevinjli.ca</a></p>
+      <p class="foot"><a href="mailto:hello@kevinjli.ca" aria-label="hello@kevinjli.ca">hello@kevinjli.ca</a><svg class="chopmark" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g filter="url(#chop)">
+    <rect class="ink rim" x="9" y="9" width="182" height="182" rx="24" stroke-width="8" stroke-dasharray="100.0 5.0 153.7 6.0 139.7 6.0 126.6 5.0 144.8 0.0"></rect>
+    <path class="ink ch" stroke-width="7" d="M126.0 9.0 Q 115.5 15.1 115.5 24.0 Q 115.7 33.0 124.1 39.4M118.1 26.0 Q 127.2 20.8 136.2 15.4M124.1 39.4 Q 133.1 36.2 141.0 31.1M104.0 46.8 H 147.0M116.2 56.4 H 135.3 Q 138.2 56.4 138.2 60.2 V 68.5 Q 138.2 72.4 135.3 72.4 H 116.2 Q 113.3 72.4 113.3 68.5 V 60.2 Q 113.3 56.4 116.2 56.4 ZM120.7 72.4 V 97.0M130.3 72.4 V 97.0M104.5 97.0 H 146.5 M152.0 98.0 Q 153.2 77.1 153.2 50.1 V 32.8 Q 153.2 22.0 164.8 22.0 Q 176.1 22.0 176.1 32.8 V 68.1 Q 176.3 83.0 178.0 98.0"></path>
+    <path class="ink ch" stroke-width="7" d="M9 135L22 131.9 M55.7 104.0 V 116.6M22.0 131.9 Q 38.6 121.3 55.7 116.6M55.7 116.6 Q 76.5 120.6 94.0 129.6M34.9 124.6 Q 48.8 130.6 55.7 136.5 Q 70.0 148.5 76.9 162.8 Q 82.9 177.1 86.6 191.0M77.4 123.3 Q 62.6 129.9 55.7 136.5 Q 42.3 148.5 36.3 162.8 Q 31.2 177.1 29.4 191.0"></path>
+    <g transform="translate(57 56) scale(1.5 1.5)"><g class="ro" stroke-width="9.333333333333334"><ellipse cx="-1" cy="0" rx="14" ry="7" transform="rotate(-10 -1 0)"></ellipse><ellipse cx="-9" cy="2" rx="8.5" ry="7.5" transform="rotate(0 -9 2)"></ellipse><ellipse cx="-16" cy="6.5" rx="9.5" ry="2.6" transform="rotate(16 -16 6.5)"></ellipse><ellipse cx="9" cy="1" rx="6.5" ry="5.5" transform="rotate(-20 9 1)"></ellipse><ellipse cx="14" cy="6.5" rx="7" ry="2" transform="rotate(36 14 6.5)"></ellipse><ellipse cx="2" cy="-10.5" rx="2.5" ry="8.8" transform="rotate(-74 2 -10.5)"></ellipse><ellipse cx="13.5" cy="-6" rx="6.8" ry="5.6" transform="rotate(-18 13.5 -6)"></ellipse><circle cx="-17" cy="-4" r="3.2"></circle></g><g class="rf"><ellipse cx="-1" cy="0" rx="14" ry="7" transform="rotate(-10 -1 0)"></ellipse><ellipse cx="-9" cy="2" rx="8.5" ry="7.5" transform="rotate(0 -9 2)"></ellipse><ellipse cx="-16" cy="6.5" rx="9.5" ry="2.6" transform="rotate(16 -16 6.5)"></ellipse><ellipse cx="9" cy="1" rx="6.5" ry="5.5" transform="rotate(-20 9 1)"></ellipse><ellipse cx="14" cy="6.5" rx="7" ry="2" transform="rotate(36 14 6.5)"></ellipse><ellipse cx="2" cy="-10.5" rx="2.5" ry="8.8" transform="rotate(-74 2 -10.5)"></ellipse><ellipse cx="13.5" cy="-6" rx="6.8" ry="5.6" transform="rotate(-18 13.5 -6)"></ellipse><circle cx="-17" cy="-4" r="3.2"></circle></g><circle class="re" cx="16.6" cy="-7.4" r="2"></circle></g>
+    <g transform="translate(138 161) scale(-1.75 1.75)"><g class="ro" stroke-width="8"><ellipse cx="-4" cy="4" rx="13" ry="9.5" transform="rotate(0 -4 4)"></ellipse><circle cx="-9" cy="3" r="10"></circle><ellipse cx="5" cy="4" rx="6.5" ry="8" transform="rotate(0 5 4)"></ellipse><ellipse cx="-0.5" cy="-11.5" rx="2.5" ry="8" transform="rotate(-62 -0.5 -11.5)"></ellipse><ellipse cx="9" cy="-4" rx="7.2" ry="6.2" transform="rotate(-12 9 -4)"></ellipse><ellipse cx="3.5" cy="-13" rx="2.8" ry="8.6" transform="rotate(-40 3.5 -13)"></ellipse><circle cx="-19" cy="0" r="3.2"></circle><ellipse cx="7.5" cy="12.4" rx="4.8" ry="2" transform="rotate(0 7.5 12.4)"></ellipse></g><g class="rf"><ellipse cx="-4" cy="4" rx="13" ry="9.5" transform="rotate(0 -4 4)"></ellipse><circle cx="-9" cy="3" r="10"></circle><ellipse cx="5" cy="4" rx="6.5" ry="8" transform="rotate(0 5 4)"></ellipse><ellipse cx="-0.5" cy="-11.5" rx="2.5" ry="8" transform="rotate(-62 -0.5 -11.5)"></ellipse><ellipse cx="9" cy="-4" rx="7.2" ry="6.2" transform="rotate(-12 9 -4)"></ellipse><ellipse cx="3.5" cy="-13" rx="2.8" ry="8.6" transform="rotate(-40 3.5 -13)"></ellipse><circle cx="-19" cy="0" r="3.2"></circle><ellipse cx="7.5" cy="12.4" rx="4.8" ry="2" transform="rotate(0 7.5 12.4)"></ellipse></g><circle class="re" cx="12.2" cy="-5.2" r="1.7142857142857142"></circle></g></g></svg></p>
     </div>
+    <i class="hl" aria-hidden="true"></i>
   </section>
 
   <section class="ticket paper" id="ticket" tabindex="-1" aria-live="polite" aria-label="In front of you">
@@ -497,12 +592,56 @@
   const when = p => p.len || ((p.f.find(x => /Year|Date|Recorded/.test(x[0])) || [0, ""])[1].match(/\d{4}/) || [""])[0];
   let html = "";
   ["Art", "Food", "Music"].forEach(k => {
-    html += `<div class="grp" role="group" aria-label="${k}"><p class="lab" aria-hidden="true">${k}</p><div>`;
+    html += `<div class="grp" role="group" aria-label="${k}"><button class="lab" type="button" data-k="${k}" aria-label="${k}: bring its first piece round"><b lang="zh-Hant" aria-hidden="true">${HAN[k]}</b><span aria-hidden="true">${k}</span></button><div>`;
     P.forEach((p, i) => { if (p.k === k) html += `<button class="row" type="button" data-i="${i}"><span class="no" aria-hidden="true">${two(i + 1)}</span><span class="ttl" aria-hidden="true">${p.s || p.t}${p.by ? `<span class="by">${p.by}</span>` : ""}</span><span class="tag" aria-hidden="true">${when(p)}</span><span class="vh">No. ${two(i + 1)}, ${full(p)}<span class="was"></span></span></button>`; });
     html += `</div></div>`;
   });
   rowsEl.innerHTML = html;
   const rows = [...rowsEl.querySelectorAll(".row")].sort((a, b) => a.dataset.i - b.dataset.i);
+  // typed and stamped by hand: each character sits a hair off the line and turned a little, and some take less ink on one side;
+  // each stamp lands a little off and turned about 21 degrees, pressed harder on one side. Seeded, so the menu prints the same on every visit.
+  {
+    let sd = 17; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, j = a => (rnd() - .5) * 2 * a;
+    const type = el => [...el.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        n.textContent.split(" ").forEach((wd, wi) => {
+          if (wi) f.append(" "); if (!wd) return;
+          const w = document.createElement("span"); w.className = "wd";
+          for (const c of wd) {
+            const ch = document.createElement("span"); ch.className = "ch"; ch.textContent = c;
+            if (c.charCodeAt(0) !== 160) {
+              ch.style.transform = `translateY(${j(.4).toFixed(2)}px) rotate(${j(.9).toFixed(2)}deg)`; ch.style.opacity = (.88 + rnd() * .12).toFixed(2);
+              if (rnd() < .6) { ch.style.opacity = (.76 + rnd() * .24).toFixed(2); ch.style.webkitMaskImage = ch.style.maskImage = `linear-gradient(${Math.round(rnd() * 360)}deg,rgba(0,0,0,${(.38 + rnd() * .45).toFixed(2)}),#000 70%)`; }
+            }
+            w.append(ch);
+          }
+          f.append(w);
+        });
+        n.replaceWith(f);
+      } else if (n.classList && n.classList.contains("by")) type(n);
+    });
+    rowsEl.querySelectorAll(".row").forEach(r => {
+      const t = r.querySelector(".ttl"), tag = r.querySelector(".tag");
+      type(t); type(r.querySelector(".no"));
+      t.style.transform = `translate(${j(.6).toFixed(2)}px,${j(.6).toFixed(2)}px)`;
+      const a = Math.round(rnd() * 360), lo = (.45 + rnd() * .3).toFixed(2);
+      tag.style.cssText = `transform:translate(${j(2.5).toFixed(1)}px,${j(1.5).toFixed(1)}px) rotate(${(-21 + j(3)).toFixed(1)}deg);opacity:${(.82 + rnd() * .18).toFixed(2)};-webkit-mask-image:linear-gradient(${a}deg,rgba(0,0,0,${lo}),#000 70%);mask-image:linear-gradient(${a}deg,rgba(0,0,0,${lo}),#000 70%)`;
+    });
+    type(document.querySelector(".foot a"));
+  }
+  // the hover tint (see .hl): laid over the line or side column under the pointer, in the sheet's own coordinates so it turns with the sheet
+  {
+    const hl = document.querySelector(".hl"), sin = document.querySelector(".sheet-in");
+    const lit = el => {
+      if (!el) return hl.classList.remove("on");
+      hl.style.cssText = `left:${sin.offsetLeft + el.offsetLeft}px;top:${sin.offsetTop + el.offsetTop}px;width:${el.offsetWidth}px;height:${el.offsetHeight}px`;
+      hl.classList.add("on");
+    };
+    sin.addEventListener("pointerover", e => lit(e.target.closest(".row,.lab")));
+    sin.addEventListener("pointerleave", () => lit(null));
+    sin.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") setTimeout(() => lit(null), 160); });   // a tap shows the press, then lets go
+  }
 
   // ---- the dishes: each piece in its own vessel. Food in a bamboo steamer whose lid lifts when it is in front of you; art on blue-and-white porcelain;
   //   art under a wide, low porcelain cover; music in a covered bowl with two notes painted inside, which turn while the recording plays; the address as the teapot in the middle, since at dim sum you leave the lid ajar to call someone over.
@@ -621,7 +760,7 @@
     const p = P[i];
     foot();
     if (!p) { $("zoom").hidden = true; $("ttl").textContent = "Nothing is on the table"; $("tf").innerHTML = ""; $("tn").textContent = "Pick something on the menu."; $("th").textContent = ""; $("tk").textContent = ""; $("tof").textContent = ""; big.innerHTML = ""; return; }
-    $("ttl").textContent = p.t; $("tby").textContent = p.by || ""; $("th").textContent = HAN[p.k]; $("tk").textContent = p.k; $("tof").textContent = `No. ${two(i + 1)} of ${N}`;
+    $("ttl").textContent = p.t; $("tby").textContent = p.by || ""; $("th").textContent = HAN[p.k]; $("tk").textContent = p.k; $("tof").textContent = `No. ${two(i + 1)} of ${N}`; $("tof").style.cssText = `--tr:${(-9 + (i * 37) % 6).toFixed(0)}deg;--tm:${(i * 71) % 360}deg`;   // each piece's number is stamped a little differently
     $("tf").innerHTML = p.f.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join(""); $("tn").innerHTML = p.n || "";
     big.innerHTML = p.img
       ? `<img class="zoom" tabindex="0" role="button" aria-label="View larger: ${p.t}" src="${p.img}-960.webp" srcset="${p.img}-640.webp 640w, ${p.img}-960.webp 960w, ${p.img}.webp ${p.w}w" sizes="(max-width:640px) 90vw, 55vw" width="${p.w}" height="${p.h}" alt="${p.alt}" draggable="false">` +
@@ -632,7 +771,7 @@
     $("zoom").hidden = !p.img;
     wire(p);
   }
-  const badges = [...document.querySelectorAll(".badge")];
+  const badges = [...document.querySelectorAll(".lab")];   // the side column of each section
   function mark() { badges.forEach(b => b.classList.toggle("on", !!P[cur] && P[cur].k === b.dataset.k)); rows.forEach((r, j) => { r.classList.toggle("cur", j === cur); r.toggleAttribute("aria-current", j === cur); }); dishes.forEach((d, j) => { d.classList.toggle("cur", j === cur); d.classList.toggle("open", j === cur); }); }
 
   // Turn the shortest way round so that dish i is at the seat, then serve it.
@@ -688,7 +827,7 @@
     if (phoneQ.matches) $("ticket").scrollIntoView({ block: "start", behavior: still() ? "auto" : "smooth" });
   };
   rowsEl.addEventListener("click", e => { const r = e.target.closest(".row"); if (r) pick(+r.dataset.i); });
-  // each ringed character at the head of the menu brings round the first piece of its section
+  // each section's side column brings round the first piece of its section
   badges.forEach(b => b.addEventListener("click", () => { const i = P.findIndex(p => p.k === b.dataset.k); if (i >= 0) pick(i); }));
   $("next").onclick = () => step(1);
   $("prev").onclick = () => step(-1);
